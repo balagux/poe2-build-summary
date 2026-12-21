@@ -162,6 +162,7 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
   <a href="#buyfirst">ซื้ออะไรก่อน (เห็นผลทันที)</a>
   <a href="#bench">เทียบมาตรฐานคลาส</a>
   <a href="#defense">ตรวจแนวรับ</a>
+  <a href="#armourfaq">FAQ: Armour/Evasion 10k–20k?</a>
   <a href="#offense">ตรวจแนวรุก</a>
   <a href="#gear">ตรวจทีละชิ้น</a>
   <a href="#plan">แผนอัปเกรด (เรียงความคุ้มค่า)</a>
@@ -337,6 +338,43 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
     </table>
     <div class="callout red" style="margin-top:14px">
       <b>สรุปแนวรับ:</b> ปัญหาไม่ใช่ชั้นใดชั้นหนึ่งโดยเฉพาะ แต่คือ <b>Life ต่ำมาก + ไม่มี regen + chaos res ต่ำ + phys max hit หลักพันต้น ๆ</b> ซ้อนกัน ทำให้แม้แต่ hit แรง ๆ ก็จบเกม — แก้ที่ life เป็นหลัก, เพิ่ม chaos res, และใช้ 4 แต้มฟรีจาก Projectile ไป Ignore Pain / Insulated Treads จะเห็นผลทันทีโดยไม่ต้องซื้อของ
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ARMOUR FAQ ===================== -->
+<section id="armourfaq">
+  <h2><span class="bar"></span>FAQ: ทำไมบิลด์เดียวกัน Armour/Evasion 10k–20k? ต้องทำถึงขนาดนั้นไหม</h2>
+  <div class="panel">
+    <div class="callout">
+      <b>ก่อนอื่น:</b> ค่า <b>3,317 / 3,618</b> ของคุณคือค่าฐานใน PoB ที่ <b>ยังไม่รวมบัฟ</b> — ในเกมตอนสู้จริงมี <b>Scavenged Plating</b> (4% more Armour ต่อ stack, สูงสุด 10 stack = ×~1.48) และ <b>Wind Dancer</b> (10% more Evasion ต่อ stage, 3 stage = ×1.3) → ค่าจริงตอนบัฟติดคือประมาณ <b>~4,900 Armour / ~4,700 Evasion</b> อยู่แล้ว ช่องว่างกับ 10k เลยไม่ได้ใหญ่เท่าที่เห็น
+    </div>
+    <p class="small" style="color:#cfd6de;margin:0 0 8px">คนที่ขึ้น 10k–20k บน poe.ninja มักได้จาก: (1) บัฟติดเต็ม (platings + wind dancer) (2) <b>Mageblood legacy</b> — Granite +2000 Armour, Jade +2000 Evasion, Basalt/Stibnite +150% (3) body/helm/gloves เป็น hybrid base สูง ๆ + <b>Greater Iron Rune</b> (Armour: 18% inc A/E/ES ต่อช่อง — ใส่ได้ทั้งหมวก/ถุงมือ/รองเท้า/ลำตัว ช่องละ 1–2 ดวง) (4) พอยต์/level มากกว่า (Lv 95–100)</p>
+    <div class="grid2">
+      <div>
+        <h3 style="margin-top:4px">Armour มี diminishing return — ตัวเลขสวย ≠ อึดขึ้นตาม</h3>
+        <p class="small" style="color:#cfd6de;margin:0">ประมาณการด้วยสูตร armour ของ PoE2 (DR ≈ A / (A + 10×Hit)):</p>
+        <table class="tbl">
+          <thead><tr><th>Armour</th><th class="num">DR vs hit 1,000</th><th class="num">DR vs hit 3,000</th></tr></thead>
+          <tbody>
+            <tr><td>3,317 (ตอนนี้)</td><td class="num">~25%</td><td class="num">~10%</td></tr>
+            <tr><td>5,000</td><td class="num">~33%</td><td class="num">~14%</td></tr>
+            <tr><td>10,000</td><td class="num">~50%</td><td class="num">~25%</td></tr>
+            <tr><td>20,000</td><td class="num">~67%</td><td class="num">~40%</td></tr>
+          </tbody>
+        </table>
+        <p class="small muted" style="margin:6px 0 0">ยิ่ง hit ใหญ่ DR ยิ่งน้อยลง → hit สาหัสยังต้องพึ่ง <b>Life pool</b> เป็นหลัก; แต่บิลด์นี้มีข้อดีที่ <b>Armour 72% ไปใช้กับธาตุ</b> (helm 42% + 3 notables) → armour ที่เพิ่มขึ้นช่วยทั้ง phys และธาตุพร้อมกัน</p>
+      </div>
+      <div>
+        <h3 style="margin-top:4px">คำตอบ: ไม่จำเป็นต้องไล่ 10–20k</h3>
+        <ul class="small" style="color:#cfd6de;margin:0;padding-left:18px">
+          <li><b>เป้าที่คุ้มกว่า:</b> Life 2,000–2,300+ · chaos res 40–50%+ · คง 75/75/75 · stun threshold (Ignore Pain) — เพิ่ม Life จาก 1,583→2,100 (+33%) ช่วย <b>ทุกประเภท</b> (phys/ธาตุ/chaos) และถูกกว่าการซื้อ armour ก้อนโต</li>
+          <li><b>Armour/Evasion 5,000–7,000 (รวมบัฟ)</b> ก็เพียงพอสำหรับ content ส่วนใหญ่ — ได้จากของ res-exact ที่แนะนำ (life สูงขึ้น, Armour ~เท่าเดิม) + ค่อยอัปชิ้น hybrid ทีหลัง</li>
+          <li><b>ถ้าอยากแตะ 10k:</b> ต้องอัป <b>ลำตัว</b> เป็น hybrid base สูง (Armour+Evasion รวม ~1,500–2,000+) + ยัด <b>Greater Iron Rune</b> ในช่องว่าง (หมวก/ถุงมือ/รองเท้า/ลำตัว — ไม่เกี่ยวกับการแก้ res เพราะของที่แนะนำเป็น res-exact อยู่แล้ว) + plating 10 stack + wind dancer 3 stage</li>
+          <li><b>20k</b> = ระดับ Mageblood legacy (Granite/Jade/Basalt/Stibnite) หรือสแต็กหนักมาก — ไม่จำเป็นและไม่คุ้มเท่าเอางบไปเพิ่ม life/res</li>
+          <li><b>อย่าลืม:</b> ถ้าเปลี่ยนหมวก/ถุงมือเป็นของ ES อย่างในชุดประหยัด ค่า Evasion จะลดลงก่อน (helm/gloves เดิมเป็น pure armour/evasion) — ต้องชั่งน้ำหนักกับ life ที่ได้</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
