@@ -197,6 +197,54 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 .calc-chip{display:inline-block;background:#122031;border:1px solid #2f4a66;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;font-size:12px;color:#dfe9f3}
 .calc-chip button{background:none;border:none;color:#ff9c9c;cursor:pointer;font-size:13px;font-weight:800;margin-left:6px;padding:0 2px;font-family:inherit}
 
+/* ==== visual additions (viz bars, ROI cards, roadmap) ==== */
+.viz{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.vrow{display:grid;grid-template-columns:150px minmax(0,1fr) 210px;gap:10px;align-items:center}
+.vname{font-size:12.5px;color:#c8d3df;font-weight:700}
+.vbars{display:flex;flex-direction:column;gap:3px}
+.vbar{height:11px;border-radius:6px;min-width:2px}
+.vbar.old{background:#3a4654}
+.vbar.new{background:linear-gradient(90deg,#2f9e6a,#7ee6b7)}
+.vbar.new.bad{background:linear-gradient(90deg,#9e6a2f,#ffc36b)}
+.vval{font-size:12px;color:#cfd6de;text-align:right;white-space:nowrap}
+.vval b{color:#fff}
+.vdelta{font-weight:800;font-size:12px}
+.vdelta.up{color:#7ee6b7}
+.vdelta.down{color:#ffc36b}
+@media(max-width:680px){.vrow{grid-template-columns:96px minmax(0,1fr) 130px}.vval{white-space:normal}}
+.roi{display:flex;flex-direction:column;gap:10px}
+.roi-card{display:grid;grid-template-columns:54px minmax(0,1fr) 170px;gap:12px;border:1px solid #2a3a4c;border-radius:14px;padding:12px 14px;background:#0b131c;align-items:start}
+.roi-card.gold{border-color:#8a6a2f;background:linear-gradient(135deg,#241b0d,#0e1318)}
+.roi-card.green{border-color:#2f7a52;background:linear-gradient(135deg,#0f2418,#0b131c)}
+.roi-card.blue{border-color:#2f4a66;background:linear-gradient(135deg,#0e1a28,#0b131c)}
+.roi-card.red{border-color:#7a3338;background:linear-gradient(135deg,#241013,#0b131c)}
+.roi-rank{font-size:26px;font-weight:900;color:#ffe0a0;text-align:center;line-height:1.1}
+.roi-rank small{display:block;font-size:10.5px;font-weight:800;color:#8fa3b8;margin-top:2px}
+.roi-title{font-size:15px;font-weight:800;color:#fff;line-height:1.45}
+.roi-desc{font-size:12.5px;color:#cfd6de;line-height:1.65;margin-top:4px}
+.roi-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.roi-chip{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:#122031;border:1px solid #2f4a66;color:#cfe6ff}
+.roi-chip.ok{background:#0f2418;border-color:#2f7a52;color:#b6f0d0}
+.roi-chip.bad{background:#241013;border-color:#7a3338;color:#ffc9c9}
+.roi-side{text-align:right}
+.roi-cost{display:inline-block;font-weight:900;font-size:14px;color:#1a1206;background:linear-gradient(90deg,#ffb347,#e2b55a);border-radius:8px;padding:3px 10px;white-space:nowrap}
+.roi-cost.free{background:linear-gradient(90deg,#2f9e6a,#7ee6b7);color:#062012}
+.roi-cost.no{background:#3a1c1f;color:#ffb3b3;border:1px solid #7a3338;font-size:12.5px}
+.stars{font-size:15px;letter-spacing:1px;margin-top:6px;color:#e2b55a;white-space:nowrap}
+.stars .off{color:#33414f}
+.roi-side .scorelbl{font-size:10.5px;color:#8fa3b8;font-weight:700;margin-top:2px}
+@media(max-width:720px){.roi-card{grid-template-columns:44px minmax(0,1fr)}.roi-side{grid-column:1 / -1;text-align:left}}
+.roadmap{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:8px}
+.rm-step{flex:1 1 150px;min-width:140px;border:1px solid #2a3a4c;border-radius:12px;padding:9px 11px;background:#0b131c}
+.rm-step .rm-no{font-size:10.5px;font-weight:900;color:#8fa3b8;letter-spacing:.4px}
+.rm-step .rm-t{font-size:13px;font-weight:800;color:#fff;line-height:1.4;margin:2px 0 3px}
+.rm-step .rm-d{font-size:11.5px;color:#cfd6de;line-height:1.5}
+.rm-step.free{border-color:#2f7a52;background:linear-gradient(135deg,#0f2418,#0b131c)}
+.rm-step.cheap{border-color:#8a6a2f;background:linear-gradient(135deg,#241b0d,#0b131c)}
+.rm-step.mid{border-color:#2f4a66;background:linear-gradient(135deg,#0e1a28,#0b131c)}
+.rm-step.no{border-color:#7a3338;background:linear-gradient(135deg,#241013,#0b131c)}
+.rm-arrow{align-self:center;color:#7f93a8;font-weight:900;font-size:16px}
+
 </style>
 </head>
 <body>
@@ -239,6 +287,7 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
   </div>
   <div class="tb-links">
     <a href="#verdict">สรุป 60 วินาที (ใหม่)</a>
+    <a href="#roi">🎯 จุดคุ้มค่าที่สุด (ROI)</a>
     <a href="#why">ทำไมเลือดเยอะขึ้นแต่เกราะ/หลบน้อยลงยังเวิร์ก?</a>
     <a href="#next">แผนทำต่อ (เรียงคุ้มสุด)</a>
     <a href="#calc">🧮 เครื่องคิดเลข (baseline ใหม่ 13:35)</a>
@@ -249,8 +298,10 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 
 <div class="toc">
   <a href="#verdict">สรุป 60 วินาที</a>
+  <a href="#viz">📊 ภาพก่อน vs หลัง</a>
   <a href="#why">ทำไมเลือดเยอะขึ้น เกราะ/หลบน้อยลง</a>
   <a href="#changes">เปลี่ยนอะไรไปบ้าง (09:44 → 13:35)</a>
+  <a href="#roi">🎯 จุดคุ้มค่าที่สุดในการพัฒนา (ROI)</a>
   <a href="#next">แผนทำต่อ</a>
   <a href="#calc">🧮 เครื่องคิดเลข</a>
   <a href="#rings">💍 แหวน + เข็มขัด</a>
@@ -260,6 +311,26 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
   <a href="#trade-links">🔎 ลิงก์ trade</a>
   <a href="#archive">หน้าเวอร์ชันเก่า (09:44)</a>
 </div>
+
+<!-- ===================== VIZ ===================== -->
+<section id="viz">
+  <h2><span class="bar"></span>📊 ภาพรวมการอัปเดต — ก่อน (09:44) vs หลัง (13:35)</h2>
+  <div class="panel">
+    <p class="small" style="color:#cfd6de;margin:0 0 8px"><span style="display:inline-block;width:14px;height:9px;border-radius:3px;background:#3a4654;vertical-align:middle"></span> ก่อน (09:44) &nbsp; <span style="display:inline-block;width:14px;height:9px;border-radius:3px;background:linear-gradient(90deg,#2f9e6a,#7ee6b7);vertical-align:middle"></span> หลัง (13:35) &nbsp; <span style="display:inline-block;width:14px;height:9px;border-radius:3px;background:linear-gradient(90deg,#9e6a2f,#ffc36b);vertical-align:middle"></span> ลดลง (แลกกับ life)</p>
+    <div class="viz">
+      <div class="vrow"><div class="vname">Life</div><div class="vbars"><div class="vbar old" style="width:82.7%"></div><div class="vbar new" style="width:100%"></div></div><div class="vval"><b>1,583 → 1,913</b> <span class="vdelta up">+20.8%</span></div></div>
+      <div class="vrow"><div class="vname">Pool (Life+ES)</div><div class="vbars"><div class="vbar old" style="width:70.2%"></div><div class="vbar new" style="width:100%"></div></div><div class="vval"><b>1,583 → 2,254</b> <span class="vdelta up">+42.4%</span></div></div>
+      <div class="vrow"><div class="vname">Phys Max Hit</div><div class="vbars"><div class="vbar old" style="width:74.3%"></div><div class="vbar new" style="width:100%"></div></div><div class="vval"><b>1,864 → 2,509</b> <span class="vdelta up">+34.6%</span></div></div>
+      <div class="vrow"><div class="vname">Elemental Max Hit</div><div class="vbars"><div class="vbar old" style="width:71.4%"></div><div class="vbar new" style="width:100%"></div></div><div class="vval"><b>5,883 → 8,244</b> <span class="vdelta up">+40.1%</span></div></div>
+      <div class="vrow"><div class="vname">Chaos Max Hit</div><div class="vbars"><div class="vbar old" style="width:76.7%"></div><div class="vbar new" style="width:100%"></div></div><div class="vval"><b>2,203 → 2,871</b> <span class="vdelta up">+30.3%</span></div></div>
+      <div class="vrow"><div class="vname">EHP</div><div class="vbars"><div class="vbar old" style="width:88.2%"></div><div class="vbar new" style="width:100%"></div></div><div class="vval"><b>6,188 → 7,014</b> <span class="vdelta up">+13.3%</span></div></div>
+      <div class="vrow"><div class="vname">DPS (Eviscerate)</div><div class="vbars"><div class="vbar old" style="width:98.2%"></div><div class="vbar new" style="width:100%"></div></div><div class="vval"><b>681,250 → 693,483</b> <span class="vdelta up">+1.8%</span></div></div>
+      <div class="vrow"><div class="vname">Armour</div><div class="vbars"><div class="vbar old" style="width:100%"></div><div class="vbar new bad" style="width:85.7%"></div></div><div class="vval"><b>3,317 → 2,842</b> <span class="vdelta down">−14.3%</span></div></div>
+      <div class="vrow"><div class="vname">Evasion</div><div class="vbars"><div class="vbar old" style="width:100%"></div><div class="vbar new bad" style="width:67.6%"></div></div><div class="vval"><b>3,618 → 2,445</b> <span class="vdelta down">−32.4%</span></div></div>
+    </div>
+    <p class="small muted" style="margin:8px 0 0">สรุป: 6 ใน 9 ตัวชี้วัด “-defense” ดีขึ้นชัด (เขียว) — ที่ลดลงมีแค่ Armour/Evasion (ส้ม) ซึ่งชดเชยด้วย Pool +42% จน Max Hit ทุกประเภทพุ่ง 30–40% (รายละเอียดในหัวข้อถัดไป) · DPS ขึ้นเล็กน้อย (+1.8%) เพราะ jewel ใหม่เป็น additive</p>
+  </div>
+</section>
 
 <!-- ===================== VERDICT ===================== -->
 <section id="verdict">
@@ -289,6 +360,11 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 <section id="why">
   <h2><span class="bar"></span>ทำไม “เลือดเยอะขึ้น แต่ Armour/Evasion น้อยลง” ถึงยังเวิร์ก (และเวิร์กกว่าเดิม)</h2>
   <div class="panel">
+    <div class="viz" style="margin:2px 0 10px">
+      <div class="vrow"><div class="vname">Pool (Life+ES)</div><div class="vbars"><div class="vbar old" style="width:70.2%"></div><div class="vbar new" style="width:100%"></div></div><div class="vval"><b>+42.4%</b> <span class="vdelta up">ได้เปรียบ</span></div></div>
+      <div class="vrow"><div class="vname">โอกาสโดนเต็ม ๆ ( evasion+deflect แย่ลง )</div><div class="vbars"><div class="vbar old" style="width:88.8%"></div><div class="vbar new bad" style="width:100%"></div></div><div class="vval"><b>66.5% → 74.9%</b> <span class="vdelta down">+12.6%</span></div></div>
+      <div class="vrow"><div class="vname">Phys Max Hit (onetap)</div><div class="vbars"><div class="vbar old" style="width:74.3%"></div><div class="vbar new" style="width:100%"></div></div><div class="vval"><b>+34.6%</b> <span class="vdelta up">ชนะขาด</span></div></div>
+    </div>
     <div class="callout">
       <b>คำตอบสั้น:</b> ใน PoE2 สิ่งที่ทำให้ “วูบ/ตาย” คือ <b>hit เดียวที่ทะลุ pool</b> — pool (Life+ES) จึงเป็นตัวกำหนดเพดานการรอด ส่วน Armour/Evasion เป็นชั้นลดความถี่/ความแรงของดาเมจระยะยาว · รอบนี้อัปเดต <b>pool +42%</b> แต่เสีย armour แค่ −14% และ evasion −32% → <b>Max Hit ทุกประเภทเพิ่ม 30–40%</b> ขณะที่ดาเมจที่รับเฉลี่ยจาก avoidance เพิ่มขึ้นแค่ ~13% → <b>เวิร์กกว่าเดิมชัด</b>
     </div>
@@ -457,6 +533,137 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 
     <div class="callout green" style="margin-top:12px">
       <b>สรุปแผน:</b> ① +40 Spirit ② คืน Attribute (+5 Dex) → Ignore Pain + Insulated Treads + Goddess of Justice ③ Armageddon Knot 1c (หรือ Blight Whorl 1c) แทน Soul Whorl → flat phys +7.5, regen 15.9/s ④ (ถ้าต้องการ chaos/acc) Grim Eye 1 ex แทน Soul Grasp ⑤ Rapture Twine 2 div แทนเข็มขัด (Life +65, chaos คงเดิม 25, 2 charms) — งบรวม ~2 div + 2c ได้ Pool +~70, chaos คงเดิม, flat +7.5, regen +15.9/s
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROI ===================== -->
+<section id="roi">
+  <h2><span class="bar"></span>🎯 โฟกัส: ตรงไหน “คุ้มค่า” ที่สุดที่จะเอาไปพัฒนาตัวละคร</h2>
+  <div class="panel">
+    <p class="small" style="color:#cfd6de;margin:0 0 8px">จัดอันดับจาก <b>ผลลัพธ์จริงต่อราคา</b> (คำนวณด้วยเครื่องคิดเลข baseline ใหม่ 13:35) — <b>S+ = ฟรี/แทบฟรี &amp; เห็นผลทันที</b> · <b>S = 1c–1ex &amp; คุ้มมาก</b> · <b>A = งบกลาง</b> · <b>B = เฉพาะทาง</b> · <b>❌ = ไม่คุ้ม/พังบิลด์</b></p>
+
+    <div class="roi">
+      <div class="roi-card green">
+        <div class="roi-rank">1<small>ฟรี</small></div>
+        <div>
+          <div class="roi-title">+40 Spirit — เควสต์ Act 5</div>
+          <div class="roi-desc">Spirit ยัง 125 เท่าเดิม (ยังไม่ได้เก็บเควสต์) → เก็บฟรีได้ <b>+40 Spirit</b> เอาไปเปิด reservation / buff เพิ่ม (สกิลที่ใช้อยู่ ~117 Spirit — เหลือ headroom ใหม่ +40 = ใช้ได้ถึง 165)</div>
+          <div class="roi-chips"><span class="roi-chip ok">Spirit 125 → 165</span><span class="roi-chip ok">ฟรี</span><span class="roi-chip">ไม่มีความเสี่ยง</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost free">FREE</span><div class="stars">★★★★★</div><div class="scorelbl">คุ้มค่า 5/5</div></div>
+      </div>
+
+      <div class="roi-card green">
+        <div class="roi-rank">2<small>ฟรี</small></div>
+        <div>
+          <div class="roi-title">คืน Attribute (+5 Dex) 1 จุด → Ignore Pain + Insulated Treads</div>
+          <div class="roi-desc">Dex 118 เกิน req 113 = 5 → <b>คืน Attribute node 1 จุด = 5 แต้ม</b> (Str 172 ≥171 · Int 78 ≥75 · Dex เหลือ 113 พอดี) → <b>Ignore Pain</b> (2 แต้ม: Gain 3 Rage when Hit · +2% stun threshold ต่อ rage → 44 rage = <b>+88%</b>) + <b>Insulated Treads</b> (2 แต้ม: Ailment Threshold <b>271</b> + 25% inc A/E) เหลือ 1 แต้ม<br><span class="warn">※ สำคัญขึ้นเพราะ Rune Shelter ไม่มี Evasion → Strong Chin (helm เดิมให้ +426 Stun Threshold) ตอนนี้ = 0 · รองเท้าให้ +126 → stun threshold รวมลดลง ~300 → Ignore Pain ชดเชยกลับมา</span></div>
+          <div class="roi-chips"><span class="roi-chip ok">Stun threshold +88%</span><span class="roi-chip ok">Ailment threshold 271</span><span class="roi-chip ok">Gain 3 Rage when Hit</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost free">FREE</span><div class="stars">★★★★★</div><div class="scorelbl">คุ้มค่า 5/5</div></div>
+      </div>
+
+      <div class="roi-card green">
+        <div class="roi-rank">3<small>ฟรี</small></div>
+        <div>
+          <div class="roi-title">ใส่ Goddess of Justice กลับ (quest reward)</div>
+          <div class="roi-desc">Quest passive ฟรี (ไม่ใช้แต้ม) ที่หลุดออกไป — เลือก <b>30% increased Life Recovery from Flasks</b> (หรือ Mana) · คู่กับเข็มขัดเดิม (28% flask life recovery) ช่วยฮีลจากขวดเยอะขึ้น</div>
+          <div class="roi-chips"><span class="roi-chip ok">+30% flask life recovery</span><span class="roi-chip ok">ฟรี ไม่เสียแต้ม</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost free">FREE</span><div class="stars">★★★★<span class="off">★</span></div><div class="scorelbl">คุ้มค่า 4/5</div></div>
+      </div>
+
+      <div class="roi-card gold">
+        <div class="roi-rank">4<small>1c</small></div>
+        <div>
+          <div class="roi-title">Armageddon Knot (Prismatic Ring) → แทน Soul Whorl (แหวน 2)</div>
+          <div class="roi-desc">Adds <b>14–24 Phys + 12–19 Fire</b> (avg <b>34.5</b> vs เดิม 27) · <b>15.9 Life Regen/s</b> (regen −44 → ~−27/s) · res ผ่านเป๊ะ: F 81 / C 84 / L 81 (overcap +6/+2/+2) · ไม่แตะ attribute<br><span class="muted">ทางเลือกในราคาเดียวกัน: Blight Whorl 1c (flat 32 + <b>+324 accuracy</b> · res 75/80/77 ✓) · Horror Hold 1c (Unset Ring +1 skill slot, flat 16, res 81/78/75 ✓)</span></div>
+          <div class="roi-chips"><span class="roi-chip ok">flat phys/ fire +7.5 avg</span><span class="roi-chip ok">regen +15.9/s</span><span class="roi-chip ok">res ✓ (overcap +6/+2/+2)</span><span class="roi-chip">ผ่าน calculator ✓</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost">1 chaos</span><div class="stars">★★★★★</div><div class="scorelbl">คุ้มค่า 5/5</div></div>
+      </div>
+
+      <div class="roi-card blue">
+        <div class="roi-rank">5<small>70c–3div</small></div>
+        <div>
+          <div class="roi-title">Against the Darkness (special jewel) → แทน Damnation Creed · socket 24912 (4 small + Greatsword)</div>
+          <div class="roi-desc"><b>70c:</b> <code>Notable +1% Max Lightning Res</code> + <code>Small +4% Lightning Res</code> → <b>max lightning 75→76% + lightning overcap +16</b> (กัน penetration) · หรือ <code>Small +2% Chaos Res</code> → <b>chaos 26→34 + freeze −24%</b><br><b>3 div:</b> <code>Notable: Gain 3% of Damage as Extra Chaos</code> ใส่ socket 15484 (2 notables) → <b>+6% extra chaos ≈ +6% DPS</b></div>
+          <div class="roi-chips"><span class="roi-chip ok">70c: max res 76% + overcap</span><span class="roi-chip ok">หรือ chaos +8</span><span class="roi-chip">3 div: +6% DPS</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost">70c</span><div class="stars">★★★★<span class="off">★</span></div><div class="scorelbl">คุ้มค่า 4/5</div></div>
+      </div>
+
+      <div class="roi-card blue">
+        <div class="roi-rank">6<small>2 div</small></div>
+        <div>
+          <div class="roi-title">Rapture Twine (Fine Belt) → แทน Sorrow Girdle (เข็มขัด)</div>
+          <div class="roi-desc">+176 life · +37 cold · <b>+17 chaos</b> · +15 Str &amp; Int · 2 Charm Slots (imp) → <b>Life 1,913 → 1,978 (+65)</b> · Cold 79 ✓ · Chaos 25 (≈เดิม) · Str 173 / Int 79 ✓ · 2 charms คงเดิม<br><span class="muted">ถูกกว่า: Blight Lash 10c (life 153, cold 38, +15 Str/Int, 3.1 regen/s, 20% flask instant) แต่ chaos 26→8 และ charm เหลือ 1 → ต้องเอา chaos จากที่อื่น</span></div>
+          <div class="roi-chips"><span class="roi-chip ok">Life +65</span><span class="roi-chip ok">res-safe ครบรวม chaos</span><span class="roi-chip ok">2 charm slots</span><span class="roi-chip bad">แลก flask life recovery 28%</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost">2 div</span><div class="stars">★★★★<span class="off">★</span></div><div class="scorelbl">คุ้มค่า 4/5</div></div>
+      </div>
+
+      <div class="roi-card blue">
+        <div class="roi-rank">7<small>1 ex</small></div>
+        <div>
+          <div class="roi-title">Grim Eye (Lazuli Ring) → แทน Soul Grasp (แหวน 1) — เฉพาะสายเน้นอยู่รอด</div>
+          <div class="roi-desc">Adds 12–21 Phys (16.5) · <b>+234 accuracy</b> · +13 all Attributes · <b>+20% fire · +7% chaos</b> → chaos 26→33 · fire overcap +20 (แก้จุดอ่อน fire overcap 0) · Str/Dex/Int เท่าเดิม 172/118/78<br><span class="warn">แลก: flat รวม 39 → 16.5 (−22.5 avg ≈ DPS −3 ถึง −4%) + เสีย 8.7 regen · ถ้าเน้น DPS ล้วน → เก็บ Soul Grasp ไว้</span></div>
+          <div class="roi-chips"><span class="roi-chip ok">Chaos 26 → 33</span><span class="roi-chip ok">fire overcap +20</span><span class="roi-chip ok">accuracy +234</span><span class="roi-chip bad">flat −22.5 (DPS −3–4%)</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost">1 ex</span><div class="stars">★★★<span class="off">★★</span></div><div class="scorelbl">คุ้มค่า 3.5/5</div></div>
+      </div>
+
+      <div class="roi-card red">
+        <div class="roi-rank">8<small>ช้า</small></div>
+        <div>
+          <div class="roi-title">❌ Viper Cap (Constricting Command) + รีโหนด Surrounded — ยังไม่คุ้ม</div>
+          <div class="roi-desc">ถอด Rune Shelter → <b>Fire 45/ Light 23 หาย → res พัง</b> (ต้องชดเชย +45 fire / +19 light) · ES −217 · Armour −~1,095 + เสีย +40% armour applies · Accuracy −166 (แล้ว Frantic Fighter ยัง −30% accuracy rating) · ต้องลง ~19 แต้ม (Frantic Fighter 3 · Thrill of Battle 5 · In the Thick of It 4 · Last Stand 2 · Favourable Odds 3 · Tactical Retreat 2) · โบนัสติดแค่ตอน Surrounded (บอสเดี่ยว 1 ตัวไม่ติด — ต้องมี 1–3 ตัวใน 3m)</div>
+          <div class="roi-chips"><span class="roi-chip bad">res พัง −45 fire/−23 light</span><span class="roi-chip bad">ES −217 · Armour −~1,095</span><span class="roi-chip bad">accuracy −166</span><span class="roi-chip">ต้องลง ~19 แต้ม</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost no">ไม่คุ้มตอนนี้</span><div class="stars">★<span class="off">★★★★</span></div><div class="scorelbl">คุ้มค่า 1/5</div></div>
+      </div>
+
+      <div class="roi-card red">
+        <div class="roi-rank">9<small>ช้า</small></div>
+        <div>
+          <div class="roi-title">❌ เลิก Giant's Blood → 1H sword + โล่ unique — ไม่คุ้ม</div>
+          <div class="roi-desc">เสีย <b>off-hand hit</b> (Eviscerate: Both weapons Hit separately while Dual Wielding → ตีด้วยดาบ 2 เล่ม 504 + 531 pDPS = 1,035 pDPS) + เสีย <b>+3 Level of all Attack Skills</b> (28 → 25) → <b>DPS ร่วง ~45–55% (693k → ~300–380k)</b> · Agnar (ดาบ per-level cold) เป็น 2H ต้องมี GB อยู่แล้ว + Brutality II ลด elemental 50% · แต้มที่ได้คืนจาก req (เกือบ 25–28 แต้ม) เอาไปลง Surrounded cluster ชดเชยได้แค่บางส่วน (~450–550k) และติดเงื่อนไข Surrounded</div>
+          <div class="roi-chips"><span class="roi-chip bad">DPS −45–55%</span><span class="roi-chip bad">เสีย +3 skill levels</span><span class="roi-chip">ได้คืน ~25–28 แต้ม</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost no">ไม่คุ้ม</span><div class="stars">★<span class="off">★★★★</span></div><div class="scorelbl">คุ้มค่า 1/5</div></div>
+      </div>
+
+      <div class="roi-card red">
+        <div class="roi-rank">10<small>แพง</small></div>
+        <div>
+          <div class="roi-title">❌ Prism of Belief (+1 Eviscerate) 29–43 div · Megalomaniac (ลุ้น notable) · Controlled Metamorphosis</div>
+          <div class="roi-desc">Prism of Belief: +1 Level of all Eviscerate = <b>+5–7% DPS</b> แต่ราคา 29 div → ไม่คุ้มเทียบของ 1c · Megalomaniac 40c–1 div แต่ notable สุ่ม (2 ตัว) — คุ้มเฉพาะได้ notable ดีครบ · Controlled Metamorphosis −5 ถึง −20% all elemental res = พัง res</div>
+          <div class="roi-chips"><span class="roi-chip bad">29 div ต่อ +5–7% DPS</span><span class="roi-chip bad">−res (Controlled Metamorphosis)</span><span class="roi-chip">Megalomaniac ลุ้นเท่านั้น</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost no">ไม่คุ้ม</span><div class="stars">★<span class="off">★★★★</span></div><div class="scorelbl">คุ้มค่า 1/5</div></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">🗺 แผนที่การอัปเกรด (ทำตามลำดับจากซ้าย → ขวา)</h3>
+    <div class="roadmap">
+      <div class="rm-step free"><div class="rm-no">STEP 1 · ฟรี</div><div class="rm-t">+40 Spirit</div><div class="rm-d">เควสต์ Act 5 · Spirit 125 → 165</div></div>
+      <div class="rm-arrow">→</div>
+      <div class="rm-step free"><div class="rm-no">STEP 2 · ฟรี</div><div class="rm-t">คืน Attr (+5 Dex) → Ignore Pain + Insulated Treads</div><div class="rm-d">+88% stun · ailment 271 · Rage when Hit · ใส่ Goddess of Justice กลับ</div></div>
+      <div class="rm-arrow">→</div>
+      <div class="rm-step cheap"><div class="rm-no">STEP 3 · 1c</div><div class="rm-t">Armageddon Knot → แหวน 2</div><div class="rm-d">flat +7.5 · regen +15.9/s · res 81/84/81 ✓ (หรือ Blight Whorl 1c +acc 324)</div></div>
+      <div class="rm-arrow">→</div>
+      <div class="rm-step mid"><div class="rm-no">STEP 4 · 70c–3div</div><div class="rm-t">Against the Darkness</div><div class="rm-d">70c: max lightning 76% + overcap +16 / chaos +8 · 3div: +6% DPS</div></div>
+      <div class="rm-arrow">→</div>
+      <div class="rm-step mid"><div class="rm-no">STEP 5 · 2div</div><div class="rm-t">Rapture Twine → เข็มขัด</div><div class="rm-d">Life 1,978 (+65) · chaos คงเดิม · 2 charms</div></div>
+      <div class="rm-arrow">→</div>
+      <div class="rm-step mid"><div class="rm-no">STEP 6 · 1ex</div><div class="rm-t">Grim Eye → แหวน 1 (ออปชัน)</div><div class="rm-d">chaos 26→33 · fire overcap +20 · acc +234 (แลก flat −22.5)</div></div>
+      <div class="rm-arrow">→</div>
+      <div class="rm-step no"><div class="rm-no">ข้าม</div><div class="rm-t">❌ Viper Cap/Surrounded · ❌ เลิก Giant's Blood · ❌ Prism 29div</div><div class="rm-d">พัง res/เสีย DPS มหาศาล — ยังไม่คุ้ม</div></div>
+    </div>
+
+    <div class="callout green" style="margin-top:12px">
+      <b>สรุป 3 อย่างแรกที่ควรทำก่อนเลย (ฟรีทั้งหมด + 1c):</b> ① <b>+40 Spirit</b> (เควสต์ Act 5) → ② <b>คืน Attribute (+5 Dex) 1 จุด</b> ไป <b>Ignore Pain + Insulated Treads</b> + ใส่ <b>Goddess of Justice</b> กลับ → ③ <b>Armageddon Knot 1c</b> แทน Soul Whorl (หรือ Blight Whorl ถ้าอยากได้ accuracy) — รวม <b>งบ 1 chaos</b> ได้ stun threshold +88%, ailment threshold 271, flat +7.5, regen +15.9/s, Spirit +40
     </div>
   </div>
 </section>
