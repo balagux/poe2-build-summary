@@ -15,6 +15,8 @@
 | หัวข้อ | เนื้อหา |
 |---|---|
 | สรุป 60 วินาที | จุดแข็ง/จุดอ่อน และ 3 อย่างที่คุ้มที่สุด |
+| ซื้ออะไรก่อน (เห็นผลทันที) | ชุดอัปเกรดที่ผลรวมธาตุยัง cap 75/75/75 + attribute/req ผ่าน โดยไม่ต้องใช้รูนชดเชย (Rune Shelter 5c + Dragon Touch 15c ฯลฯ) + แบนเนอร์สรุปด้านบน |
+| 🧮 เครื่องคิดเลขเปลี่ยนของ | วางข้อความไอเทม (Ctrl+C จากเกม / Copy จาก trade) หรือกดจำลองของแนะนำ → คำนวณ Fire/Cold/Lightning/Chaos, Str/Dex/Int, Life/ES/Pool, Armour/Evasion, Phys/Elemental/Chaos Max Hit ใหม่ทันที + บอกว่าขาดอะไรต้องหาเพิ่ม (ทำงานในเบราว์เซอร์ 100%, จำค่าใน localStorage) |
 | เทียบค่ามาตรฐานคลาส | Life / EHP / DPS เทียบ Master at Arms Lv90–92 (n=100 จากดัชนีสาธารณะ poe.ninja) |
 | ตรวจแนวรับ | Life, Armour, Evasion, Deflect, Block, Res, Max Hit, Recovery, Stun/Ailment, Charm, Quest reward ที่ขาด |
 | ตรวจแนวรุก | Eviscerate Lv28, Support 6 ลิงก์, กลไก Frenzy charge ผ่าน Engage + Greentusk, บัฟ/ตัวคูณ |
@@ -22,7 +24,9 @@
 | แผนอัปเกรด 10 ข้อ | เรียงตามความคุ้มค่า (ฟรี → แพง) พร้อมตัวเลขคาดหวัง |
 | จัด Stat / Attribute | วิธีแก้ปัญหา Str/Dex/Int ไม่พอ (Giant's Blood ×3) ลำดับการเปลี่ยนของ และตัวช่วย reduced Attribute Requirements |
 | ค้นหาแบบกันธาตุพัง (Res-safe) | ตารางว่าช่องไหนถือธาตุอะไร + ลิงก์ค้นหา Instant Buyout ที่บังคับค่า res ขั้นต่ำ + ตัวอย่างที่คำนวณแล้วไม่พังธาตุ/attribute/req |
-| ผลเช็คราคา trade | ตัวอย่างราคาจาก Trade2 API (Instant Buyout) หมวก/ลำตัว/แหวน/ถุงมือ/รองเท้า/Charm/Jewels/อาวุธ/Rune |
+| ผลเช็คราคา trade | ตัวอย่างราคาจาก Trade2 API (Instant Buyout) หมวก/ลำตัว/แหวน/ถุงมือ/รองเท้า/Charm/Jewels/อาวุธ/Rune + กล่อง "Jewel แรงสุดในลิสต์" (max roll 12/12/18 = Plague Solace 3 div) |
+| เข็มขัด: Headhunter / Mageblood | วิเคราะห์ HH (~336 div) vs Mageblood (~390 div) กับบิลด์นี้ — ผลของ legacy, สิ่งที่พังถ้าถอดเข็มขัดเดิม, ตัวอย่าง roll |
+| FAQ: Armour/Evasion 10k–20k? | ทำไมบิลด์เดียวกันเห็น 10k–20k, diminishing return, เป้าที่คุ้มกว่า |
 | พอยพาสซีฟ | โครงสร้างพอยต์, notables, ascendancy, แต้มที่เสียเปล่า (กิ่ง Projectile) |
 | วิธีเล่น/ข้อควรระวัง | ลูปการเล่น, ข้อควรระวังก่อนเปลี่ยนของ |
 
