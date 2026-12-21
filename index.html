@@ -135,6 +135,11 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 .tb-links{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .tb-links a{display:inline-block;font-size:12.5px;font-weight:700;border:1px solid #7a6330;background:#1a1408;color:#ffe0a0;border-radius:999px;padding:5px 14px}
 .tb-links a:hover{background:#2a2110;border-color:#e2b55a;color:#fff;text-decoration:none}
+.jewel-top{margin:6px 0 14px;border:2px solid #e2b55a;border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,#2a1f0c 0%,#151006 55%,#0d1414 100%);box-shadow:0 0 0 1px #5a4721,0 8px 28px rgba(226,181,90,.16);position:relative;overflow:hidden}
+.jewel-top::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 190px at 92% 0%,rgba(226,181,90,.26),transparent 70%);pointer-events:none}
+.jewel-top .jt-title{position:relative;font-size:clamp(16.5px,2.2vw,21px);font-weight:800;color:#fff7e6;margin:9px 0 3px;line-height:1.4}
+.jewel-top .jt-sub{position:relative;font-size:12.5px;color:#e8d9b5;margin:0 0 4px}
+.jewel-top .tb-links{margin-top:10px}
 </style>
 </head>
 <body>
@@ -194,6 +199,7 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
     <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WPwQ7CIBBE_4Vz01jAUvsrxjTYrkpCpYGtsWn67y56qSkH5QSzM2-HmQXUOAZWz8wNaNyd1SxAO3p9tsCWjF2MRfBvA04DNKv36tpqhKvz0xdH-96NPr-B7QEjy2tv8NtDEq2hk72bEOz4WRTz946tCtDAdCTDc7CmNZjHQCP44SCk2klB3oe2I0R-bwiu9kTtTIhfoeBF2wBLlqaIklcFV-WWIqo_KIrvueRSbSjy9y5FqQpBTRIUzhOUU0JaXnu4ZtHZAQAA" target="_blank" rel="noopener">🔎 หมวก exact (Rune Shelter 5c / Ghoul Glance 8c) — Instant Buyout</a>
     <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WPwQ6DIBBE_4WzaRCpir_SNIbqakhQDKCpMf57F3vR6KHlBLMzb4eFOC_96EixEDN4ZXpSEAfVaOVLA1kj0ijtwW4GPw9Q7t67ayU9tMbOB460nRntrdVmAhdYVlrljx6UcA2eaGuCsMd3Ucj3NdkVwIGqUYb3oFWl_C0EShHnGRcMjZPUIwR4p5DMkFgrF76BoUZqB2t0SUiYEAnPKE9OkIz-TOGMUcoywfi5yv2PLmmc0zjh6YkSX1GeF9L6AfkRcC7VAQAA" target="_blank" rel="noopener">🔎 ถุงมือ Dragon Touch 15c (req Int 67) — Instant Buyout</a>
     <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22NywrCMBBFf0VmXVw0RrFbf8GdiIzN1A6kaWgSH4T8uxPFndtz7-FkCBFjCtBlmH3k2UEHgfq04NUSlAbiy5Ow44gPdrfVYcRlguajiXXKvwM6I3hgG2n5DmwE09Nb7jmuq3Bp1VarfbvZafne0Saq4YmlqrTEDIfaFXFAG6ic_6DyBqLS-fG0AAAA" target="_blank" rel="noopener">🔎 Charm 1 ex — Instant Buyout</a>
+    <a href="#jeweltop">💎 Jewel แรงสุดในลิสต์ (max roll 12/12/18 · Plague Solace 3 div) — ดูด้านล่าง</a>
   </div>
 </div>
 
@@ -209,6 +215,7 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
   <a href="#stats">จัด Stat / Attribute</a>
   <a href="#ressafe">ค้นหาแบบกันธาตุพัง (Res-safe)</a>
   <a href="#trade">ผลเช็คราคา trade</a>
+  <a href="#jeweltop">💎 Jewel แรงสุดในลิสต์</a>
   <a href="#belts">เข็มขัด: Headhunter / Mageblood</a>
   <a href="#tree">พอยพาสซีฟ</a>
   <a href="#play">วิธีเล่น/ข้อควรระวัง</a>
@@ -471,7 +478,7 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
         <tr><td><b>แหวน 2</b></td><td>Soul Grasp · Unset Ring</td><td>implicit <b>+1 additional Skill Slot</b> · +13 all Attributes · Adds 12–24 phys + 2–40 light · 8.7 life regen/s · 47% mana regen</td><td><span class="neg">ไม่มี life/res</span> · +13 all attr สำคัญมาก (Int 78/75) — ตัวแทน: Dire Loop (1 ex) ให้ +108 life, +36 Str/Dex แต่ <b>ไม่มี Int</b> → ต้องมี +Int จากชิ้นอื่น</td></tr>
         <tr><td><b>เข็มขัด</b></td><td>Sorrow Girdle · Ornate Belt</td><td><b>+117 life</b> · 2 Charm Slots + 12% reduced Charm Charges used · +18% chaos res (crafted) · +40% cold res · 28% flask life recovery rate · +0.43 flask charges/s · +14 Str/Int</td><td>ดีอยู่แล้ว — เก็บไว้</td></tr>
         <tr><td><b>Charm / Flask</b></td><td>Thawing · Grounding · Silver · Mana Flask + Life Flask</td><td>Grounding คืน life 35–52 เมื่อช็อก · Life Flask +61–65% amount recovered +55–62% charges gained · Mana Flask 51–55% inc recovery rate</td><td><span class="warn">Thawing คืน Mana (33–50) ไม่ใช่ Life</span> → เปลี่ยนเป็นตัวคืน Life (1 ex) · Silver Charm ยังเป็น normal ไม่มี mod รอง</td></tr>
-        <tr><td><b>Jewels ×4</b></td><td>Ruby: Armageddon Bliss · Blight Joy · Glyph Curio · Loath Blood</td><td>รวม ๆ ให้ stun buildup 12–18% · phys/melee/sword damage 8–12% · rage when hit · banner duration</td><td><span class="neg">ไม่มี attack speed; มี dead mod หลายตัว</span>: "from Equipped Shield" (ไม่ถือโล่), "Stun Buildup with Maces" (ใช้ดาบ), "Totem Placement Speed", "Knockback Distance" → เปลี่ยนเป็นตัว physics/melee + stun buildup ราคา 1 vaal–5 ex</td></tr>
+        <tr><td><b>Jewels ×4</b></td><td>Ruby: Armageddon Bliss · Blight Joy · Glyph Curio · Loath Blood</td><td>รวม ๆ ให้ stun buildup 12–18% · phys/melee/sword damage 8–12% · rage when hit · banner duration</td><td><span class="neg">ไม่มี attack speed; มี dead mod หลายตัว</span>: "from Equipped Shield" (ไม่ถือโล่), "Stun Buildup with Maces" (ใช้ดาบ), "Totem Placement Speed", "Knockback Distance" → เปลี่ยนเป็นตัว global phys/melee + stun buildup ราคา <b>2c–5c</b> (สเปกเต็ม 12/12/18 = 3 div · แรง-คุ้ม 11/11/16 เริ่ม 50 ex) — ดู <a href="#jeweltop">Jewel แรงสุดในลิสต์</a></td></tr>
       </tbody>
     </table>
   </div>
@@ -589,16 +596,16 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 
     <div class="step">
       <div class="no">9</div>
-      <h4>Jewels 4 เม็ด: เก็บกวาด dead mod → phys/melee + stun buildup <span class="pill cheap">1 vaal–5 ex</span></h4>
-      <div class="why">Jewel 0.4 ไม่มี % maximum Life (ยืนยันจาก trade: ค้น life% บน jewel ได้ 0 รายการ) — จึงเป็นช่องเพิ่มดาเมจ/ยูทิลเท่านั้น: ปัจจุบันมี dead mod หลายตัว (shield mod, mace stun, totem placement, knockback) และไม่มี attack speed; ตลาด jewel ที่ global phys ≥10% + melee ≥10% มี 77 ชิ้น เริ่ม 1 vaal</div>
+      <h4>Jewels 4 เม็ด: เก็บกวาด dead mod → phys/melee + stun buildup <span class="pill cheap">2c–5c/เม็ด (~11c ทั้ง 4)</span> <a class="btnlink" href="#jeweltop">🔥 ดู Jewel แรงสุดในลิสต์</a></h4>
+      <div class="why">Jewel ใน PoE2 ไม่มี % maximum Life และไม่มี res (ยืนยันจาก trade: ค้น life% บน jewel ได้ 0 รายการ) — จึงเป็นช่องเพิ่มดาเมจ/ยูทิลเท่านั้น: ปัจจุบันมี dead mod หลายตัว (shield mod, mace stun, totem placement, knockback); ตลาด jewel IB ที่ global phys ≥10% + melee ≥10% + stun buildup ≥12% มี <b>164 ชิ้น เริ่ม 2c</b> (สเปกเต็ม 12/12/18 มี 1 ชิ้น 3 div · แรง-คุ้ม 11/11/16 มี 27 ชิ้น เริ่ม 50 ex)</div>
       <div class="meta">
-        <div>Empyrean Ruin · Ruby · <b>1 vaal</b><b>+12% stun threshold · 10% global phys · 11% melee</b></div>
-        <div>Phoenix Flame · Ruby (corrupted) · <b>1 ex</b><b>18% stun buildup · 17% Flammability magnitude · 12% global phys · 12% melee</b></div>
-        <div>Rapture Ember · Ruby · <b>1 ex</b><b>11% global phys · 10% melee · 18% Glory generation · 4% Sand Disk travel</b></div>
-        <div>Behemoth Creed · Ruby · <b>5 ex</b><b>12% stun buildup · 12% global phys · 10% melee</b></div>
-        <div>Foe Cut · Ruby · <b>4 ex</b><b>11% global phys · 11% melee · 9% warcry CDR · 17% mace stun (dead)</b></div>
+        <div>Dragon Prism · Ruby · <b>2c</b><b>18% stun buildup (เต็ม) · 10% global phys · 10% melee · 12% knockback</b></div>
+        <div>Hypnotic Wound · Ruby (corrupted) · <b>2c</b><b>13% stun buildup · 11% global phys · 11% melee · 5% Sand Disk travel</b></div>
+        <div>Pandemonium Essence · Ruby (corrupted) · <b>3c</b><b>8% life regen rate · 14% stun buildup · 10% global phys · 12% melee</b></div>
+        <div>Bramble Hope · Ruby · <b>4c</b><b>14% stun buildup · 10% stun threshold · 10% global phys · 10% melee</b></div>
+        <div>Empyrean Ornament · Ruby · <b>50 ex (~3.8c)</b><b>16% stun buildup · 12% melee · 11% global phys · 8% warcry CDR</b></div>
       </div>
-      <p class="small muted" style="margin:10px 0 0">ผลต่อ DPS: จำกัด (ของเดิมให้ 8–12% phys/melee อยู่แล้ว) — ทำหลังจากเรื่อง life/res จบ; เน้นเปลี่ยนเม็ดที่มี dead mod เยอะสุดก่อน (Glyph Curio, Blight Joy, Armageddon Bliss)</p>
+      <p class="small muted" style="margin:10px 0 0">ผลต่อ DPS: จำกัด (~+2–4% เพราะเป็น additive กับ inc อื่นที่มีเยอะ) — ทำหลังจากเรื่อง life/res จบ; เน้นเปลี่ยนเม็ดที่มี dead mod เยอะสุดก่อน <b>Armageddon Bliss → Loath Blood → Blight Joy → Glyph Curio</b> · รายละเอียด/ลิงก์ทั้งหมดอยู่ในหัวข้อ <a href="#jeweltop">💎 Jewel แรงสุดในลิสต์</a></p>
     </div>
 
     <div class="step">
@@ -621,10 +628,10 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
       <li><b>ลำตัว → Viper Guardian Death Mail (3 ex)</b>: +227 life, +40 Spirit, +27 Dex, +32% light res (เท่าเดิม), 23.2 regen/s, 567/516 · เทียบเดิม: <b>+166 life, +10 Spirit, +27 Dex, +23 regen/s</b>, light เท่าเดิม, cold −10 (เหลือ 70 ต้องเติม 5), armour/evasion −269/−222 base และเสีย Deflection 15%</li>
       <li><b>ถุงมือ → Armageddon Palm (5c)</b>: +153 life, +31 Dex, +26 cold, +2 melee, ES 105 · เทียบเดิม: <b>+153 life, +13 Dex</b>, cold −8 (รวม rune เดิม 34 → 26) → เติม cold อีก ~13%</li>
       <li><b>Charm → Botanic Thawing Charm of the Sylvan (1 ex)</b>: Recover 227 Life เมื่อ Frozen + 0.25 charges/s</li>
-      <li><b>Jewel 4 เม็ด → ตัวละ 1 vaal–1 ex</b> (Empyrean Ruin / Phoenix Flame / Rapture Ember ฯลฯ) เพื่อแทน dead mod</li>
+      <li><b>Jewel 4 เม็ด → 2–5c/เม็ด (~11c ทั้ง 4)</b> (Dragon Prism 2c + Hypnotic Wound 2c + Pandemonium Essence 3c + Bramble Hope 4c — ดู <a href="#jeweltop">💎 Jewel แรงสุดในลิสต์</a>) เพื่อแทน dead mod</li>
       <li><b>ฟรี:</b> +40 Spirit เควสต์ Act 5 · respec 4 แต้ม Projectile → Ignore Pain + Insulated Treads</li>
     </ul>
-    <p class="small" style="margin:0;color:#cfd6de"><b>รวมค่าใช้จ่ายตัวอย่าง ≈ 3 ex + 5c + 1 ex + ~4 ex ≈ 8–10 ex (≈ 0.03 divine)</b> → Life <b>1,583 → ~1,900 (+20%)</b>, regen −35 → <b>−12/s</b> (regen +23/s), Spirit 125→135 (+40 จากเควสต์ = 175), stun threshold +88%, ได้ ailment threshold, Dex เหลือเฟือ — <b>แต่ต้องแก้ cold res ที่ขาดรวม ~13% และอย่าลืม attribute Int (ถ้าเปลี่ยนแหวนเป็น Dire Loop)</b></p>
+    <p class="small" style="margin:0;color:#cfd6de"><b>รวมค่าใช้จ่ายตัวอย่าง ≈ 3 ex + 5c + 1 ex + ~11c ≈ 16c (≈ 0.7 divine)</b> → Life <b>1,583 → ~1,900 (+20%)</b>, regen −35 → <b>−12/s</b> (regen +23/s), Spirit 125→135 (+40 จากเควสต์ = 175), stun threshold +88%, ได้ ailment threshold, Dex เหลือเฟือ — <b>แต่ต้องแก้ cold res ที่ขาดรวม ~13% และอย่าลืม attribute Int (ถ้าเปลี่ยนแหวนเป็น Dire Loop)</b></p>
     <p class="small muted" style="margin:6px 0 0">ถ้าซื้อเพิ่ม: หมวก Hate Crest 4c (+120 life +32 Int +42% applies) หรือ Fate Crown 5c (+100 life +26 Int +40% fire) + แหวน Dire Loop 1 ex (+108 life +36 Str/Dex) → Life แตะ <b>2,100–2,300</b> ในงบรวมไม่ถึง 1 div (แต่ต้องจัด res/attribute ตามที่ระบุในแต่ละข้อ)</p>
   </div>
 </section>
@@ -873,39 +880,50 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
         <tr><td class="px">1 ex</td><td><span class="itn">Floral Thawing Charm of the Apprentice</span></td><td class="mods">Used when you become Frozen · Recover 37 Life · 16% reduced Charges per use</td></tr>
       </tbody></table></div>
 
-    <h3>7) Jewels — สูตรที่แนะนำให้ซื้อ: <b>Jewel rare (base Ruby)</b> · inc Global Physical ≥10% · inc Melee ≥10% · inc Stun Buildup ≥12% <span class="pill cheap">Instant Buyout · 164 ชิ้น · 2c–5c</span> <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6XPzQ6CMAwA4HfpmZj9kBF4FWPIhGJmJpCtqITw7ha8QOTmTlt_vnYTRLI0RCgm6HpyXQsFRKyGYK8eYU6gcZ4wrAU09lhu3ptrZQlvXRh3zh1f6Bcj2OBon-MQ83ySdQNGzt8BnLNtDZvBnHA1h_Hde1c5Oi0NpdRSyDxNc8O1T-sHXPyHY1wKVmsXly9wY2N9xDk5VoRQ2iid6X8UpXNtMmnkL6IOkMtBaP4AxhKLAIoBAAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหา Jewels (IB · 164)</a></h3>
+    <div class="jewel-top" id="jeweltop">
+      <span class="tb-badge">🔥 แรงสุดในลิสต์ · Jewel · Instant Buyout</span>
+      <div class="jt-title">Jewel แรงสุดสำหรับบิลด์นี้: <b>Global Physical Damage 12% + Melee Damage 12% + Stun Buildup 18%</b></div>
+      <div class="jt-sub">base <b>Ruby</b> (เหมือนเม็ดเดิม) · ทุกลิสต์เป็น <b>Instant Buyout</b> เรียงราคาถูก→แพง (เช็ค 21 ธ.ค. 2026 ~12:00) · <b>ไม่กระทบ res / attribute</b> — ใส่แทนเม็ดเดิมได้เลย</div>
+      <div class="tb-links">
+        <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6XPzQ6CMAwA4HfpmRi2kSG8ijFkQjEzU8hWVEJ4dzu8QOTmTlt_vnYTBDI0BCgn6Hqy3QNKCFgP3lwcwpxAax2hXwpo7LFavVfX2hBeOz9unBu-0EXDG29pm-MQ83ySZQNGTt8BnDOPBlaDOWEbDuO7d7a2dIgNlVAiFUWWFZprn8YNGP27ZVxIVhsb4he4sTUu4JzsK2kqlZYqV_8oUhVK50KLX-S4g5x3QvMHY10_9YoBAAA" target="_blank" rel="noopener">⚡ แรงสุดเป๊ะ 12/12/18 · 1 ชิ้น — Plague Solace 3 div</a>
+        <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6XPzQ6CMAwA4HfpmRi24Qi8ijFkQjEzU8hWVEJ4dzu8QOTmTlt_vnYTBDI0BCgn6Hqy3QNKCFgP3lwcwpxAax2hXwpo7LFavVfX2hBeOz9unBu-0EXDG29pm-MQ83ySZQNGTt8BnDOPBlaDOWEbDuO7d7a2dIgNlVAiFUWWFZprn8YNGP27ZVxIVhsb4he4sTUu4JzsK2kqlZYqV_8oUhVK50KLX-S4g5x3QvMHyB_sJooBAAA" target="_blank" rel="noopener">🔥 สายแรง max-roll 12/12/15+ · 8 ชิ้น เริ่ม 1 div</a>
+        <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6XPzQ6CMAwA4HfpmRjGyAi8ijFkQjE1E8hWVEJ4dwteIHJzp60_X7sJAlseAhQTdD1T10IBAavB26tDmCNoyDH6tYDHHsvNe3OtLOOt8-POueML3WJ464n3OQkJLydaNxDk_B0gOdvWsBksCaoljO_eUUV8WhpKpVWs8jTNjdQ-rRtw8R8kuFKi1hSWL0hjY13AOTpW4jjRJtGZ_kdJdK5Npoz6RcwBcjkIzR-VJv5_igEAAA" target="_blank" rel="noopener">💪 สายแรง-คุ้ม 11/11/16+ · 27 ชิ้น เริ่ม 50 ex (~3.8c)</a>
+        <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6XPzQ6CMAwA4HfpmZj9kBF4FWPIhGJmJpCtqITw7ha8QOTmTlt_vnYTRLI0RCgm6HpyXQsFRKyGYK8eYU6gcZ4wrAU09lhu3ptrZQlvXRh3zh1f6Bcj2OBon-MQ83ySdQNGzt8BnLNtDZvBnHA1h_Hde1c5Oi0NpdRSyDxNc8O1T-sHXPyHY1wKVmsXly9wY2N9xDk5VoRQ2iid6X8UpXNtMmnkL6IOkMtBaP4AxhKLAIoBAAA" target="_blank" rel="noopener">✅ สูตรแนะนำ 10/10/12+ · 164 ชิ้น 2–5c (คุ้มสุดสำหรับซื้อจริง)</a>
+        <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42PwQqDMAyG3yVnGa0Vh77KGNJpHBmdShu3ifjuS91FwcNySv4_-ZLMENjyGKCcoR-Y-g5KCFiP3t4cwpJAS47Rrw08DVht6k1aW8Z776cd54FvdJHhrSfeeyIJXiJZLxDI5bdAPNs1sFksBjUi42dwVBOf4kCljVa6yLIil96XdSNG_pMErpVQGwrxBRlsrQu4JMcUpVKTp-Zs_qNcD6TlCydNLFhFAQAA" target="_blank" rel="noopener">🔍 แบบกว้าง 10/10 · 1,703 ชิ้น (เลือกมอดที่ 4 เอง)</a>
+      </div>
+    </div>
+
+    <h3>7) Jewels — ซื้อแบบไหน / ออฟอะไร <span class="pill cheap">Instant Buyout · 164 ชิ้น · 2c–5c</span></h3>
     <div style="overflow-x:auto"><table class="trade">
       <thead><tr><th>ราคา</th><th>ไอเทม</th><th>mods (ออฟที่ได้)</th></tr></thead>
       <tbody>
-        <tr><td class="px">2 chaos</td><td><span class="itn">Hypnotic Wound</span> <span class="base">Ruby (corrupted)</span></td><td class="mods">13% increased Stun Buildup · 11% global phys · 11% melee · 5% Sand Disk Travel</td></tr>
-        <tr><td class="px">2 chaos</td><td><span class="itn">Dragon Prism</span> <span class="base">Ruby</span></td><td class="mods"><b>18% increased Stun Buildup</b> (max) · 10% global phys · 10% melee · 12% Knockback Distance</td></tr>
-        <tr><td class="px">3 chaos</td><td><span class="itn">Pandemonium Essence</span> <span class="base">Ruby (corrupted)</span></td><td class="mods">8% increased Life Regeneration rate · 14% Stun Buildup · 10% global phys · 12% melee</td></tr>
-        <tr><td class="px">4 chaos</td><td><span class="itn">Bramble Hope</span> <span class="base">Ruby</span></td><td class="mods">14% Stun Buildup · 10% increased Stun Threshold · 10% global phys · 10% melee</td></tr>
-        <tr><td class="px">4 chaos</td><td><span class="itn">Rapture Glimmer</span> <span class="base">Ruby</span></td><td class="mods">14% Stun Buildup · 12% global phys · 10% melee · 17% increased Glory generation for Banner Skills</td></tr>
-        <tr><td class="px">1 ex</td><td><span class="itn">Phoenix Flame</span> <span class="base">Ruby (corrupted)</span></td><td class="mods"><b>18% Stun Buildup · 12% global phys · 12% melee</b> (roll สูงสุด) · 17% Flammability Magnitude</td></tr>
+        <tr><td class="px">2 chaos</td><td><span class="itn">Dragon Prism</span> <span class="base">Ruby</span></td><td class="mods"><b>18% increased Stun Buildup (เต็ม)</b> · 10% Global Phys · 10% Melee · 12% Knockback Distance <span class="ok">— คุ้มสุด 2c</span></td></tr>
+        <tr><td class="px">2 chaos</td><td><span class="itn">Hypnotic Wound</span> <span class="base">Ruby (corrupted)</span></td><td class="mods">13% Stun Buildup · 11% Global Phys · 11% Melee · 5% Sand Disk Travel Distance</td></tr>
+        <tr><td class="px">3 chaos</td><td><span class="itn">Pandemonium Essence</span> <span class="base">Ruby (corrupted)</span></td><td class="mods">8% increased Life Regeneration rate · 14% Stun Buildup · 10% Global Phys · 12% Melee</td></tr>
+        <tr><td class="px">4 chaos</td><td><span class="itn">Bramble Hope</span> <span class="base">Ruby</span></td><td class="mods">14% Stun Buildup · <b>10% increased Stun Threshold</b> · 10% Global Phys · 10% Melee</td></tr>
+        <tr><td class="px">4 chaos</td><td><span class="itn">Rapture Glimmer</span> <span class="base">Ruby</span></td><td class="mods">14% Stun Buildup · 12% Global Phys · 10% Melee · 17% increased Glory generation for Banner Skills</td></tr>
+        <tr><td class="px">50 exalted <span class="dim">(~3.8c)</span></td><td><span class="itn">Empyrean Ornament</span> <span class="base">Ruby</span></td><td class="mods"><b>16% Stun Buildup · 12% Melee · 11% Global Phys</b> · 8% Warcry Cooldown Recovery Rate <span class="ok">— แรง-คุ้ม</span></td></tr>
+        <tr><td class="px">50 exalted <span class="dim">(~3.8c)</span></td><td><span class="itn">Sol Creed</span> <span class="base">Ruby</span></td><td class="mods"><b>17% Stun Buildup · 11% Global Phys · 11% Melee</b> · 7% Bleeding Duration</td></tr>
       </tbody></table></div>
 
-    <h4 style="margin:12px 0 4px">แรงสุดในลิสต์ (max roll: phys ≥12% · melee ≥12% · Stun Buildup ≥15%) <span class="pill mid">Instant Buyout · 8 ชิ้น · เริ่ม 1 divine</span> <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6XPzQ6CMAwA4HfpmRi24Qi8ijFkQjEzU8hWVEJ4dzu8QOTmTlt_vnYTBDI0BCgn6Hqy3QNKCFgP3lwcwpxAax2hXwpo7LFavVfX2hBeOz9unBu-0EXDG29pm-MQ83ySZQNGTt8BnDOPBlaDOWEbDuO7d7a2dIgNlVAiFUWWFZprn8YNGP27ZVxIVhsb4he4sTUu4JzsK2kqlZYqV_8oUhVK50KLX-S4g5x3QvMHyB_sJooBAAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหา Jewels แรงสุด (IB · 8)</a></h4>
+    <h4 style="margin:12px 0 4px">🔥 สายแรงสุด (max roll: phys ≥12% · melee ≥12% · Stun Buildup ≥15%) <span class="pill mid">Instant Buyout · 8 ชิ้น · เริ่ม 1 divine</span></h4>
     <div style="overflow-x:auto"><table class="trade">
       <thead><tr><th>ราคา</th><th>ไอเทม</th><th>mods</th></tr></thead>
       <tbody>
-        <tr><td class="px">1 divine</td><td><span class="itn">Oblivion Joy</span> <span class="base">Ruby</span></td><td class="mods">17% Stun Buildup · 12% global phys · 12% melee · <span class="warn">4% of Skill Mana Costs Converted to Life Costs (ติดลบ)</span></td></tr>
-        <tr><td class="px">2 divine</td><td><span class="itn">Fulgent Shard</span> <span class="base">Ruby</span></td><td class="mods">16% Stun Buildup · 12% global phys · 12% melee · 11% Knockback Distance</td></tr>
-        <tr><td class="px">3 divine</td><td><span class="itn">Plague Solace</span> <span class="base">Ruby</span></td><td class="mods"><b>18% Stun Buildup · 12% global phys · 12% melee</b> · 9% Warcry Cooldown Recovery Rate — <b>ตัวจริง max roll ไม่มีมอดเสีย</b></td></tr>
-        <tr><td class="px">4 divine</td><td><span class="itn">Pandemonium Heart</span> <span class="base">Ruby</span></td><td class="mods"><b>+1% to Maximum Fire Resistance</b> · 16% Stun Buildup · 12% global phys · 12% melee</td></tr>
-        <tr><td class="px">8 divine</td><td><span class="itn">Vivid Splinter</span> <span class="base">Ruby</span></td><td class="mods">9% increased Life Regeneration rate · 15% Stun Buildup · 12% global phys · 12% melee</td></tr>
+        <tr><td class="px">1 divine</td><td><span class="itn">Oblivion Joy</span> <span class="base">Ruby</span></td><td class="mods">17% Stun Buildup · 12% Global Phys · 12% Melee · <span class="warn">4% of Skill Mana Costs Converted to Life Costs (มีข้อเสีย)</span></td></tr>
+        <tr><td class="px">2 divine</td><td><span class="itn">Fulgent Shard</span> <span class="base">Ruby</span></td><td class="mods">16% Stun Buildup · 12% Global Phys · 12% Melee · 11% Knockback Distance</td></tr>
+        <tr><td class="px">3 divine</td><td><span class="itn">Chimeric Flame</span> <span class="base">Ruby</span></td><td class="mods">16% Stun Buildup · 12% Global Phys · 12% Melee · 9% Knockback Distance</td></tr>
+        <tr><td class="px">3 divine</td><td><span class="itn">Plague Solace</span> <span class="base">Ruby</span></td><td class="mods"><b>18% Stun Buildup (เต็ม) · 12% Global Phys (เต็ม) · 12% Melee (เต็ม)</b> · 9% Warcry Cooldown Recovery Rate — <b>แรงสุดในลิสต์ ไม่มีมอดเสีย</b></td></tr>
+        <tr><td class="px">4 divine</td><td><span class="itn">Pandemonium Heart</span> <span class="base">Ruby</span></td><td class="mods"><b>+1% to Maximum Fire Resistance</b> · 16% Stun Buildup · 12% Global Phys · 12% Melee <span class="ok">— สายอยู่รอดสุด</span></td></tr>
+        <tr><td class="px">5 divine</td><td><span class="itn">Glyph Blood</span> <span class="base">Ruby</span></td><td class="mods">17% Stun Buildup · 15% Flammability Magnitude · 12% Global Phys · 12% Melee</td></tr>
+        <tr><td class="px">8 divine</td><td><span class="itn">Vivid Splinter</span> <span class="base">Ruby</span></td><td class="mods">9% increased Life Regeneration rate · 15% Stun Buildup · 12% Global Phys · 12% Melee</td></tr>
       </tbody></table></div>
 
-    <div class="links">
-      <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6XPzQ6CMAwA4HfpmZj9kBF4FWPIhGJmJpCtqITw7ha8QOTmTlt_vnYTRLI0RCgm6HpyXQsFRKyGYK8eYU6gcZ4wrAU09lhu3ptrZQlvXRh3zh1f6Bcj2OBon-MQ83ySdQNGzt8BnLNtDZvBnHA1h_Hde1c5Oi0NpdRSyDxNc8O1T-sHXPyHY1wKVmsXly9wY2N9xDk5VoRQ2iid6X8UpXNtMmnkL6IOkMtBaP4AxhKLAIoBAAA" target="_blank" rel="noopener">Instant Buyout · สูตรแนะนำ: phys≥10 + melee≥10 + stun buildup≥12 (164 · 2c+)</a>
-      <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6XPzQ6CMAwA4HfpmRi24Qi8ijFkQjEzU8hWVEJ4dzu8QOTmTlt_vnYTBDI0BCgn6Hqy3QNKCFgP3lwcwpxAax2hXwpo7LFavVfX2hBeOz9unBu-0EXDG29pm-MQ83ySZQNGTt8BnDOPBlaDOWEbDuO7d7a2dIgNlVAiFUWWFZprn8YNGP27ZVxIVhsb4he4sTUu4JzsK2kqlZYqV_8oUhVK50KLX-S4g5x3QvMHyB_sJooBAAA" target="_blank" rel="noopener">Instant Buyout · แรงสุด max roll: phys≥12 + melee≥12 + stun buildup≥15 (8 · 1 div+)</a>
-      <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42PwQqDMAyG3yVnGa0Vh77KGNJpHBmdShu3ifjuS91FwcNySv4_-ZLMENjyGKCcoR-Y-g5KCFiP3t4cwpJAS47Rrw08DVht6k1aW8Z776cd54FvdJHhrSfeeyIJXiJZLxDI5bdAPNs1sFksBjUi42dwVBOf4kCljVa6yLIil96XdSNG_pMErpVQGwrxBRlsrQu4JMcUpVKTp-Zs_qNcD6TlCydNLFhFAQAA" target="_blank" rel="noopener">Instant Buyout · แบบกว้าง: phys≥10 + melee≥10 (1,703 · 1c+) — เลือกมอดที่ 4 เอง (Stun Threshold / Life Regen / Warcry CDR ฯลฯ)</a>
-    </div>
-
     <div class="callout green" style="margin-top:8px">
-      <b>ซื้อแบบไหน / ออฟอะไร:</b> base <b>Ruby</b> (เหมือนเม็ดเดิม ใส่ช่องเดิมได้เลย) · ออฟที่ต้องมี: <b>#% increased Global Physical Damage ≥10%</b> (max 12) + <b>#% increased Melee Damage ≥10%</b> (max 12) + <b>#% increased Stun Buildup ≥12%</b> (max 18) · ออฟที่ 4 เลือก: <b>Stun Threshold / Life Regeneration rate / Warcry Cooldown Recovery / Glory generation for Banner / +1% max Fire Res</b> (มีงบ) — เลี่ยง Totem Placement speed, Mace Stun Buildup, Knockback, Flammability Magnitude, Sand Disk Travel · <b>ไม่กระทบ res/attr เลย</b> (jewel ปัจจุบันก็ไม่มี res/attr) → เปลี่ยนได้ไม่เสี่ยงพัง · <b>4 เม็ด ≈ 8–16c</b> (Hypnotic Wound 2c + Dragon Prism 2c + Pandemonium Essence 3c + Bramble Hope 4c = 11c): เพิ่ม inc damage รวม ~+10–15% (≈ DPS จริง +2–4%), Stun Buildup รวม +~10–20% → ศัตรูติด stun ง่ายขึ้น (กันโดนตี = defense ทางอ้อม) — เป็นของ “ถูก ๆ เติมให้ครบ” ไม่ใช่ของหลักกันวูบ (ของกันวูบหลักยังเป็นหมวก+ถุงมือในหัวข้อ “ซื้ออะไรก่อน”)
-      <br><b>ตัวแรงสุดในลิสต์:</b> ถูกสุดคือ <b>Phoenix Flame 1 ex</b> (18% stun · 12% phys · 12% melee · corrupted) · ตัวจริง max roll ไม่มีมอดเสียคือ <b>Plague Solace 3 div</b> (18% stun · 12/12 · 9% Warcry CDR) · สายอยู่รอดสุด <b>Pandemonium Heart 4 div</b> (+1% max fire res · 16% stun · 12/12)
-      <br><b>แทนเม็ดไหนก่อน:</b> <b>Armageddon Bliss</b> (มอด 23% shield A/E/ES เดด — บิลด์ถือ 2H greatsword คู่ ไม่มีโล่) → <b>Loath Blood</b> (Knockback เดด + roll ต่ำสุด: melee 10% / stun 15%) → <b>Blight Joy</b> (20% Mace Stun Buildup เดด — ใช้ greatsword) → <b>Glyph Curio</b> (Totem speed เดด แต่มี <b>Gain 3 Rage when Hit</b> — เก็บไว้เป็นเม็ดสุดท้ายถ้าไม่อยากเสีย rage)
+      <b>ซื้อแบบไหน / ออฟอะไร:</b> jewel rare base <b>Ruby</b> (เหมือนเม็ดเดิม) · <b>ออฟที่ต้องมี 3 อย่าง:</b> <b>#% increased Global Physical Damage ≥10%</b> (เต็ม 12) + <b>#% increased Melee Damage ≥10%</b> (เต็ม 12) + <b>#% increased Stun Buildup ≥12%</b> (เต็ม 18) · <b>มอดที่ 4 เลือก:</b> <b>Stun Threshold</b> / <b>Life Regeneration rate</b> / <b>Warcry Cooldown Recovery Rate</b> / <b>Glory generation for Banner Skills</b> / <b>+1% Maximum Fire Resistance</b> (แพง) · <b>เลี่ยง:</b> Totem Placement speed, Mace Stun Buildup, Knockback, Flammability Magnitude, Sand Disk Travel, % Mana Costs Converted to Life Costs · <b>ไม่มีมอด res / attribute</b> → เปลี่ยนได้ไม่เสี่ยงพัง res · <b>ถูกสุดที่คุ้ม:</b> Dragon Prism <b>2c</b> (Stun Buildup 18% เต็ม) · <b>งบ 11c</b> ได้ 4 เม็ด: Dragon Prism 2c + Hypnotic Wound 2c + Pandemonium Essence 3c + Bramble Hope 4c → inc damage รวม ~+15–20%, Stun Buildup รวม ~+20% (ศัตรูติด stun ง่ายขึ้น = กันโดนตีทางอ้อม) — <b>ของถูก ๆ เติมให้ครบ ไม่ใช่ของหลักกันวูบ</b> (ของกันวูบหลัก = หมวก+ถุงมือในหัวข้อ “ซื้ออะไรก่อน”)
+      <br><b>แรงสุดในลิสต์:</b> <b>Plague Solace 3 div</b> = 18% Stun Buildup + 12% Global Phys + 12% Melee (เต็มทั้ง 3) + 9% Warcry CDR — ไม่มีมอดเสีย · อยากได้มอดอยู่รอดด้วย: <b>Pandemonium Heart 4 div</b> (+1% max fire res · 16% stun · 12/12) · อยากได้แบบ <b>แรง-คุ้ม</b>: <b>Empyrean Ornament 50 ex (~3.8c)</b> (16% stun · 12% melee · 11% phys · 8% Warcry CDR) — ถูกกว่า Plague Solace ~19 เท่า ได้ผลราว ~90%
+      <br><b>แทนเม็ดไหนก่อน:</b> <b>Armageddon Bliss</b> (มอด 23% shield A/E/ES เดด — บิลด์ถือ 2H sword ไม่มีโล่) → <b>Loath Blood</b> (Knockback เดด + roll ต่ำ: melee 10% / stun 15%) → <b>Blight Joy</b> (20% Mace Stun Buildup เดด — ใช้ sword) → <b>Glyph Curio</b> (Totem speed เดด แต่มี <b>Gain 3 Rage when Hit</b> — เก็บไว้เป็นเม็ดสุดท้าย)
+      <br><span class="small muted">หมายเหตุ: jewel ใน PoE2 ไม่มี % maximum Life และไม่มี res — ค้น “increased maximum Life” บน jewel = 0 รายการ; ช่วยแนวรับได้แค่ทางอ้อม (Stun Threshold, Life Regeneration rate, Stun Buildup เพื่อ stun ศัตรูก่อน)</span>
     </div>
 
     <h3>8) อาวุธ — ฟิลเตอร์: 2H sword rare · +3 Level of all Attack Skills · inc Physical Damage ≥150% <span class="pill mid">Instant Buyout · 8,841 ชิ้น</span> <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22P0QqDMAxF_yXPImoVN39lDOlsHIXOljbOifjvS92LMvPU3Htzki4QSNIYoFnAOtJ2gAYCdqOXD4OwJtBrQ-i3AM0O212_e3aS8Gn9fOBMKJ0dUppsmKxXkeal13RMscSLuJLtFsbdfqvYk4OC3QlsaMUyfpzRnaY0DrQiE1VeZqKuOfuWZsTIf2mGC4YqHeJfeK6XJuCanELyKrvmoiyKyx-ErRPM_URavz_bLFdPAQAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหาใน trade</a></h3>
