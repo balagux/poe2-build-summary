@@ -140,14 +140,23 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 .jewel-top .jt-title{position:relative;font-size:clamp(16.5px,2.2vw,21px);font-weight:800;color:#fff7e6;margin:9px 0 3px;line-height:1.4}
 .jewel-top .jt-sub{position:relative;font-size:12.5px;color:#e8d9b5;margin:0 0 4px}
 .jewel-top .tb-links{margin-top:10px}
-.calc-grid{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:16px;align-items:start}
+.calc-grid{display:grid;grid-template-columns:minmax(300px,410px) minmax(0,1fr);gap:16px;align-items:start}
 .calc-grid>div{min-width:0}
 @media(max-width:980px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
-.calc-field{margin-bottom:10px}
+.calc-field{margin-bottom:8px}
 .calc-field label{display:block;font-size:12.5px;color:#e8d9b5;font-weight:700;margin-bottom:4px}
-.calc-field select,.calc-field textarea{width:100%;box-sizing:border-box;background:#0a1119;color:#eef3f8;border:1px solid #2a3a4c;border-radius:10px;padding:8px 10px;font-size:13px;font-family:inherit}
-.calc-field textarea{font-family:Consolas,Menlo,monospace;font-size:12px;line-height:1.45;resize:vertical;white-space:pre;min-height:170px}
-.calc-field select:focus,.calc-field textarea:focus{outline:none;border-color:#e2b55a}
+.calc-field select,.calc-field textarea,.calc-field input[type=text]{width:100%;box-sizing:border-box;background:#0a1119;color:#eef3f8;border:1px solid #2a3a4c;border-radius:10px;padding:8px 10px;font-size:13px;font-family:inherit}
+.calc-field textarea{font-family:Consolas,Menlo,monospace;font-size:12px;line-height:1.45;resize:vertical;white-space:pre;min-height:150px}
+.calc-field select:focus,.calc-field textarea:focus,.calc-field input[type=text]:focus{outline:none;border-color:#e2b55a}
+.calc-simple{border:1px solid #2f4256;border-radius:12px;padding:10px 12px;background:#0b131c;margin-bottom:10px}
+.calc-simple-head{font-size:12.5px;font-weight:800;color:#ffe0a0;margin-bottom:8px;line-height:1.45}
+.calc-nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.calc-nums label{display:block;font-size:11px;color:#c8d3df;font-weight:700;line-height:1.3}
+.calc-nums input{width:100%;box-sizing:border-box;margin-top:2px;background:#0a1119;color:#eef3f8;border:1px solid #2a3a4c;border-radius:8px;padding:5px 7px;font-size:13px;font-family:inherit}
+.calc-nums input:focus{outline:none;border-color:#e2b55a}
+.calc-req,.calc-paste{margin-top:8px;border:1px solid #223142;border-radius:10px;padding:7px 10px;background:#0a121b}
+.calc-req summary,.calc-paste summary{cursor:pointer;font-size:12.5px;color:#cfe0f0;font-weight:700;line-height:1.45}
+.calc-req[open] summary,.calc-paste[open] summary{color:#ffe0a0;margin-bottom:4px}
 .calc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .cbtn{cursor:pointer;font-size:13px;font-weight:700;border:1px solid #3a4a5c;background:#111c28;color:#dfe9f3;border-radius:999px;padding:7px 16px;font-family:inherit}
 .cbtn:hover{border-color:#4aa8ff;color:#fff}
@@ -236,7 +245,7 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
     <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WPwQ6DIBBE_4WzaRCpir_SNIbqakhQDKCpMf57F3vR6KHlBLMzb4eFOC_96EixEDN4ZXpSEAfVaOVLA1kj0ijtwW4GPw9Q7t67ayU9tMbOB460nRntrdVmAhdYVlrljx6UcA2eaGuCsMd3Ucj3NdkVwIGqUYb3oFWl_C0EShHnGRcMjZPUIwR4p5DMkFgrF76BoUZqB2t0SUiYEAnPKE9OkIz-TOGMUcoywfi5yv2PLmmc0zjh6YkSX1GeF9L6AfkRcC7VAQAA" target="_blank" rel="noopener">🔎 ถุงมือ Dragon Touch 15c (req Int 67) — Instant Buyout</a>
     <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22NywrCMBBFf0VmXVw0RrFbf8GdiIzN1A6kaWgSH4T8uxPFndtz7-FkCBFjCtBlmH3k2UEHgfq04NUSlAbiy5Ow44gPdrfVYcRlguajiXXKvwM6I3hgG2n5DmwE09Nb7jmuq3Bp1VarfbvZafne0Saq4YmlqrTEDIfaFXFAG6ic_6DyBqLS-fG0AAAA" target="_blank" rel="noopener">🔎 Charm 1 ex — Instant Buyout</a>
     <a href="#jeweltop">💎 Jewel แรงสุดในลิสต์ (max roll 12/12/18 · Plague Solace 3 div) — ดูด้านล่าง</a>
-    <a href="#calc">🧮 เครื่องคิดเลข: วางไอเทมที่ซื้อแล้ว → คำนวณ stat ให้ทันที</a>
+    <a href="#calc">🧮 เครื่องคิดเลข: กรอกตัวเลขหรือวางไอเทมที่ซื้อแล้ว → คำนวณ stat ให้ทันที</a>
   </div>
 </div>
 
@@ -355,10 +364,10 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 
 <!-- ===================== CALC ===================== -->
 <section id="calc">
-  <h2><span class="bar"></span>🧮 เครื่องคิดเลขเปลี่ยนของ — วางไอเทมที่ซื้อ/จะซื้อ แล้วคำนวณให้ทันที</h2>
+  <h2><span class="bar"></span>🧮 เครื่องคิดเลขเปลี่ยนของ — กรอกตัวเลขไม่กี่ช่อง หรือวางไอเทมก็ได้</h2>
   <div class="panel">
     <div class="callout">
-      <b>วิธีใช้:</b> (1) เลือกช่องที่จะเปลี่ยน (2) <b>คัดลอกไอเทมในเกม (Ctrl+C) หรือกด Copy ในหน้า trade</b> แล้ววางในช่องข้อความ → กด <b>คำนวณ + ใส่ช่องนี้</b> — เว็บจะคำนวณ <b>Fire/Cold/Lightning/Chaos · Str/Dex/Int · Life/ES · Armour/Evasion · Max Hit</b> ให้ใหม่ทันที และบอกว่าขาดอะไร ต้องหาเพิ่มเท่าไหร่ · หรือกดปุ่ม <b>จำลองของแนะนำ</b> ด้านล่างก็ได้ ไม่ต้องพิมพ์เอง · ค่าที่ใส่จะจำไว้ในเบราว์เซอร์ (ไม่ส่งออกไปไหน) — <b>คำนวณในเบราว์เซอร์ 100% ไม่มี backend</b>
+      <b>วิธีใช้ (ง่ายสุด):</b> (1) เลือกช่องที่จะเปลี่ยน (2) <b>กรอกตัวเลขที่ไอเทมใหม่ให้</b> ในช่องด้านซ้าย — ปล่อยว่างช่องที่ไม่มี (3) ดูผลด้านขวาอัปเดตทันที: <b>Fire/Cold/Lightning/Chaos · Str/Dex/Int · Life/ES · Armour/Evasion · Max Hit</b> + verdict ว่าผ่านไหม/ขาดอะไร · หรือจะมี <b>Ctrl+C ไอเทมจากเกม / Copy จากหน้า trade</b> มาวางในช่อง “วางข้อความไอเทมเต็ม” ก็ได้ (ระบบอ่านทุก mod + req ให้อัตโนมัติ) · ค่าที่ใส่จะจำไว้ในเบราว์เซอร์ (ไม่ส่งออกไปไหน) — <b>คำนวณในเบราว์เซอร์ 100% ไม่มี backend</b>
     </div>
     <div class="calc-grid" style="margin-top:12px">
       <div>
@@ -366,15 +375,48 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
           <label for="calcSlot">ช่องที่จะเปลี่ยน</label>
           <select id="calcSlot"></select>
         </div>
-        <div class="calc-field">
-          <label for="calcText">วางข้อความไอเทม (Ctrl+C จากเกม / Copy จาก trade)</label>
-          <textarea id="calcText" rows="10" spellcheck="false" placeholder="Item Class: Helmets&#10;Rarity: Rare&#10;Rune Shelter&#10;Cryptic Crown&#10;--------&#10;Armour: 400 (augmented)&#10;Energy Shield: 111 (augmented)&#10;--------&#10;Requirements:&#10;Level: 80&#10;Str: 63&#10;Int: 63&#10;--------&#10;+45% to Fire Resistance&#10;+23% to Lightning Resistance&#10;+125 to maximum Life"></textarea>
+        <div class="calc-simple">
+          <div class="calc-simple-head">✏️ กรอกเองแบบง่าย — ใส่เฉพาะค่าที่ไอเทมใหม่ให้ (ช่องไหนไม่มีปล่อยว่าง)</div>
+          <div class="calc-field"><label for="calcName">ชื่อไอเทม (ไม่บังคับ)</label><input id="calcName" type="text" placeholder="เช่น หมวกใหม่ / Rune Shelter" autocomplete="off"></div>
+          <div class="calc-nums">
+            <label>+Life<input type="number" id="f_life" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+            <label>+Energy Shield<input type="number" id="f_es" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+            <label>Armour<input type="number" id="f_armour" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+            <label>Evasion<input type="number" id="f_evasion" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+            <label>+Fire %<input type="number" id="f_fire" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+            <label>+Cold %<input type="number" id="f_cold" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+            <label>+Lightning %<input type="number" id="f_light" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+            <label>+Chaos %<input type="number" id="f_chaos" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+            <label>+Strength<input type="number" id="f_str" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+            <label>+Dexterity<input type="number" id="f_dex" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+            <label>+Intelligence<input type="number" id="f_int" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+            <label>+Mana<input type="number" id="f_mana" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+            <label>+Spirit<input type="number" id="f_spirit" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+          </div>
+          <details class="calc-req">
+            <summary>req ของไอเทม (ไม่บังคับ — Lv / Str / Dex / Int ที่ไอเทมต้องใช้)</summary>
+            <div class="calc-nums" style="margin-top:6px">
+              <label>Lv req<input type="number" id="f_req_level" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+              <label>Str req<input type="number" id="f_req_str" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+              <label>Dex req<input type="number" id="f_req_dex" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+              <label>Int req<input type="number" id="f_req_int" inputmode="numeric" placeholder="—" autocomplete="off"></label>
+            </div>
+          </details>
+          <div class="small muted" style="margin-top:6px">พิมพ์แล้วตารางด้านขวาอัปเดตทันที · ตัวเลขที่กรอกจะ <b>แทนที่ของเดิมในช่องที่เลือกทั้งก้อน</b> (เช่น กรอกแค่ +Life 125 = ของใหม่ไม่มี res/attr อื่นเลย)</div>
         </div>
-        <div class="calc-btns">
-          <button type="button" class="cbtn primary" id="calcApply">คำนวณ + ใส่ช่องนี้</button>
+        <details class="calc-paste" id="calcPasteBox">
+          <summary>หรือวางข้อความไอเทมเต็ม (Ctrl+C ในเกม / Copy จาก trade — อ่านทุก mod + req อัตโนมัติ)</summary>
+          <div class="calc-field" style="margin-top:8px">
+            <textarea id="calcText" rows="9" spellcheck="false" placeholder="Item Class: Helmets&#10;Rarity: Rare&#10;Rune Shelter&#10;Cryptic Crown&#10;--------&#10;Armour: 400 (augmented)&#10;Energy Shield: 111 (augmented)&#10;--------&#10;Requirements:&#10;Level: 80&#10;Str: 63&#10;Int: 63&#10;--------&#10;+45% to Fire Resistance&#10;+23% to Lightning Resistance&#10;+125 to maximum Life"></textarea>
+          </div>
+          <div class="calc-btns">
+            <button type="button" class="cbtn primary" id="calcApply">อ่านข้อความ + คำนวณ</button>
+          </div>
+          <div id="calcMsg" class="small calc-msg"></div>
+        </details>
+        <div class="calc-btns" style="margin-top:10px">
           <button type="button" class="cbtn" id="calcReset">ล้างทั้งหมด (กลับเป็นของเดิม)</button>
         </div>
-        <div id="calcMsg" class="small calc-msg"></div>
         <div class="small muted" style="margin-top:10px"><b>หรือจำลองของแนะนำในลิสต์ (คลิกเดียว):</b></div>
         <div class="calc-presets" id="calcPresets"></div>
       </div>
@@ -1386,6 +1428,13 @@ var CalcCore = (function () {
     { id: 'ring2', label: 'แหวน 2', cur: 'Soul Whorl (Emerald Ring)' }
   ];
 
+  var FIELD_IDS = {
+    life: 'f_life', es: 'f_es', armour: 'f_armour', evasion: 'f_evasion',
+    fire: 'f_fire', cold: 'f_cold', light: 'f_light', chaos: 'f_chaos',
+    str: 'f_str', dex: 'f_dex', int: 'f_int', mana: 'f_mana', spirit: 'f_spirit'
+  };
+  var REQ_IDS = { level: 'f_req_level', str: 'f_req_str', dex: 'f_req_dex', int: 'f_req_int' };
+
   function blankStats() {
     return { life: 0, mana: 0, spirit: 0, es: 0, armour: 0, evasion: 0, str: 0, dex: 0, int: 0, fire: 0, cold: 0, light: 0, chaos: 0, lifeInc: 0, esInc: 0 };
   }
@@ -1401,8 +1450,11 @@ var CalcCore = (function () {
   var KEY = 'poe2calc_v1';
   var swaps = {};
   try { var saved = JSON.parse(localStorage.getItem(KEY) || '{}'); if (saved && typeof saved === 'object') swaps = saved; } catch (e) { swaps = {}; }
+  // migrate: old parsed items without manual flag are fine; drop unknown roles
+  Object.keys(swaps).forEach(function (k) { if (C.ROLES.indexOf(k) < 0) delete swaps[k]; });
 
   var elSlot = document.getElementById('calcSlot');
+  var elName = document.getElementById('calcName');
   var elText = document.getElementById('calcText');
   var elMsg = document.getElementById('calcMsg');
   var elVerdict = document.getElementById('calcVerdict');
@@ -1430,19 +1482,47 @@ var CalcCore = (function () {
   function fmtPct(a, b) { if (!b) return ''; var p = (a - b) / b * 100; return ' (' + (p > 0 ? '+' : '') + p.toFixed(1) + '%)'; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(swaps)); } catch (e) {} }
   function setMsg(text, cls) { elMsg.textContent = text || ''; elMsg.className = 'small calc-msg' + (cls ? ' ' + cls : ''); }
+  function numOf(el) { var v = parseInt(String(el.value).replace(/[^\d-]/g, ''), 10); return isNaN(v) ? 0 : v; }
 
   function cleanForStore(p) {
     var st = blankStats();
     Object.keys(st).forEach(function (k) { st[k] = +(p.stats && p.stats[k]) || 0; });
-    return { name: p.name || '', baseType: p.baseType || '', price: p.price || '', preset: !!p.preset, stats: st, req: normReq(p.req) };
+    return { name: p.name || '', baseType: p.baseType || '', price: p.price || '', preset: !!p.preset, manual: !!p.manual, stats: st, req: normReq(p.req) };
+  }
+
+  function readForm() {
+    var st = blankStats();
+    Object.keys(FIELD_IDS).forEach(function (k) { st[k] = numOf(document.getElementById(FIELD_IDS[k])); });
+    var req = {};
+    Object.keys(REQ_IDS).forEach(function (k) { req[k] = numOf(document.getElementById(REQ_IDS[k])); });
+    var nm = (elName.value || '').trim();
+    return { name: nm || 'ไอเทมกรอกเอง', baseType: '', price: '', stats: st, req: req, manual: true };
+  }
+  function formHasStat(st) { return Object.keys(FIELD_IDS).some(function (k) { return st[k] !== 0; }); }
+
+  function fillForm(sw) {
+    var st = (sw && sw.stats) || {};
+    Object.keys(FIELD_IDS).forEach(function (k) { document.getElementById(FIELD_IDS[k]).value = st[k] ? String(st[k]) : ''; });
+    var rq = (sw && sw.req) || {};
+    Object.keys(REQ_IDS).forEach(function (k) { document.getElementById(REQ_IDS[k]).value = rq[k] ? String(rq[k]) : ''; });
+    if (sw) elName.value = sw.manual && sw.name === 'ไอเทมกรอกเอง' ? '' : (sw.name || '');
+    else elName.value = '';
+  }
+
+  function onFormInput() {
+    var slot = elSlot.value;
+    var p = readForm();
+    if (formHasStat(p.stats)) swaps[slot] = cleanForStore(p);
+    else delete swaps[slot];
+    save(); render();
+    setMsg('');
   }
 
   function applyPreset(p) {
-    var s = SLOTS.filter(function (x) { return x.id === p.slot; })[0];
     swaps[p.slot] = cleanForStore(Object.assign({ preset: true }, p));
     elSlot.value = p.slot;
-    save(); render();
-    setMsg('จำลอง: ' + p.name + ' (' + p.price + ') → ' + (s ? s.label : p.slot), 'ok');
+    save(); fillForm(swaps[p.slot]); render();
+    setMsg('จำลอง: ' + p.name + ' (' + p.price + ') → ' + slotLabel(p.slot), 'ok');
   }
 
   function applyPasted() {
@@ -1458,7 +1538,7 @@ var CalcCore = (function () {
     if (C.ROLES.indexOf(slot) < 0) { setMsg('ช่อง "' + slot + '" ยังไม่รองรับในเครื่องคิดเลข (รองรับ: หมวก/ลำตัว/ถุงมือ/รองเท้า/เข็มขัด/สร้อย/แหวน)', 'err'); return; }
     elSlot.value = slot;
     swaps[slot] = cleanForStore(p);
-    save(); render();
+    save(); fillForm(swaps[slot]); render();
     var bits = [];
     var st = p.stats;
     if (st.life) bits.push('life ' + fmtSigned(st.life));
@@ -1472,16 +1552,14 @@ var CalcCore = (function () {
     if (st.str) bits.push('Str ' + fmtSigned(st.str));
     if (st.dex) bits.push('Dex ' + fmtSigned(st.dex));
     if (st.int) bits.push('Int ' + fmtSigned(st.int));
-    setMsg('อ่านออก: ' + (p.name || 'ไอเทม') + (p.baseType ? ' (' + p.baseType + ')' : '') + ' → ' + slotLabel(slot) + ' · ' + (bits.join(' · ') || 'ไม่มี stat หลัก'), 'ok');
+    setMsg('อ่านออก: ' + (p.name || 'ไอเทม') + (p.baseType ? ' (' + p.baseType + ')' : '') + ' → ' + slotLabel(slot) + ' · ' + (bits.join(' · ') || 'ไม่มี stat หลัก') + ' (แก้ตัวเลขต่อในช่องกรอกได้)', 'ok');
   }
 
-  function resCell(raw, cap) { return '<span class="r-cap">' + Math.min(cap, raw) + '</span> <span class="dim">(raw ' + raw + ')</span>'; }
   function statusCap(raw, cap) { return raw >= cap ? '<span class="r-cap">✓ cap</span>' : '<span class="r-bad">✗ ขาด ' + (cap - raw) + '</span>'; }
   function statusAttr(val, req) { return val >= req ? '<span class="r-cap">✓ ผ่าน (' + req + ')</span>' : '<span class="r-bad">✗ ขาด ' + (req - val) + '</span>'; }
-  function deltaCell(d, invert) {
+  function deltaCell(d) {
     if (!d) return '<span class="dim">—</span>';
-    var good = invert ? d < 0 : d > 0;
-    return '<span class="' + (good ? 'r-cap' : 'r-warn') + '">' + fmtSigned(d) + '</span>';
+    return '<span class="' + (d > 0 ? 'r-cap' : 'r-warn') + '">' + fmtSigned(d) + '</span>';
   }
 
   function render() {
@@ -1490,11 +1568,8 @@ var CalcCore = (function () {
     function numRow(label, bv, av, opts) {
       opts = opts || {};
       var d = av - bv;
-      var st = '—';
-      if (opts.req != null) st = statusAttr(av, opts.req);
-      var cls = opts.cls ? ' class="' + opts.cls + '"' : '';
       var statusCell = opts.status != null ? opts.status : (opts.compare ? (d > 0 ? '<span class="r-cap">✓ ดีขึ้น</span>' : d < 0 ? '<span class="r-warn">ลดลง</span>' : '<span class="dim">เท่าเดิม</span>') : '<span class="dim">—</span>');
-      rows.push('<tr' + cls + '><td>' + label + (opts.hint ? ' <span class="dim">' + opts.hint + '</span>' : '') + '</td><td class="num">' + (opts.fmt ? opts.fmt(bv) : bv) + '</td><td class="num"><b>' + (opts.fmt ? opts.fmt(av) : av) + '</b></td><td class="num">' + deltaCell(d, opts.invert) + (opts.pct ? ' <span class="dim">' + fmtPct(av, bv).trim() + '</span>' : '') + '</td><td>' + statusCell + '</td></tr>');
+      rows.push('<tr><td>' + label + (opts.hint ? ' <span class="dim">' + opts.hint + '</span>' : '') + '</td><td class="num">' + (opts.fmt ? opts.fmt(bv) : bv) + '</td><td class="num"><b>' + (opts.fmt ? opts.fmt(av) : av) + '</b></td><td class="num">' + deltaCell(d) + (opts.pct && d ? ' <span class="dim">' + fmtPct(av, bv).trim() + '</span>' : '') + '</td><td>' + statusCell + '</td></tr>');
     }
     numRow('Life', b.life, a.life, { compare: true });
     numRow('Energy Shield', b.es, a.es, { compare: true });
@@ -1506,18 +1581,18 @@ var CalcCore = (function () {
     numRow('Evasion', b.evasion, a.evasion, { compare: true, pct: true });
     ['fire', 'cold', 'light'].forEach(function (k) {
       var label = { fire: 'Fire Res', cold: 'Cold Res', light: 'Lightning Res' }[k];
-      numRow(label, b.res[k], a.res[k], { compare: true, fmt: function (v) { return '<span class="r-cap">' + Math.min(75, v) + '</span> <span class="dim">raw ' + v + '</span>'; }, status: statusCap(a.res[k], 75) });
+      numRow(label, b.res[k], a.res[k], { fmt: function (v) { return '<span class="r-cap">' + Math.min(75, v) + '</span> <span class="dim">raw ' + v + '</span>'; }, status: statusCap(a.res[k], 75) });
     });
-    numRow('Chaos Res', b.res.chaos, a.res.chaos, { compare: true, status: a.res.chaos >= 75 ? '<span class="r-cap">✓ 75</span>' : (a.res.chaos >= b.res.chaos ? '<span class="dim">' + (a.res.chaos === b.res.chaos ? 'เท่าเดิม (ยังไม่ถึง 75)' : 'ไม่แย่ลง (ยังไม่ถึง 75)') + '</span>' : '<span class="r-warn">ลดลง (ยังไม่ถึง 75)</span>') });
-    numRow('Strength', b.str, a.str, { compare: false, req: C.REQ.str, status: statusAttr(a.str, C.REQ.str) });
-    numRow('Dexterity', b.dex, a.dex, { compare: false, req: C.REQ.dex, status: statusAttr(a.dex, C.REQ.dex) });
-    numRow('Intelligence', b.int, a.int, { compare: false, req: C.REQ.int, status: statusAttr(a.int, C.REQ.int) });
-    numRow('Spirit', b.spirit, a.spirit, { compare: false, status: a.spirit >= b.spirit ? '<span class="dim">' + (a.spirit === b.spirit ? 'เท่าเดิม' : 'ไม่แย่ลง') + '</span>' : '<span class="r-warn">ลดลง</span>' });
-    numRow('Mana', b.mana, a.mana, { compare: false, status: a.mana >= b.mana ? '<span class="dim">' + (a.mana === b.mana ? 'เท่าเดิม' : 'ไม่แย่ลง') + '</span>' : '<span class="r-warn">ลดลง</span>' });
+    numRow('Chaos Res', b.res.chaos, a.res.chaos, { status: a.res.chaos >= 75 ? '<span class="r-cap">✓ 75</span>' : (a.res.chaos >= b.res.chaos ? '<span class="dim">' + (a.res.chaos === b.res.chaos ? 'เท่าเดิม (ยังไม่ถึง 75)' : 'ไม่แย่ลง (ยังไม่ถึง 75)') + '</span>' : '<span class="r-warn">ลดลง (ยังไม่ถึง 75)</span>') });
+    numRow('Strength', b.str, a.str, { status: statusAttr(a.str, C.REQ.str) });
+    numRow('Dexterity', b.dex, a.dex, { status: statusAttr(a.dex, C.REQ.dex) });
+    numRow('Intelligence', b.int, a.int, { status: statusAttr(a.int, C.REQ.int) });
+    numRow('Spirit', b.spirit, a.spirit, { status: a.spirit >= b.spirit ? '<span class="dim">' + (a.spirit === b.spirit ? 'เท่าเดิม' : 'ไม่แย่ลง') + '</span>' : '<span class="r-warn">ลดลง</span>' });
+    numRow('Mana', b.mana, a.mana, { status: a.mana >= b.mana ? '<span class="dim">' + (a.mana === b.mana ? 'เท่าเดิม' : 'ไม่แย่ลง') + '</span>' : '<span class="r-warn">ลดลง</span>' });
     elTable.querySelector('tbody').innerHTML = rows.join('');
 
     if (!ev.swappedRoles.length) {
-      elVerdict.innerHTML = '<div class="calc-verdict idle"><b>ยังไม่ได้เลือกของที่จะเปลี่ยน</b> — วางข้อความไอเทมทางซ้าย แล้วกด “คำนวณ + ใส่ช่องนี้” หรือกดปุ่มจำลองของแนะนำ (Rune Shelter 5c · Ghoul Glance 8c · Gloom Star 3 div · Dragon Touch 15c) · ตารางด้านล่างคือค่าปัจจุบันของตัวละคร</div>';
+      elVerdict.innerHTML = '<div class="calc-verdict idle"><b>ยังไม่ได้เลือกของที่จะเปลี่ยน</b> — กรอกตัวเลขในช่องซ้าย (เช่น +Life 125, +Fire 45, +Lightning 23) หรือกดปุ่มจำลองของแนะนำ (Rune Shelter 5c · Ghoul Glance 8c · Gloom Star 3 div · Dragon Touch 15c) · ตารางด้านล่างคือค่าปัจจุบันของตัวละคร</div>';
     } else if (!ev.fails.length) {
       elVerdict.innerHTML = '<div class="calc-verdict ok"><b>✅ ผ่านทุกเงื่อนไข — เปลี่ยนได้เลย ไม่พังธาตุ / attribute / req</b>' +
         (ev.gains.length ? '<div style="margin-top:4px"><b>ผลที่ได้:</b> ' + esc(ev.gains.join(' · ')) + '</div>' : '') +
@@ -1536,19 +1611,33 @@ var CalcCore = (function () {
         return '<span class="calc-chip">' + esc(slotLabel(r)) + ': <b>' + esc(sw.name || 'ไอเทม') + '</b>' + (sw.price ? ' (' + esc(sw.price) + ')' : '') + ' <button type="button" data-remove="' + r + '" title="เอาออก">×</button></span>';
       }).join(' ');
       Array.prototype.forEach.call(elSwaps.querySelectorAll('button[data-remove]'), function (btn) {
-        btn.addEventListener('click', function () { delete swaps[btn.getAttribute('data-remove')]; save(); render(); setMsg(''); });
+        btn.addEventListener('click', function () {
+          var r = btn.getAttribute('data-remove');
+          delete swaps[r]; save();
+          if (r === elSlot.value) fillForm(null);
+          render(); setMsg('');
+        });
       });
     } else {
       elSwaps.innerHTML = '';
     }
   }
 
+  // listeners
+  Object.keys(FIELD_IDS).forEach(function (k) { document.getElementById(FIELD_IDS[k]).addEventListener('input', onFormInput); });
+  Object.keys(REQ_IDS).forEach(function (k) { document.getElementById(REQ_IDS[k]).addEventListener('input', onFormInput); });
+  elName.addEventListener('input', onFormInput);
+  elSlot.addEventListener('change', function () { fillForm(swaps[elSlot.value]); render(); setMsg(''); });
   document.getElementById('calcApply').addEventListener('click', applyPasted);
   document.getElementById('calcReset').addEventListener('click', function () {
-    swaps = {}; save(); render(); elText.value = ''; setMsg('ล้างแล้ว — กลับเป็นค่าตัวละครปัจจุบัน', 'ok');
+    swaps = {}; save(); fillForm(null); render(); elText.value = '';
+    setMsg('ล้างแล้ว — กลับเป็นค่าตัวละครปัจจุบัน', 'ok');
   });
-  elText.addEventListener('paste', function () { setTimeout(function () { /* auto apply after paste */ if ((elText.value || '').length > 40) applyPasted(); }, 60); });
+  elText.addEventListener('paste', function () {
+    setTimeout(function () { if ((elText.value || '').length > 40) applyPasted(); }, 60);
+  });
 
+  fillForm(swaps[elSlot.value]);
   render();
 })();
 
