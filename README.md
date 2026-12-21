@@ -1,5 +1,7 @@
 # สรุปบิลด์ รำไทเก๊ก — Lv.88 Master at Arms (Path of Exile 2)
 
+> **อัปเดตล่าสุด: snapshot 21 ธ.ค. 2026 13:35 น.** — `index.html` สร้างใหม่จาก poe.ninja model/10: Life 1,913 (+330) · ES 341 · Pool 2,254 (+42%) · Phys Max Hit 2,509 (+34.6%) · Ele Max Hit 8,244 (+40%) · DPS 693,483 (+1.8%) · หมวก Rune Shelter / ถุงมือ Dragon Touch / รองเท้า Anarchy Dash / Jewels 4 เม็ดใหม่ · เครื่องคิดเลข baseline ใหม่ · แผนต่อ (Spirit +40, Ignore Pain+Insulated Treads, แหวน flat damage, Viper Cap/Surrounded, Giant's Blood) — หน้าเวอร์ชันก่อน (09:44, Life 1,583) เก็บที่ `v1-0944.html`
+
 หน้าเว็บสรุป (static single-page) จากการวิเคราะห์บิลด์ตัวละคร **รำไทเก๊ก** ลีก **Conquerors of Wraeclast** (PoE2) โดยดึงข้อมูลจริงจากโปรไฟล์ poe.ninja + Path of Building import code และเช็คราคาจาก official Trade2 API
 
 ![preview](preview.png)
