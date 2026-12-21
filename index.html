@@ -244,6 +244,21 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 .rm-step.mid{border-color:#2f4a66;background:linear-gradient(135deg,#0e1a28,#0b131c)}
 .rm-step.no{border-color:#7a3338;background:linear-gradient(135deg,#241013,#0b131c)}
 .rm-arrow{align-self:center;color:#7f93a8;font-weight:900;font-size:16px}
+/* ==== easy pack banner ==== */
+.easy-banner{margin:14px 0 4px;border:2px solid #38d6b0;border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,#062a26 0%,#071813 55%,#0b1220 100%);box-shadow:0 0 0 1px #1d6f5e,0 12px 36px rgba(56,214,176,.18);position:relative;overflow:hidden}
+.easy-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 190px at 90% 0%,rgba(56,214,176,.22),transparent 70%);pointer-events:none}
+.eb-badge{position:relative;display:inline-block;background:linear-gradient(90deg,#38d6b0,#8ff0d6);color:#052019;font-weight:900;font-size:12.5px;padding:3px 12px;border-radius:999px;letter-spacing:.2px}
+.eb-title{position:relative;font-size:clamp(17px,2.3vw,23px);font-weight:800;margin:10px 0 4px;color:#ecfff8;line-height:1.45}
+.eb-title .eb-hl{color:#7ff0cf;background:rgba(56,214,176,.12);border-radius:6px;padding:0 5px}
+.eb-sub{position:relative;color:#cfe9e0;font-size:13px;line-height:1.6;margin:0 0 6px}
+.eb-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:8px;margin:10px 0 10px}
+.eb-grid div{background:rgba(5,12,10,.68);border:1px solid #1f574a;border-radius:10px;padding:8px 11px}
+.eb-grid span{display:block;font-size:11px;color:#9fd8c6;text-transform:uppercase;letter-spacing:.4px}
+.eb-grid b{display:block;font-size:16px;color:#c9ffe9;line-height:1.3}
+.eb-grid i{display:block;font-style:normal;font-size:11.5px;color:#8fe3b0;font-weight:700}
+.eb-foot{position:relative;font-size:12.5px;color:#d6e8e1;line-height:1.65}
+.easy-banner .tb-links a{border-color:#1f574a;background:#062019;color:#aef3dc}
+.easy-banner .tb-links a:hover{background:#0b3328;border-color:#38d6b0;color:#fff}
 
 </style>
 </head>
@@ -296,12 +311,34 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
   </div>
 </div>
 
+<div class="easy-banner" id="easytop">
+  <span class="eb-badge">😌 แพ็กสบาย — ดันเพิ่มแบบชิล ๆ · งบ ~1c + 1 ex (ไม่พัง res / attr)</span>
+  <div class="eb-title">ทำ 5 อย่างนี้ = เล่นสบายขึ้นทันที: <span class="eb-hl">auto-heal 628 ทุก 8.1 วิ</span> · <span class="eb-hl">stun threshold +88%</span> · <span class="eb-hl">res overcap +6/+9/+6</span> · <span class="eb-hl">chaos 34</span> · <span class="eb-hl">regen −27/s</span></div>
+  <div class="eb-sub">ของฟรี 3 อย่าง (เควสต์ Spirit · คืน Attribute → Ignore Pain + Insulated Treads · Goddess of Justice) + ของถูก <b>Armageddon Knot 1c</b> · <b>Against the Darkness 70c</b> · <b>Charm 2 ช่อง</b> — ทุกอย่าง res ยัง cap 75/75/75 และ attribute ผ่าน req</div>
+  <div class="eb-grid">
+    <div><span>Auto-heal + Cleanse</span><b>628 Life / 8.1 วิ</b><i>Time of Need · ฟรี (+40 Spirit)</i></div>
+    <div><span>Stun threshold</span><b>+88%</b><i>Ignore Pain · ฟรี (คืน +5 Dex)</i></div>
+    <div><span>Ailment threshold</span><b>271</b><i>Insulated Treads · ฟรี</i></div>
+    <div><span>Res overcap</span><b>F+6 · C+9 · L+6</b><i>Armageddon Knot 1c</i></div>
+    <div><span>Chaos res</span><b>26 → 34</b><i>ATD 70c (socket 24912)</i></div>
+    <div><span>Life regen</span><b>−44 → −27/s</b><i>regen +15.9/s จาก Armageddon Knot</i></div>
+  </div>
+  <div class="eb-foot"><b>ดัน DPS แบบสบาย:</b> Eviscerate gem 19 → 20 (+~7%) · Wind Dancer → 16 (ฟรี) · Infernal Cry (burst +8–15%) · Rapture Twine 2 div (Life 1,978) · <b>ไม่ต้องยุ่ง:</b> Viper Cap/Surrounded · เลิก Giant's Blood · Prism 29 div</div>
+  <div class="tb-links">
+    <a href="#easy">😌 ดูรายละเอียดแพ็กสบาย</a>
+    <a href="#roi">🎯 จุดคุ้มค่าที่สุด (ROI)</a>
+    <a href="#calc">🧮 เครื่องคิดเลข</a>
+  </div>
+</div>
+
 <div class="toc">
   <a href="#verdict">สรุป 60 วินาที</a>
+  <a href="#easytop">😌 แพ็กสบาย</a>
   <a href="#viz">📊 ภาพก่อน vs หลัง</a>
   <a href="#why">ทำไมเลือดเยอะขึ้น เกราะ/หลบน้อยลง</a>
   <a href="#changes">เปลี่ยนอะไรไปบ้าง (09:44 → 13:35)</a>
   <a href="#roi">🎯 จุดคุ้มค่าที่สุดในการพัฒนา (ROI)</a>
+  <a href="#easy">😌 แพ็กสบาย — ดันเพิ่มแบบชิล ๆ</a>
   <a href="#next">แผนทำต่อ</a>
   <a href="#calc">🧮 เครื่องคิดเลข</a>
   <a href="#rings">💍 แหวน + เข็มขัด</a>
@@ -664,6 +701,124 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 
     <div class="callout green" style="margin-top:12px">
       <b>สรุป 3 อย่างแรกที่ควรทำก่อนเลย (ฟรีทั้งหมด + 1c):</b> ① <b>+40 Spirit</b> (เควสต์ Act 5) → ② <b>คืน Attribute (+5 Dex) 1 จุด</b> ไป <b>Ignore Pain + Insulated Treads</b> + ใส่ <b>Goddess of Justice</b> กลับ → ③ <b>Armageddon Knot 1c</b> แทน Soul Whorl (หรือ Blight Whorl ถ้าอยากได้ accuracy) — รวม <b>งบ 1 chaos</b> ได้ stun threshold +88%, ailment threshold 271, flat +7.5, regen +15.9/s, Spirit +40
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EASY PACK ===================== -->
+<section id="easy">
+  <h2><span class="bar"></span>😌 แพ็กสบาย — ดันเพิ่มแบบชิล ๆ (ไม่พัง res/attr · กดน้อย/อัตโนมัติ)</h2>
+  <div class="panel">
+    <div class="callout green" style="margin-bottom:10px">
+      <b>เกณฑ์ “สบาย”:</b> ทุกอย่างในนี้ <b>res ยัง cap 75/75/75</b> + <b>attribute ผ่าน req</b> · ไม่ต้องรีบิลด์/ไม่ต้องเปลี่ยนทั้งชุด · เน้นของที่ทำงานเอง (auto-heal / cleanse / charm trigger) หรือกดครั้งเดียว · <b>งบรวม ~1 chaos + 1 ex (+70c ถ้าเอา ATD)</b>
+    </div>
+
+    <h3 style="margin:6px 0 8px">🟢 ฟรี — ทำก่อนเลย (3 อย่าง)</h3>
+    <div class="roi">
+      <div class="roi-card green">
+        <div class="roi-rank">1<small>ฟรี</small></div>
+        <div>
+          <div class="roi-title">+40 Spirit (เควสต์ Act 5) → ใส่ <b>Time of Need</b> (30 Spirit)</div>
+          <div class="roi-desc">Spirit 125 → <b>165</b> (ใช้ 120 เดิม + Time of Need 30 = 150 เหลือ 15) · <b>ทุก ~8.1 วิ: ฟื้น Life 628 + ล้าง Curse และ Elemental Ailment (freeze/shock/ignite) ให้อัตโนมัติ</b> — ไม่ต้องกดเอง ชดเชย Berserk −44/s ได้เกือบเต็ม · req Lv 26+ · Str 38–122 ✓ · Int 17–48 ✓</div>
+          <div class="roi-chips"><span class="roi-chip ok">Auto-heal 628 / 8.1 วิ</span><span class="roi-chip ok">Auto-cleanse curse + ailment</span><span class="roi-chip ok">Spirit 125 → 165</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost free">FREE</span><div class="stars">★★★★★</div><div class="scorelbl">สบาย +5/5</div></div>
+      </div>
+
+      <div class="roi-card green">
+        <div class="roi-rank">2<small>ฟรี</small></div>
+        <div>
+          <div class="roi-title">คืน Attribute (+5 Dex) 1 จุด → <b>Ignore Pain</b> + <b>Insulated Treads</b></div>
+          <div class="roi-desc">Dex 118 เกิน req 113 = 5 → คืน Attribute node (+5 Dex) 1 จุด = 5 แต้ม (Str 172 ≥171 · Int 78 ≥75 · Dex 113) → <b>Ignore Pain</b> (2 แต้ม: Gain 3 Rage when Hit · +2% stun threshold ต่อ rage → 44 rage = <b>+88%</b>) + <b>Insulated Treads</b> (2 แต้ม: <b>Ailment Threshold 271</b> + 25% inc A/E) เหลือ 1 แต้ม<br><span class="warn">※ Dex จะเหลือ 113 = req ของ Wind Dancer lvl 15 พอดี → ห้ามเลื่อนเป็น lvl 16 (req 116) ไม่งั้น gem ใช้ไม่ได้</span></div>
+          <div class="roi-chips"><span class="roi-chip ok">Stun threshold +88%</span><span class="roi-chip ok">Ailment threshold 271</span><span class="roi-chip ok">Gain 3 Rage when Hit</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost free">FREE</span><div class="stars">★★★★★</div><div class="scorelbl">สบาย +5/5</div></div>
+      </div>
+
+      <div class="roi-card green">
+        <div class="roi-rank">3<small>ฟรี</small></div>
+        <div>
+          <div class="roi-title">ใส่ <b>Goddess of Justice</b> กลับ (quest reward ฟรี) + เลื่อนgemฟรี</div>
+          <div class="roi-desc">Goddess of Justice (64768): เลือก <b>30% increased Life Recovery from Flasks</b> — ฟรี ไม่เสียแต้ม (ตอนนี้หลุดอยู่) · <b>Wind Dancer → lvl 16</b> ฟรี (req Dex 116 ≤ 118 — ทำก่อนคืน Dex node) · <b>Eviscerate gem 19 → 20</b> (uncut skill gem Lv20): base attack damage 246% → 265% ≈ <b>+7% DPS</b></div>
+          <div class="roi-chips"><span class="roi-chip ok">+30% flask life recovery</span><span class="roi-chip ok">Eviscerate 19 → 20 ≈ +7% DPS</span><span class="roi-chip ok">Wind Dancer → 16</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost free">FREE</span><div class="stars">★★★★<span class="off">★</span></div><div class="scorelbl">สบาย 4/5</div></div>
+      </div>
+    </div>
+
+    <h3 style="margin:16px 0 8px">🟡 ถูกมาก 1c–70c (ไม่แตะ res/attr)</h3>
+    <div class="roi">
+      <div class="roi-card gold">
+        <div class="roi-rank">4<small>1c</small></div>
+        <div>
+          <div class="roi-title"><b>Armageddon Knot</b> (Prismatic Ring) → แทน Soul Whorl (แหวน 2)</div>
+          <div class="roi-desc">Adds <b>14–24 Phys + 12–19 Fire</b> (avg 34.5 vs 27) · <b>15.9 Life Regen/s</b> → regen −44 → <b>−27/s</b> · res raw <b>81 / 84 / 81</b> = overcap <b>F+6 · C+9 · L+6</b> (แก้ fire overcap 0) · attrs เท่าเดิม 172/118/78 · ผ่าน calculator ✓</div>
+          <div class="roi-chips"><span class="roi-chip ok">overcap F+6 / C+9 / L+6</span><span class="roi-chip ok">regen +15.9/s (−44 → −27)</span><span class="roi-chip ok">flat +7.5 avg</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost">1 chaos</span><div class="stars">★★★★★</div><div class="scorelbl">สบาย +5/5</div></div>
+      </div>
+
+      <div class="roi-card gold">
+        <div class="roi-rank">5<small>70c</small></div>
+        <div>
+          <div class="roi-title"><b>Against the Darkness</b> (Time-Lost Diamond) → แทน Damnation Creed · socket <b>24912</b> (4 small + Greatsword)</div>
+          <div class="roi-desc">เลือก roll: <code>Notable: +1% Max Lightning Res</code> + <code>Small: +4% Lightning Res</code> → <b>max lightning 75 → 76% + lightning overcap +16</b> (กัน penetration / −max res) · หรือ <code>Small: +2% Chaos Res</code> + <code>6% reduced Freeze</code> → <b>chaos 26 → 34</b> (+ freeze duration −24%) · แทน Damnation Creed ที่มี dead mod (mace stun 18%)</div>
+          <div class="roi-chips"><span class="roi-chip ok">max lightning 76% + overcap +16</span><span class="roi-chip ok">หรือ chaos 26 → 34 + freeze −24%</span><span class="roi-chip">70c</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost">70 chaos</span><div class="stars">★★★★<span class="off">★</span></div><div class="scorelbl">สบาย 4/5</div></div>
+      </div>
+
+      <div class="roi-card gold">
+        <div class="roi-rank">6<small>~1 ex</small></div>
+        <div>
+          <div class="roi-title">ใส่ <b>Charm 2 ช่อง</b> (เข็มขัดมี 2 Charm Slots + 12% reduced charm charges)</div>
+          <div class="roi-desc"><b>Botanic Thawing Charm of the Sylvan</b> (~1 ex): โดน Frozen → <b>Recover 227 Life</b> ทันที + 0.25 charges/s · + Charm กัน Stun / Ailment อีก 1 ช่อง (ดูใน trade หมวด Charm — ถูก) → ทำงานอัตโนมัติ ไม่ต้องกด</div>
+          <div class="roi-chips"><span class="roi-chip ok">Frozen → ฮีล 227</span><span class="roi-chip ok">Charm ช่อง 2 กัน stun/ailment</span><span class="roi-chip">auto trigger</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost">~1 ex</span><div class="stars">★★★★<span class="off">★</span></div><div class="scorelbl">สบาย 4/5</div></div>
+      </div>
+    </div>
+
+    <h3 style="margin:16px 0 8px">🔵 ดัน DPS แบบสบาย (ออปชัน)</h3>
+    <div class="roi">
+      <div class="roi-card blue">
+        <div class="roi-rank">7<small>gem</small></div>
+        <div>
+          <div class="roi-title"><b>Infernal Cry</b> + Tireless / Raging Cry — burst +8–15% ตอนเปิดคอมโบ้</div>
+          <div class="roi-desc">Warcry ที่ Empower subsequent Melee Attacks: <b>Gain (32–49)% of damage as extra Fire</b> + ศัตรู destabilised → ตายแล้ว Combust AoE · CD 8 วิ bypass ด้วย Endurance Charge (หรือ Enraged Warcry ใช้ Rage) · Brutality II −50% elemental → เหลือ burst จริง ~+8–15% · <b>ต้องมีช่องสกิลว่าง</b> (ตอนนี้ 11 สกิล) — ถ้าเต็มให้สละ Blood of the Arena หรือหา +Skill Slot · คอมโบ้: Ferocious Roar → Intimidate → Whispers → Infernal Cry → Eviscerate</div>
+          <div class="roi-chips"><span class="roi-chip ok">Extra Fire 32–49% (empowered attacks)</span><span class="roi-chip">ต้องมีช่องสกิลว่าง</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost">gem + sup</span><div class="stars">★★★<span class="off">★★</span></div><div class="scorelbl">DPS 3/5</div></div>
+      </div>
+
+      <div class="roi-card blue">
+        <div class="roi-rank">8<small>2 div</small></div>
+        <div>
+          <div class="roi-title"><b>Rapture Twine</b> (Fine Belt) → แทน Sorrow Girdle</div>
+          <div class="roi-desc">+176 life · +37 cold · <b>+17 chaos</b> · +15 Str &amp; Int · 2 Charm Slots (imp) → <b>Life 1,913 → 1,978 (+65)</b> · Cold 79 ✓ · Chaos 25 (≈เดิม) · 2 charms คงเดิม (แลก flask life recovery 28%)</div>
+          <div class="roi-chips"><span class="roi-chip ok">Life +65 → 1,978</span><span class="roi-chip ok">chaos 25 ≈ เดิม</span><span class="roi-chip ok">2 charms</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost">2 div</span><div class="stars">★★★★<span class="off">★</span></div><div class="scorelbl">สบาย 4/5</div></div>
+      </div>
+
+      <div class="roi-card blue">
+        <div class="roi-rank">9<small>1 ex</small></div>
+        <div>
+          <div class="roi-title"><b>Grim Eye</b> (Lazuli Ring) → แทน Soul Grasp (แหวน 1) — เฉพาะสายเน้นอยู่รอด</div>
+          <div class="roi-desc">Adds 12–21 Phys · <b>+234 accuracy</b> · +13 all attrs · <b>+20% fire · +7% chaos</b> → chaos 26→33 · fire overcap +20 · Str/Dex/Int เท่าเดิม<br><span class="warn">แลก: flat 39 → 16.5 (DPS −3–4%) + เสีย 8.7 regen — ถ้าเน้น DPS ล้วนเก็บ Soul Grasp ไว้</span></div>
+          <div class="roi-chips"><span class="roi-chip ok">chaos 26 → 33</span><span class="roi-chip ok">fire overcap +20</span><span class="roi-chip bad">flat −22.5 (DPS −3–4%)</span></div>
+        </div>
+        <div class="roi-side"><span class="roi-cost">1 ex</span><div class="stars">★★★<span class="off">★★</span></div><div class="scorelbl">สบาย 3.5/5</div></div>
+      </div>
+    </div>
+
+    <h3 style="margin:16px 0 8px">🔴 ไม่ต้องไปยุ่ง (ไม่สบาย + ไม่คุ้ม)</h3>
+    <div class="callout red">
+      ❌ <b>Viper Cap (Constricting Command) + รีโหนด Surrounded</b> (res พัง −45 fire/−23 light · ES −217 · armour −~1,095 · ต้อง ~19 แต้ม · ติดแค่ตอน Surrounded) · ❌ <b>เลิก Giant's Blood → 1H + โล่</b> (เสีย off-hand hit +3 levels → DPS −45–55%) · ❌ <b>Prism of Belief</b> 29 div (+5–7%) · ❌ <b>Megalomaniac</b> (ลุ้น notable)
+    </div>
+
+    <div class="callout green" style="margin-top:12px">
+      <b>ผลลัพธ์หลังทำ “แพ็กสบาย” ครบ:</b> Life 1,913 · ES 341 · Pool 2,254 · res raw <b>F 81 / C 84 / L 81</b> (overcap +6/+9/+6 ✓) · <b>chaos 34</b> · <b>max lightning 76%</b> · regen <b>−27/s</b> (จาก −44) · <b>stun threshold +88%</b> · <b>ailment threshold 271</b> · <b>auto-heal 628 + cleanse curse/ailment ทุก 8.1 วิ</b> · Eviscerate 20 (+~7% DPS) · charms 2 ช่อง auto — <b>งบรวม ~1c + 1 ex (+70c ATD)</b>
     </div>
   </div>
 </section>
