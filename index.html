@@ -140,6 +140,42 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 .jewel-top .jt-title{position:relative;font-size:clamp(16.5px,2.2vw,21px);font-weight:800;color:#fff7e6;margin:9px 0 3px;line-height:1.4}
 .jewel-top .jt-sub{position:relative;font-size:12.5px;color:#e8d9b5;margin:0 0 4px}
 .jewel-top .tb-links{margin-top:10px}
+.calc-grid{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:16px;align-items:start}
+.calc-grid>div{min-width:0}
+@media(max-width:980px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
+.calc-field{margin-bottom:10px}
+.calc-field label{display:block;font-size:12.5px;color:#e8d9b5;font-weight:700;margin-bottom:4px}
+.calc-field select,.calc-field textarea{width:100%;box-sizing:border-box;background:#0a1119;color:#eef3f8;border:1px solid #2a3a4c;border-radius:10px;padding:8px 10px;font-size:13px;font-family:inherit}
+.calc-field textarea{font-family:Consolas,Menlo,monospace;font-size:12px;line-height:1.45;resize:vertical;white-space:pre;min-height:170px}
+.calc-field select:focus,.calc-field textarea:focus{outline:none;border-color:#e2b55a}
+.calc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cbtn{cursor:pointer;font-size:13px;font-weight:700;border:1px solid #3a4a5c;background:#111c28;color:#dfe9f3;border-radius:999px;padding:7px 16px;font-family:inherit}
+.cbtn:hover{border-color:#4aa8ff;color:#fff}
+.cbtn.primary{background:linear-gradient(90deg,#ffb347,#e2b55a);color:#1a1206;border-color:#e2b55a}
+.cbtn.primary:hover{filter:brightness(1.08);color:#1a1206}
+.calc-msg{margin-top:8px;min-height:18px;color:#cfd6de;line-height:1.5}
+.calc-msg.err{color:#ff9c9c}
+.calc-msg.ok{color:#8fe3b0}
+.calc-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.calc-presets button{cursor:pointer;font-size:12px;border:1px solid #4a3d22;background:#1a1408;color:#ffe0a0;border-radius:10px;padding:5px 10px;font-family:inherit;text-align:left;line-height:1.35}
+.calc-presets button:hover{border-color:#e2b55a;background:#2a2110}
+.calc-presets button b{display:block;font-size:12.5px}
+.calc-presets button span{opacity:.8;font-size:11px}
+.calc-table{width:100%}
+.calc-table td,.calc-table th{font-size:12.5px}
+.calc-table td:first-child,.calc-table th:first-child{white-space:normal;min-width:118px}
+.calc-table .num{text-align:right;white-space:nowrap}
+.calc-table td:last-child,.calc-table th:last-child{white-space:nowrap}
+.calc-table .r-cap{color:#8fe3b0;font-weight:700}
+.calc-table .r-bad{color:#ff8c8c;font-weight:700}
+.calc-table .r-warn{color:#ffc36b;font-weight:700}
+.calc-verdict{border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6}
+.calc-verdict.ok{background:#0f2418;border:1px solid #2f7a52;color:#d9f7e6}
+.calc-verdict.bad{background:#2a1114;border:1px solid #8a3a3f;color:#ffe1e1}
+.calc-verdict.idle{background:#101a24;border:1px solid #2a3a4c;color:#cfd6de}
+.calc-verdict ul{margin:6px 0 0;padding-left:18px}
+.calc-chip{display:inline-block;background:#122031;border:1px solid #2f4a66;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;font-size:12px;color:#dfe9f3}
+.calc-chip button{background:none;border:none;color:#ff9c9c;cursor:pointer;font-size:13px;font-weight:800;margin-left:6px;padding:0 2px;font-family:inherit}
 </style>
 </head>
 <body>
@@ -183,10 +219,10 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
   <div class="tb-sub">เปลี่ยน <b>หมวก</b> + <b>ถุงมือ</b> 2 ชิ้นนี้พอ — ไม่ต้องแตะรูน ไม่พังธาตุ ไม่พัง attribute และ req ของไอเทมผ่านทั้งคู่ (ตัวสำรองถ้าของหมด: <b>Ghoul Glance 8c</b> แทนหมวก)</div>
   <div class="tb-grid">
     <div><span>Life</span><b>1,583 → ~1,834</b><i>+251 (+16%)</i></div>
-    <div><span>ES (บัฟเฟอร์)</span><b>0 → ~226</b><i>pool รวม 2,060 (+30%)</i></div>
-    <div><span>Phys Max Hit</span><b>1,864 → ~2,400</b><i>+~29% (จุดที่วูบง่ายสุด)</i></div>
-    <div><span>Elemental Max Hit</span><b>5,883 → ~7,550</b><i>+~28%</i></div>
-    <div><span>Chaos Max Hit</span><b>2,203 → ~2,700</b><i>+~23% (chaos กิน ES ×2)</i></div>
+    <div><span>ES (บัฟเฟอร์)</span><b>0 → ~259</b><i>pool รวม ~2,093 (+32%)</i></div>
+    <div><span>Phys Max Hit</span><b>1,864 → ~2,375</b><i>+27% (จุดที่วูบง่ายสุด)</i></div>
+    <div><span>Elemental Max Hit</span><b>5,883 → ~7,778</b><i>+32%</i></div>
+    <div><span>Chaos Max Hit</span><b>2,203 → ~2,733</b><i>+24% (chaos กิน ES ×2)</i></div>
     <div><span>Res / Attribute</span><b>75/75/75 · 26 ✓</b><i>Str 172 · Dex 118 · Int 78 ✓</i></div>
   </div>
   <div class="tb-foot">
@@ -200,12 +236,14 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
     <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WPwQ6DIBBE_4WzaRCpir_SNIbqakhQDKCpMf57F3vR6KHlBLMzb4eFOC_96EixEDN4ZXpSEAfVaOVLA1kj0ijtwW4GPw9Q7t67ayU9tMbOB460nRntrdVmAhdYVlrljx6UcA2eaGuCsMd3Ucj3NdkVwIGqUYb3oFWl_C0EShHnGRcMjZPUIwR4p5DMkFgrF76BoUZqB2t0SUiYEAnPKE9OkIz-TOGMUcoywfi5yv2PLmmc0zjh6YkSX1GeF9L6AfkRcC7VAQAA" target="_blank" rel="noopener">🔎 ถุงมือ Dragon Touch 15c (req Int 67) — Instant Buyout</a>
     <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22NywrCMBBFf0VmXVw0RrFbf8GdiIzN1A6kaWgSH4T8uxPFndtz7-FkCBFjCtBlmH3k2UEHgfq04NUSlAbiy5Ow44gPdrfVYcRlguajiXXKvwM6I3hgG2n5DmwE09Nb7jmuq3Bp1VarfbvZafne0Saq4YmlqrTEDIfaFXFAG6ic_6DyBqLS-fG0AAAA" target="_blank" rel="noopener">🔎 Charm 1 ex — Instant Buyout</a>
     <a href="#jeweltop">💎 Jewel แรงสุดในลิสต์ (max roll 12/12/18 · Plague Solace 3 div) — ดูด้านล่าง</a>
+    <a href="#calc">🧮 เครื่องคิดเลข: วางไอเทมที่ซื้อแล้ว → คำนวณ stat ให้ทันที</a>
   </div>
 </div>
 
 <div class="toc">
   <a href="#verdict">สรุป 60 วินาที</a>
   <a href="#buyfirst">ซื้ออะไรก่อน (เห็นผลทันที)</a>
+  <a href="#calc">🧮 เครื่องคิดเลขเปลี่ยนของ</a>
   <a href="#bench">เทียบมาตรฐานคลาส</a>
   <a href="#defense">ตรวจแนวรับ</a>
   <a href="#armourfaq">FAQ: Armour/Evasion 10k–20k?</a>
@@ -301,7 +339,7 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 
     <div class="callout" style="margin-top:12px">
       <b>ชุดที่แนะนำให้ซื้อเลย (ไม่แตะรูน ไม่พังธาตุ/attr):</b><br>
-      • <b>งบประหยัด 20c:</b> Rune Shelter (5c) + Dragon Touch (15c) → <b>Life 1,583 → ~1,834 (+16%)</b> · Mana ~955 · ES ~226 · Res F117 / C124 / L118 ✓ · Str172 / Dex118 / Int78 ✓ · Armour 3,317→~3,204 · Evasion 3,618→~2,123<br>
+      • <b>งบประหยัด 20c:</b> Rune Shelter (5c) + Dragon Touch (15c) → <b>Life 1,583 → ~1,834 (+16%)</b> · Mana ~842 · ES ~259 · Res F raw 75 (พอดี cap) / C raw 82 (+7) / L raw 76 (+1) ✓ · Str172 / Dex118 / Int78 ✓ · Armour 3,317→~3,204 · Evasion 3,618→~2,123<br>
       • <b>งบ 3 div + 15c (แรงสุดในลิสต์):</b> Gloom Star (3 div) + Dragon Touch (15c) → <b>Life ~1,975 (+25%)</b> · Res F117 / C124 / L117 ✓ · Armour ~3,306 (เท่าเดิม) · Evasion ~2,123<br>
       <span class="small muted">หมายเหตุ: ทั้งสองชุดทำให้ fire overcap เหลือ 0 (เดิม +13) — ถ้าเจอแผนที่ −max res/penetration fire จะเจ็บกว่าเดิมเล็กน้อย; ถ้าอยากเผื่อ overcap ให้มองหมวก Bramble Brow (3 div · light 39 → L 134) หรือ Fate Ward (6 div · armour 634)</span>
     </div>
@@ -312,6 +350,46 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
       <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22NywrCMBBFf0VmXVw0RrFbf8GdiIzN1A6kaWgSH4T8uxPFndtz7-FkCBFjCtBlmH3k2UEHgfq04NUSlAbiy5Ow44gPdrfVYcRlguajiXXKvwM6I3hgG2n5DmwE09Nb7jmuq3Bp1VarfbvZafne0Saq4YmlqrTEDIfaFXFAG6ic_6DyBqLS-fG0AAAA" target="_blank" rel="noopener">Instant Buyout · Thawing Charm: Recover Life ≥35 (1,798 ชิ้น)</a>
     </div>
     <p class="small muted" style="margin:6px 0 0"><b>ที่ยังไม่ควรซื้อ:</b> ลำตัว (ของ res-exact ราคาถูก base A/E ต่ำกว่า Entropy Coat มาก), รองเท้า (light ต้อง ≥47 ซึ่งต้องพึ่งรูน/เปลี่ยนคู่กับหมวก), แหวน 2 Dire Loop (ยังขาด Int +13), แหวน 1/สร้อย/เข็มขัด (เก็บไว้) — ค่อยขยับหลังจัด 3 อย่างข้างบนแล้ว</p>
+  </div>
+</section>
+
+<!-- ===================== CALC ===================== -->
+<section id="calc">
+  <h2><span class="bar"></span>🧮 เครื่องคิดเลขเปลี่ยนของ — วางไอเทมที่ซื้อ/จะซื้อ แล้วคำนวณให้ทันที</h2>
+  <div class="panel">
+    <div class="callout">
+      <b>วิธีใช้:</b> (1) เลือกช่องที่จะเปลี่ยน (2) <b>คัดลอกไอเทมในเกม (Ctrl+C) หรือกด Copy ในหน้า trade</b> แล้ววางในช่องข้อความ → กด <b>คำนวณ + ใส่ช่องนี้</b> — เว็บจะคำนวณ <b>Fire/Cold/Lightning/Chaos · Str/Dex/Int · Life/ES · Armour/Evasion · Max Hit</b> ให้ใหม่ทันที และบอกว่าขาดอะไร ต้องหาเพิ่มเท่าไหร่ · หรือกดปุ่ม <b>จำลองของแนะนำ</b> ด้านล่างก็ได้ ไม่ต้องพิมพ์เอง · ค่าที่ใส่จะจำไว้ในเบราว์เซอร์ (ไม่ส่งออกไปไหน) — <b>คำนวณในเบราว์เซอร์ 100% ไม่มี backend</b>
+    </div>
+    <div class="calc-grid" style="margin-top:12px">
+      <div>
+        <div class="calc-field">
+          <label for="calcSlot">ช่องที่จะเปลี่ยน</label>
+          <select id="calcSlot"></select>
+        </div>
+        <div class="calc-field">
+          <label for="calcText">วางข้อความไอเทม (Ctrl+C จากเกม / Copy จาก trade)</label>
+          <textarea id="calcText" rows="10" spellcheck="false" placeholder="Item Class: Helmets&#10;Rarity: Rare&#10;Rune Shelter&#10;Cryptic Crown&#10;--------&#10;Armour: 400 (augmented)&#10;Energy Shield: 111 (augmented)&#10;--------&#10;Requirements:&#10;Level: 80&#10;Str: 63&#10;Int: 63&#10;--------&#10;+45% to Fire Resistance&#10;+23% to Lightning Resistance&#10;+125 to maximum Life"></textarea>
+        </div>
+        <div class="calc-btns">
+          <button type="button" class="cbtn primary" id="calcApply">คำนวณ + ใส่ช่องนี้</button>
+          <button type="button" class="cbtn" id="calcReset">ล้างทั้งหมด (กลับเป็นของเดิม)</button>
+        </div>
+        <div id="calcMsg" class="small calc-msg"></div>
+        <div class="small muted" style="margin-top:10px"><b>หรือจำลองของแนะนำในลิสต์ (คลิกเดียว):</b></div>
+        <div class="calc-presets" id="calcPresets"></div>
+      </div>
+      <div>
+        <div id="calcVerdict"></div>
+        <div style="overflow-x:auto;margin-top:8px">
+          <table class="trade calc-table" id="calcTable">
+            <thead><tr><th>Stat</th><th class="num">ตอนนี้</th><th class="num">หลังเปลี่ยน</th><th class="num">เปลี่ยน</th><th>สถานะ</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="calcSwaps" class="small" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <p class="small muted" style="margin:10px 0 0"><b>หมายเหตุความแม่น:</b> คำนวณจาก breakdown จริงของ poe.ninja (snapshot 21 ธ.ค. 2026 ~09:44) — แม่นสำหรับ stat หลัก (Life / ES / Res / Attribute / Armour / Evasion / Spirit / Mana) · Max Hit เป็นการประมาณจากสูตรเทียบค่าปัจจุบัน · <b>DPS ไม่ได้คำนวณ</b> (ขึ้นกับสกิล/อาวุธ/passive หลายอย่าง) · ตัวเลข res ที่แสดงคือค่าหลัง hidden penalty แล้ว — ต้องได้ ≥75 ถึงจะ cap 75 (เทียบเท่า “ผลรวมดิบ ≥117” ในหัวข้ออื่นของหน้านี้)</p>
   </div>
 </section>
 
@@ -1064,5 +1142,416 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 </footer>
 
 </div>
+<script>
+/* PoE2 build swap calculator core — baseline extracted from poe.ninja charModel breakdown (2026-12-21 09:44 snapshot) */
+var CalcCore = (function () {
+  'use strict';
+
+  var BASE = {
+    life:    { fixed: 1092, inc: 9,  link: { stat: 'str', per: 1 }, items: { body: 61, belt: 117, boots: 10 } },
+    mana:    { fixed: 382,  inc: 5,  link: { stat: 'int', per: 2 }, items: { helm: 85, amulet: 153, gloves: 28 } },
+    es:      { fixed: 0,    inc: 49, link: null, items: {}, incItems: { amulet: 19 } },
+    spirit:  { fixed: 60,   inc: 0,  link: null, items: { body: 30, amulet: 35 } },
+    armour:  { fixed: 0,    inc: 109, link: null, items: { helm: 454, body: 836, boots: 297 } },
+    evasion: { fixed: 7,    inc: 109, link: null, items: { helm: 426, body: 738, gloves: 289, boots: 271 } },
+    str:     { fixed: 129,  inc: 0,  link: null, items: { ring1: 13, amulet: 16, belt: 14 } },
+    dex:     { fixed: 69,   inc: 0,  link: null, items: { ring1: 13, amulet: 16, gloves: 18 } },
+    int:     { fixed: 35,   inc: 0,  link: null, items: { ring1: 13, amulet: 16, belt: 14 } },
+    fire:    { fixed: -42,  inc: 0,  link: null, items: { helm: 58, amulet: 22, ring2: 50 } },
+    cold:    { fixed: -42,  inc: 0,  link: null, items: { body: 10, ring2: 16, belt: 40, gloves: 34, boots: 22 } },
+    light:   { fixed: -42,  inc: 0,  link: null, items: { helm: 22, body: 32, ring2: 16, boots: 47 } },
+    chaos:   { fixed: 8,    inc: 0,  link: null, items: { belt: 18 } }
+  };
+
+  var CAPS = { fire: 75, cold: 75, light: 75, chaos: 75 };
+  var REQ = { level: 88, str: 171, dex: 113, int: 75 };
+  var ROLES = ['helm', 'body', 'gloves', 'boots', 'belt', 'amulet', 'ring1', 'ring2'];
+  var RES_KEYS = ['fire', 'cold', 'light', 'chaos'];
+  var RES_LABEL = { fire: 'Fire', cold: 'Cold', light: 'Lightning', chaos: 'Chaos' };
+
+  function num(s) { return parseInt(String(s).replace(/[^\d-]/g, ''), 10) || 0; }
+
+  function blankStats() {
+    return { life: 0, mana: 0, spirit: 0, es: 0, armour: 0, evasion: 0, str: 0, dex: 0, int: 0, fire: 0, cold: 0, light: 0, chaos: 0, lifeInc: 0, esInc: 0 };
+  }
+
+  var CLASS_TO_SLOT = {
+    'helmets': 'helm', 'body armours': 'body', 'gloves': 'gloves', 'boots': 'boots', 'belts': 'belt', 'amulets': 'amulet', 'rings': 'ring'
+  };
+
+  function parseItem(text) {
+    var raw = String(text || '').replace(/\r/g, '');
+    var lines = raw.split('\n').map(function (l) { return l.trim(); });
+    var clean = lines.map(function (l) {
+      return l.replace(/\s*\((?:augmented|implicit|enchant|desecrated|crafted|fractured|mutated|sanctified|rune|bonded|corrupted|unscalable)\)\s*$/i, '').trim();
+    });
+    var it = {
+      name: '', baseType: '', cls: '', stats: blankStats(),
+      req: { level: 0, str: 0, dex: 0, int: 0 }, recognised: 0, unknownMods: 0, modList: []
+    };
+    var rarIdx = -1, i, l, m;
+    for (i = 0; i < clean.length; i++) {
+      l = clean[i];
+      if (/^Item Class:\s*/i.test(l)) it.cls = l.replace(/^Item Class:\s*/i, '').trim();
+      if (/^Rarity:\s*/i.test(l) && rarIdx < 0) {
+        rarIdx = i;
+        var nxt = clean.slice(i + 1).filter(function (x) { return x && !/^-+$/.test(x); });
+        it.name = nxt[0] || ''; it.baseType = nxt[1] || '';
+      }
+    }
+    it.autoSlot = CLASS_TO_SLOT[(it.cls || '').toLowerCase()] || '';
+
+    var inReq = false;
+    for (i = 0; i < clean.length; i++) {
+      var s = clean[i];
+      if (!s) continue;
+      if (/^-{3,}$/.test(s)) { inReq = false; continue; }
+      if (s === it.name || s === it.baseType) continue;
+      if (/^Item Class:|^Rarity:|^Quality:|^Sockets:|^Item Level:|^Note:|^Corrupted$/i.test(s)) continue;
+      if (/^Requirements:\s*$/i.test(s)) { inReq = true; continue; }
+      if (/^Requires:\s*/i.test(s)) {
+        m = s.match(/Level\s+(\d+)/i); if (m) it.req.level = +m[1];
+        m = s.match(/(\d+)\s*Str/i); if (m) it.req.str = +m[1];
+        m = s.match(/(\d+)\s*Dex/i); if (m) it.req.dex = +m[1];
+        m = s.match(/(\d+)\s*Int/i); if (m) it.req.int = +m[1];
+        continue;
+      }
+      if (inReq) {
+        if ((m = s.match(/^Level:\s*(\d+)/i))) { it.req.level = +m[1]; continue; }
+        if ((m = s.match(/^Str:\s*(\d+)/i))) { it.req.str = +m[1]; continue; }
+        if ((m = s.match(/^Dex:\s*(\d+)/i))) { it.req.dex = +m[1]; continue; }
+        if ((m = s.match(/^Int:\s*(\d+)/i))) { it.req.int = +m[1]; continue; }
+        inReq = false;
+      }
+      // properties
+      if ((m = s.match(/^Armour:\s*([\d,]+)/i))) { it.stats.armour = num(m[1]); it.recognised++; continue; }
+      if ((m = s.match(/^Evasion Rating:\s*([\d,]+)/i))) { it.stats.evasion = num(m[1]); it.recognised++; continue; }
+      if ((m = s.match(/^Energy Shield:\s*([\d,]+)/i))) { it.stats.es = num(m[1]); it.recognised++; continue; }
+      // explicit / implicit mods
+      if ((m = s.match(/^\+(\d+)\s+to maximum Life$/i))) { it.stats.life += +m[1]; it.recognised++; it.modList.push(s); continue; }
+      if ((m = s.match(/^\+(\d+)\s+to maximum Mana$/i))) { it.stats.mana += +m[1]; it.recognised++; it.modList.push(s); continue; }
+      if ((m = s.match(/^\+(\d+)\s+to Spirit$/i))) { it.stats.spirit += +m[1]; it.recognised++; it.modList.push(s); continue; }
+      if ((m = s.match(/^\+(\d+)%\s+to Fire Resistance$/i))) { it.stats.fire += +m[1]; it.recognised++; it.modList.push(s); continue; }
+      if ((m = s.match(/^\+(\d+)%\s+to Cold Resistance$/i))) { it.stats.cold += +m[1]; it.recognised++; it.modList.push(s); continue; }
+      if ((m = s.match(/^\+(\d+)%\s+to Lightning Resistance$/i))) { it.stats.light += +m[1]; it.recognised++; it.modList.push(s); continue; }
+      if ((m = s.match(/^\+(\d+)%\s+to Chaos Resistance$/i))) { it.stats.chaos += +m[1]; it.recognised++; it.modList.push(s); continue; }
+      if ((m = s.match(/^\+(\d+)%\s+to all Elemental Resistances$/i))) { var a1 = +m[1]; it.stats.fire += a1; it.stats.cold += a1; it.stats.light += a1; it.recognised++; it.modList.push(s); continue; }
+      if ((m = s.match(/^\+(\d+)%\s+to all Resistances$/i))) { var a2 = +m[1]; it.stats.fire += a2; it.stats.cold += a2; it.stats.light += a2; it.stats.chaos += a2; it.recognised++; it.modList.push(s); continue; }
+      if ((m = s.match(/^\+(\d+)\s+to all Attributes$/i))) { var a3 = +m[1]; it.stats.str += a3; it.stats.dex += a3; it.stats.int += a3; it.recognised++; it.modList.push(s); continue; }
+      if ((m = s.match(/^\+(\d+)\s+to (Strength|Dexterity|Intelligence)$/i))) {
+        var k1 = m[2].toLowerCase().slice(0, 3); it.stats[k1 === 'dex' ? 'dex' : k1 === 'int' ? 'int' : 'str'] += +m[1]; it.recognised++; it.modList.push(s); continue;
+      }
+      if ((m = s.match(/^\+(\d+)\s+to (Strength|Dexterity|Intelligence) and (Strength|Dexterity|Intelligence)$/i))) {
+        var ks = [m[2], m[3]].map(function (x) { return x.toLowerCase().slice(0, 3); });
+        ks.forEach(function (k) { it.stats[k === 'dex' ? 'dex' : k === 'int' ? 'int' : 'str'] += +m[1]; });
+        it.recognised++; it.modList.push(s); continue;
+      }
+      if ((m = s.match(/^(\d+)%\s+increased maximum Life$/i))) { it.stats.lifeInc += +m[1]; it.recognised++; it.modList.push(s); continue; }
+      if ((m = s.match(/^(\d+)%\s+increased maximum Energy Shield$/i))) { it.stats.esInc += +m[1]; it.recognised++; it.modList.push(s); continue; }
+    }
+    // a mod-looking line that we didn't understand (count only lines after item level or with +/- pattern)
+    for (i = 0; i < clean.length; i++) {
+      var q = clean[i];
+      if (!q || /^-{3,}$/.test(q)) continue;
+      if (/^[+][\d]/.test(q) && !/Accuracy Rating|Light Radius|Thorns|Rarity|Life per enemy|Mana per enemy|Life Regeneration per second|Life gained|Stun|Ailment Threshold|Presence|Spell Damage|Critical|Damage|Attack Speed|Movement Speed|Level of/i.test(q)) it.unknownMods++;
+    }
+    return it;
+  }
+
+  function contrib(swaps, key, role) {
+    var sw = swaps[role];
+    if (sw) return (sw.stats && +sw.stats[key]) || 0;
+    return (BASE[key].items && BASE[key].items[role]) || 0;
+  }
+  function sumRole(swaps, key) {
+    var t = 0;
+    for (var i = 0; i < ROLES.length; i++) t += contrib(swaps, key, ROLES[i]);
+    return t;
+  }
+
+  function compute(swaps) {
+    swaps = swaps || {};
+    var i, r;
+    var str = Math.round(BASE.str.fixed + sumRole(swaps, 'str'));
+    var dex = Math.round(BASE.dex.fixed + sumRole(swaps, 'dex'));
+    var int = Math.round(BASE.int.fixed + sumRole(swaps, 'int'));
+
+    var incLife = BASE.life.inc;
+    var incEs = BASE.es.inc;
+    for (r in (BASE.es.incItems || {})) if (swaps[r]) incEs -= BASE.es.incItems[r];
+    for (i = 0; i < ROLES.length; i++) {
+      var sw = swaps[ROLES[i]];
+      if (sw && sw.stats) { incLife += (+sw.stats.lifeInc) || 0; incEs += (+sw.stats.esInc) || 0; }
+    }
+
+    var flatLife = BASE.life.fixed + str * BASE.life.link.per + sumRole(swaps, 'life');
+    var life = Math.round(flatLife * (1 + incLife / 100));
+    var flatMana = BASE.mana.fixed + int * BASE.mana.link.per + sumRole(swaps, 'mana');
+    var mana = Math.round(flatMana * (1 + BASE.mana.inc / 100));
+    var flatEs = BASE.es.fixed + sumRole(swaps, 'es');
+    var es = Math.round(flatEs * (1 + incEs / 100));
+    var spirit = Math.round(BASE.spirit.fixed + sumRole(swaps, 'spirit'));
+    var armour = Math.round((BASE.armour.fixed + sumRole(swaps, 'armour')) * (1 + BASE.armour.inc / 100));
+    var evasion = Math.round((BASE.evasion.fixed + sumRole(swaps, 'evasion')) * (1 + BASE.evasion.inc / 100));
+
+    var res = {};
+    RES_KEYS.forEach(function (k) { res[k] = Math.round(BASE[k].fixed + sumRole(swaps, k)); });
+
+    var pool = life + es;
+    var physHit = Math.floor((10 * pool + Math.sqrt(100 * pool * pool + 40 * pool * armour)) / 20);
+    var eleResUsed = Math.min(75, Math.min(res.fire, res.cold, res.light));
+    var eleHit = Math.round(pool / Math.max(0.05, (1 - eleResUsed / 100) * 1.07632));
+    var chaosResUsed = Math.min(75, res.chaos);
+    var chaosHit = Math.round((life + es / 2) / Math.max(0.05, (1 - chaosResUsed / 100) * 0.971));
+
+    return {
+      life: life, es: es, mana: mana, spirit: spirit, armour: armour, evasion: evasion,
+      str: str, dex: dex, int: int, res: res, pool: pool,
+      physHit: physHit, eleHit: eleHit, chaosHit: chaosHit,
+      flatLife: flatLife, incLife: incLife, flatEs: flatEs, incEs: incEs
+    };
+  }
+
+  function evaluate(swaps) {
+    swaps = swaps || {};
+    var before = compute({});
+    var after = compute(swaps);
+    var fails = [], warns = [], gains = [];
+    var swappedRoles = ROLES.filter(function (r) { return !!swaps[r]; });
+
+    RES_KEYS.forEach(function (k) {
+      var raw = after.res[k], cap = CAPS[k];
+      if (k === 'chaos') {
+        if (raw < before.res.chaos) warns.push('Chaos res ลดลง: ' + before.res.chaos + '% → ' + raw + '%' + (raw < 0 ? ' (ติดลบ = รับดาเมจแรงขึ้น)' : ''));
+      } else if (raw < cap) {
+        fails.push(RES_LABEL[k] + ' ต่ำกว่า cap: raw ' + raw + ' < ' + cap + ' (ขาด ' + (cap - raw) + ')');
+      }
+    });
+    if (after.str < REQ.str) fails.push('Strength ' + after.str + ' < ' + REQ.str + ' (ขาด ' + (REQ.str - after.str) + ')');
+    if (after.dex < REQ.dex) fails.push('Dexterity ' + after.dex + ' < ' + REQ.dex + ' (ขาด ' + (REQ.dex - after.dex) + ')');
+    if (after.int < REQ.int) fails.push('Intelligence ' + after.int + ' < ' + REQ.int + ' (ขาด ' + (REQ.int - after.int) + ')');
+
+    swappedRoles.forEach(function (role) {
+      var sw = swaps[role], rq = sw.req || {};
+      if (+rq.level > REQ.level) fails.push(sw.name + ': ต้องใช้ Level ' + rq.level + ' (ตัวละคร Lv ' + REQ.level + ')');
+      if (+rq.str > after.str) fails.push(sw.name + ': ต้องใช้ Str ' + rq.str + ' — มี ' + after.str + ' (ขาด ' + (rq.str - after.str) + ')');
+      if (+rq.dex > after.dex) fails.push(sw.name + ': ต้องใช้ Dex ' + rq.dex + ' — มี ' + after.dex + ' (ขาด ' + (rq.dex - after.dex) + ')');
+      if (+rq.int > after.int) fails.push(sw.name + ': ต้องใช้ Int ' + rq.int + ' — มี ' + after.int + ' (ขาด ' + (rq.int - after.int) + ')');
+    });
+
+    if (swappedRoles.length) {
+      var dl = after.life - before.life, de = after.es - before.es, dp = after.pool - before.pool;
+      if (dl) gains.push('Life ' + (dl > 0 ? '+' : '') + dl);
+      if (de) gains.push('ES ' + (de > 0 ? '+' : '') + de);
+      if (dp) gains.push('Pool ' + (dp > 0 ? '+' : '') + dp);
+      if (after.physHit !== before.physHit) gains.push('Phys Max Hit ' + (after.physHit - before.physHit > 0 ? '+' : '') + (after.physHit - before.physHit) + ' (' + pct(after.physHit, before.physHit) + ')');
+      if (after.armour !== before.armour) gains.push('Armour ' + (after.armour - before.armour > 0 ? '+' : '') + (after.armour - before.armour) + ' (' + pct(after.armour, before.armour) + ')');
+      if (after.evasion !== before.evasion) gains.push('Evasion ' + (after.evasion - before.evasion > 0 ? '+' : '') + (after.evasion - before.evasion) + ' (' + pct(after.evasion, before.evasion) + ')');
+    }
+
+    // "ต้องหาเพิ่ม" (what to add elsewhere to fix fails)
+    var need = [];
+    RES_KEYS.forEach(function (k) {
+      if (k === 'chaos') return;
+      var d = CAPS[k] - after.res[k];
+      if (d > 0) need.push(RES_LABEL[k] + ' +' + d);
+    });
+    if (after.str < REQ.str) need.push('Str +' + (REQ.str - after.str));
+    if (after.dex < REQ.dex) need.push('Dex +' + (REQ.dex - after.dex));
+    if (after.int < REQ.int) need.push('Int +' + (REQ.int - after.int));
+
+    return { before: before, after: after, fails: fails, warns: warns, gains: gains, need: need, swappedRoles: swappedRoles };
+  }
+
+  function pct(a, b) { if (!b) return 'n/a'; var p = (a - b) / b * 100; return (p > 0 ? '+' : '') + p.toFixed(1) + '%'; }
+
+  return { BASE: BASE, CAPS: CAPS, REQ: REQ, ROLES: ROLES, parseItem: parseItem, compute: compute, evaluate: evaluate, pct: pct };
+})();
+
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  var root = document.getElementById('calc');
+  if (!root || typeof CalcCore === 'undefined') return;
+  var C = CalcCore;
+
+  var SLOTS = [
+    { id: 'helm', label: 'หมวก', cur: 'Honour Crest (Gallant Helm)' },
+    { id: 'body', label: 'ลำตัว', cur: 'Entropy Coat (Dastard Armour)' },
+    { id: 'gloves', label: 'ถุงมือ', cur: 'Foe Fingers (Engraved Bracers)' },
+    { id: 'boots', label: 'รองเท้า', cur: 'Bramble Road (Veteran Sabatons)' },
+    { id: 'belt', label: 'เข็มขัด', cur: 'Sorrow Girdle (Ornate Belt)' },
+    { id: 'amulet', label: 'สร้อยคอ', cur: 'Victory Gorget (Crimson Amulet)' },
+    { id: 'ring1', label: 'แหวน 1', cur: 'Soul Grasp (Unset Ring)' },
+    { id: 'ring2', label: 'แหวน 2', cur: 'Soul Whorl (Emerald Ring)' }
+  ];
+
+  function blankStats() {
+    return { life: 0, mana: 0, spirit: 0, es: 0, armour: 0, evasion: 0, str: 0, dex: 0, int: 0, fire: 0, cold: 0, light: 0, chaos: 0, lifeInc: 0, esInc: 0 };
+  }
+  function normReq(r) { return { level: +(r && r.level) || 0, str: +(r && r.str) || 0, dex: +(r && r.dex) || 0, int: +(r && r.int) || 0 }; }
+
+  var PRESETS = [
+    { id: 'rune-shelter', slot: 'helm', name: 'Rune Shelter', baseType: 'Cryptic Crown', price: '5c', stats: { life: 125, es: 111, armour: 400, fire: 45, light: 23 }, req: { level: 80, str: 63, int: 63 }, tip: 'life+125 · F+45 · L+23 · ES+111' },
+    { id: 'ghoul-glance', slot: 'helm', name: 'Ghoul Glance', baseType: 'Gladiatorial Helm', price: '8c', stats: { life: 117, mana: 130, armour: 278, evasion: 252, fire: 45, light: 30 }, req: { level: 80, str: 63, dex: 63 }, tip: 'life+117 · F+45 · L+30' },
+    { id: 'gloom-star', slot: 'helm', name: 'Gloom Star', baseType: 'Imperial Greathelm', price: '3 div', stats: { life: 254, armour: 449, fire: 45, light: 22 }, req: { level: 80, str: 115 }, tip: 'life+254 · F+45 · L+22' },
+    { id: 'dragon-touch', slot: 'gloves', name: 'Dragon Touch', baseType: 'Embroidered Gloves', price: '15c', stats: { life: 106, mana: 111, es: 63, dex: 20, cold: 36 }, req: { level: 56, int: 67 }, tip: 'life+106 · cold+36 · Dex+20' }
+  ];
+
+  var KEY = 'poe2calc_v1';
+  var swaps = {};
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || '{}'); if (saved && typeof saved === 'object') swaps = saved; } catch (e) { swaps = {}; }
+
+  var elSlot = document.getElementById('calcSlot');
+  var elText = document.getElementById('calcText');
+  var elMsg = document.getElementById('calcMsg');
+  var elVerdict = document.getElementById('calcVerdict');
+  var elTable = document.getElementById('calcTable');
+  var elSwaps = document.getElementById('calcSwaps');
+  var elPresets = document.getElementById('calcPresets');
+
+  SLOTS.forEach(function (s) {
+    var o = document.createElement('option');
+    o.value = s.id; o.textContent = s.label + ' — ' + s.cur;
+    elSlot.appendChild(o);
+  });
+  PRESETS.forEach(function (p) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-preset', p.id);
+    b.innerHTML = '<b>' + esc(p.name) + ' · ' + esc(p.price) + '</b><span>' + esc(slotLabel(p.slot)) + ' · ' + esc(p.tip) + '</span>';
+    b.addEventListener('click', function () { applyPreset(p); });
+    elPresets.appendChild(b);
+  });
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function slotLabel(id) { for (var i = 0; i < SLOTS.length; i++) if (SLOTS[i].id === id) return SLOTS[i].label; return id; }
+  function fmtSigned(n) { if (!n) return '0'; return (n > 0 ? '+' : '') + n; }
+  function fmtPct(a, b) { if (!b) return ''; var p = (a - b) / b * 100; return ' (' + (p > 0 ? '+' : '') + p.toFixed(1) + '%)'; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(swaps)); } catch (e) {} }
+  function setMsg(text, cls) { elMsg.textContent = text || ''; elMsg.className = 'small calc-msg' + (cls ? ' ' + cls : ''); }
+
+  function cleanForStore(p) {
+    var st = blankStats();
+    Object.keys(st).forEach(function (k) { st[k] = +(p.stats && p.stats[k]) || 0; });
+    return { name: p.name || '', baseType: p.baseType || '', price: p.price || '', preset: !!p.preset, stats: st, req: normReq(p.req) };
+  }
+
+  function applyPreset(p) {
+    var s = SLOTS.filter(function (x) { return x.id === p.slot; })[0];
+    swaps[p.slot] = cleanForStore(Object.assign({ preset: true }, p));
+    elSlot.value = p.slot;
+    save(); render();
+    setMsg('จำลอง: ' + p.name + ' (' + p.price + ') → ' + (s ? s.label : p.slot), 'ok');
+  }
+
+  function applyPasted() {
+    var txt = elText.value || '';
+    if (!txt.trim()) { setMsg('ยังไม่ได้วางข้อความไอเทม — คัดลอกไอเทมในเกม (Ctrl+C) หรือกด Copy ในหน้า trade แล้ววาง', 'err'); return; }
+    var p = C.parseItem(txt);
+    if (!p.recognised) { setMsg('อ่านไม่เจอ mod ที่รู้จัก — ตรวจว่าคัดลอกทั้งบล็อก (เริ่มที่ Item Class / Rarity) แล้ววางใหม่', 'err'); return; }
+    var slot = elSlot.value;
+    if (p.autoSlot) {
+      if (p.autoSlot === 'ring') { if (!/^ring/.test(slot)) slot = 'ring1'; }
+      else if (p.autoSlot !== slot) { slot = p.autoSlot; }
+    }
+    if (C.ROLES.indexOf(slot) < 0) { setMsg('ช่อง "' + slot + '" ยังไม่รองรับในเครื่องคิดเลข (รองรับ: หมวก/ลำตัว/ถุงมือ/รองเท้า/เข็มขัด/สร้อย/แหวน)', 'err'); return; }
+    elSlot.value = slot;
+    swaps[slot] = cleanForStore(p);
+    save(); render();
+    var bits = [];
+    var st = p.stats;
+    if (st.life) bits.push('life ' + fmtSigned(st.life));
+    if (st.es) bits.push('ES ' + fmtSigned(st.es));
+    if (st.armour) bits.push('armour ' + st.armour);
+    if (st.evasion) bits.push('evasion ' + st.evasion);
+    if (st.fire) bits.push('fire ' + fmtSigned(st.fire));
+    if (st.cold) bits.push('cold ' + fmtSigned(st.cold));
+    if (st.light) bits.push('light ' + fmtSigned(st.light));
+    if (st.chaos) bits.push('chaos ' + fmtSigned(st.chaos));
+    if (st.str) bits.push('Str ' + fmtSigned(st.str));
+    if (st.dex) bits.push('Dex ' + fmtSigned(st.dex));
+    if (st.int) bits.push('Int ' + fmtSigned(st.int));
+    setMsg('อ่านออก: ' + (p.name || 'ไอเทม') + (p.baseType ? ' (' + p.baseType + ')' : '') + ' → ' + slotLabel(slot) + ' · ' + (bits.join(' · ') || 'ไม่มี stat หลัก'), 'ok');
+  }
+
+  function resCell(raw, cap) { return '<span class="r-cap">' + Math.min(cap, raw) + '</span> <span class="dim">(raw ' + raw + ')</span>'; }
+  function statusCap(raw, cap) { return raw >= cap ? '<span class="r-cap">✓ cap</span>' : '<span class="r-bad">✗ ขาด ' + (cap - raw) + '</span>'; }
+  function statusAttr(val, req) { return val >= req ? '<span class="r-cap">✓ ผ่าน (' + req + ')</span>' : '<span class="r-bad">✗ ขาด ' + (req - val) + '</span>'; }
+  function deltaCell(d, invert) {
+    if (!d) return '<span class="dim">—</span>';
+    var good = invert ? d < 0 : d > 0;
+    return '<span class="' + (good ? 'r-cap' : 'r-warn') + '">' + fmtSigned(d) + '</span>';
+  }
+
+  function render() {
+    var ev = C.evaluate(swaps), b = ev.before, a = ev.after;
+    var rows = [];
+    function numRow(label, bv, av, opts) {
+      opts = opts || {};
+      var d = av - bv;
+      var st = '—';
+      if (opts.req != null) st = statusAttr(av, opts.req);
+      var cls = opts.cls ? ' class="' + opts.cls + '"' : '';
+      var statusCell = opts.status != null ? opts.status : (opts.compare ? (d > 0 ? '<span class="r-cap">✓ ดีขึ้น</span>' : d < 0 ? '<span class="r-warn">ลดลง</span>' : '<span class="dim">เท่าเดิม</span>') : '<span class="dim">—</span>');
+      rows.push('<tr' + cls + '><td>' + label + (opts.hint ? ' <span class="dim">' + opts.hint + '</span>' : '') + '</td><td class="num">' + (opts.fmt ? opts.fmt(bv) : bv) + '</td><td class="num"><b>' + (opts.fmt ? opts.fmt(av) : av) + '</b></td><td class="num">' + deltaCell(d, opts.invert) + (opts.pct ? ' <span class="dim">' + fmtPct(av, bv).trim() + '</span>' : '') + '</td><td>' + statusCell + '</td></tr>');
+    }
+    numRow('Life', b.life, a.life, { compare: true });
+    numRow('Energy Shield', b.es, a.es, { compare: true });
+    numRow('Pool (Life + ES)', b.pool, a.pool, { compare: true, pct: true });
+    numRow('Phys Max Hit <span class="dim">≈</span>', b.physHit, a.physHit, { compare: true, pct: true });
+    numRow('Elemental Max Hit <span class="dim">≈ (ธาตุที่แย่สุด)</span>', b.eleHit, a.eleHit, { compare: true, pct: true });
+    numRow('Chaos Max Hit <span class="dim">≈</span>', b.chaosHit, a.chaosHit, { compare: true, pct: true });
+    numRow('Armour', b.armour, a.armour, { compare: true, pct: true });
+    numRow('Evasion', b.evasion, a.evasion, { compare: true, pct: true });
+    ['fire', 'cold', 'light'].forEach(function (k) {
+      var label = { fire: 'Fire Res', cold: 'Cold Res', light: 'Lightning Res' }[k];
+      numRow(label, b.res[k], a.res[k], { compare: true, fmt: function (v) { return '<span class="r-cap">' + Math.min(75, v) + '</span> <span class="dim">raw ' + v + '</span>'; }, status: statusCap(a.res[k], 75) });
+    });
+    numRow('Chaos Res', b.res.chaos, a.res.chaos, { compare: true, status: a.res.chaos >= 75 ? '<span class="r-cap">✓ 75</span>' : (a.res.chaos >= b.res.chaos ? '<span class="dim">' + (a.res.chaos === b.res.chaos ? 'เท่าเดิม (ยังไม่ถึง 75)' : 'ไม่แย่ลง (ยังไม่ถึง 75)') + '</span>' : '<span class="r-warn">ลดลง (ยังไม่ถึง 75)</span>') });
+    numRow('Strength', b.str, a.str, { compare: false, req: C.REQ.str, status: statusAttr(a.str, C.REQ.str) });
+    numRow('Dexterity', b.dex, a.dex, { compare: false, req: C.REQ.dex, status: statusAttr(a.dex, C.REQ.dex) });
+    numRow('Intelligence', b.int, a.int, { compare: false, req: C.REQ.int, status: statusAttr(a.int, C.REQ.int) });
+    numRow('Spirit', b.spirit, a.spirit, { compare: false, status: a.spirit >= b.spirit ? '<span class="dim">' + (a.spirit === b.spirit ? 'เท่าเดิม' : 'ไม่แย่ลง') + '</span>' : '<span class="r-warn">ลดลง</span>' });
+    numRow('Mana', b.mana, a.mana, { compare: false, status: a.mana >= b.mana ? '<span class="dim">' + (a.mana === b.mana ? 'เท่าเดิม' : 'ไม่แย่ลง') + '</span>' : '<span class="r-warn">ลดลง</span>' });
+    elTable.querySelector('tbody').innerHTML = rows.join('');
+
+    if (!ev.swappedRoles.length) {
+      elVerdict.innerHTML = '<div class="calc-verdict idle"><b>ยังไม่ได้เลือกของที่จะเปลี่ยน</b> — วางข้อความไอเทมทางซ้าย แล้วกด “คำนวณ + ใส่ช่องนี้” หรือกดปุ่มจำลองของแนะนำ (Rune Shelter 5c · Ghoul Glance 8c · Gloom Star 3 div · Dragon Touch 15c) · ตารางด้านล่างคือค่าปัจจุบันของตัวละคร</div>';
+    } else if (!ev.fails.length) {
+      elVerdict.innerHTML = '<div class="calc-verdict ok"><b>✅ ผ่านทุกเงื่อนไข — เปลี่ยนได้เลย ไม่พังธาตุ / attribute / req</b>' +
+        (ev.gains.length ? '<div style="margin-top:4px"><b>ผลที่ได้:</b> ' + esc(ev.gains.join(' · ')) + '</div>' : '') +
+        (ev.warns.length ? '<div style="margin-top:4px;color:#ffc36b"><b>ข้อควรระวัง:</b> ' + esc(ev.warns.join(' · ')) + '</div>' : '') +
+        '<div class="small" style="margin-top:4px;opacity:.85">หลังเปลี่ยน: Res F ' + a.res.fire + ' / C ' + a.res.cold + ' / L ' + a.res.light + ' / Chaos ' + a.res.chaos + ' (raw) · Str ' + a.str + ' / Dex ' + a.dex + ' / Int ' + a.int + '</div></div>';
+    } else {
+      elVerdict.innerHTML = '<div class="calc-verdict bad"><b>❌ ยังไม่ผ่าน — ต้องแก้ก่อนใส่:</b><ul>' + ev.fails.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+        (ev.need.length ? '<div style="margin-top:6px"><b>ต้องหาเพิ่มจากช่องอื่น:</b> ' + esc(ev.need.join(' · ')) + '</div>' : '') +
+        (ev.warns.length ? '<div style="margin-top:4px;color:#ffc36b"><b>ข้อควรระวัง:</b> ' + esc(ev.warns.join(' · ')) + '</div>' : '') +
+        (ev.gains.length ? '<div style="margin-top:4px;opacity:.85"><b>ผลที่ได้:</b> ' + esc(ev.gains.join(' · ')) + '</div>' : '') + '</div>';
+    }
+
+    if (ev.swappedRoles.length) {
+      elSwaps.innerHTML = 'กำลังจำลอง: ' + ev.swappedRoles.map(function (r) {
+        var sw = swaps[r];
+        return '<span class="calc-chip">' + esc(slotLabel(r)) + ': <b>' + esc(sw.name || 'ไอเทม') + '</b>' + (sw.price ? ' (' + esc(sw.price) + ')' : '') + ' <button type="button" data-remove="' + r + '" title="เอาออก">×</button></span>';
+      }).join(' ');
+      Array.prototype.forEach.call(elSwaps.querySelectorAll('button[data-remove]'), function (btn) {
+        btn.addEventListener('click', function () { delete swaps[btn.getAttribute('data-remove')]; save(); render(); setMsg(''); });
+      });
+    } else {
+      elSwaps.innerHTML = '';
+    }
+  }
+
+  document.getElementById('calcApply').addEventListener('click', applyPasted);
+  document.getElementById('calcReset').addEventListener('click', function () {
+    swaps = {}; save(); render(); elText.value = ''; setMsg('ล้างแล้ว — กลับเป็นค่าตัวละครปัจจุบัน', 'ok');
+  });
+  elText.addEventListener('paste', function () { setTimeout(function () { /* auto apply after paste */ if ((elText.value || '').length > 40) applyPasted(); }, 60); });
+
+  render();
+})();
+
+</script>
 </body>
 </html>
