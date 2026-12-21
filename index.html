@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สรุปบิลด์ รำไทเก๊ก · Lv.88 Master at Arms · PoE2</title>
+<style>
+:root{
+  --bg:#070a0f; --bg2:#0c1219; --panel:#111923; --panel2:#0e151e; --line:#1f2b38;
+  --text:#e9e4d8; --muted:#93a1b0; --dim:#6b7887;
+  --gold:#e2b55a; --gold2:#f5d48a; --emerald:#37d08b; --red:#ff5d5d; --blue:#58a6ff; --violet:#b18cff;
+  --orange:#ff9f43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 15% -10%, #1b2431 0%, transparent 60%),radial-gradient(900px 500px at 95% 0%, #1d1a10 0%, transparent 55%),var(--bg);color:var(--text);font-family:"Noto Sans Thai","Leelawadee UI","Sarabun","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.65;font-size:15px}
+a{color:var(--gold2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 70px}
+.hero{position:relative;margin-top:22px;border:1px solid #2a3442;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#141b25 0%,#0e141c 55%,#15120c 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 85% 10%,rgba(226,181,90,.16),transparent 70%);pointer-events:none}
+.hero-in{position:relative;padding:26px 26px 20px}
+.kicker{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);letter-spacing:.4px}
+.kicker b{color:var(--gold2);font-weight:600}
+h1{margin:8px 0 2px;font-size:clamp(26px,4vw,42px);letter-spacing:.2px;font-weight:800}
+h1 .th{background:linear-gradient(90deg,#fff 10%,var(--gold2) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-top:14px}
+.stat{background:rgba(9,13,19,.66);border:1px solid #243040;border-radius:12px;padding:10px 12px}
+.stat .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.stat .v{font-size:19px;line-height:1.3;font-weight:800;margin-top:1px}
+.stat .n{font-size:11.5px;color:var(--dim)}
+.stat.good .v{color:var(--emerald)} .stat.bad .v{color:var(--red)} .stat.warn .v{color:var(--orange)} .stat.gold .v{color:var(--gold2)}
+.mini{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:13px;color:var(--muted);font-size:12.5px}
+.mini span b{color:var(--text)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.toc a{font-size:12.5px;border:1px solid #263241;background:#0d1420;color:#cdd6e0;padding:6px 11px;border-radius:999px}
+.toc a:hover{border-color:var(--gold);color:var(--gold2);text-decoration:none}
+section{margin-top:26px}
+h2{font-size:20px;margin:0 0 12px;display:flex;align-items:center;gap:10px;letter-spacing:.2px}
+h2 .bar{display:inline-block;width:4px;height:20px;border-radius:4px;background:linear-gradient(180deg,var(--gold2),#a5792c)}
+h3{font-size:15.5px;margin:16px 0 8px;color:#f2ead8}
+.muted{color:var(--muted)} .dim{color:var(--dim)} .small{font-size:12.5px}
+.panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.callout{border-left:3px solid var(--gold);background:linear-gradient(90deg,rgba(226,181,90,.10),rgba(226,181,90,.02));border-radius:0 12px 12px 0;padding:14px 16px}
+.callout.red{border-color:var(--red);background:linear-gradient(90deg,rgba(255,93,93,.10),rgba(255,93,93,.02))}
+.callout.green{border-color:var(--emerald);background:linear-gradient(90deg,rgba(55,208,139,.10),rgba(55,208,139,.02))}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.vcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,#111a24,#0d141c)}
+.vcard h4{margin:0 0 6px;font-size:14px;letter-spacing:.3px}
+.vcard.bad{border-color:#4a2727;background:linear-gradient(180deg,#1c1213,#120c0d)}
+.vcard.good{border-color:#1f4a37;background:linear-gradient(180deg,#0f1b16,#0b1210)}
+.vcard.gold{border-color:#4a3d22;background:linear-gradient(180deg,#1a1610,#100d08)}
+.vcard p{margin:0;font-size:13.5px;color:#cfd6de}
+.vcard .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin-bottom:8px;letter-spacing:.4px;font-weight:700}
+.tag.red{background:rgba(255,93,93,.14);color:#ff8f8f;border:1px solid #5a2a2a}
+.tag.green{background:rgba(55,208,139,.12);color:#7ee6b7;border:1px solid #22543f}
+.tag.gold{background:rgba(226,181,90,.13);color:var(--gold2);border:1px solid #5a4721}
+.tag.blue{background:rgba(88,166,255,.12);color:#9ac8ff;border:1px solid #24456e}
+.bm{margin-top:10px}
+.bm .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.bm .row b{color:var(--text);font-size:13px}
+.gauge{position:relative;height:16px;border-radius:8px;background:#0a0f16;border:1px solid #223040;overflow:visible}
+.gauge .zone{position:absolute;top:3px;bottom:3px;border-radius:6px;background:linear-gradient(90deg,#7a3a2f,#c9973a 50%,#2f8f66);opacity:.5}
+.gauge .mark{position:absolute;top:-5px;width:4px;height:26px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #070a0f,0 0 10px rgba(255,255,255,.55)}
+.gauge .me{position:absolute;top:-24px;transform:translateX(-50%);font-size:11.5px;font-weight:800;white-space:nowrap;color:#fff;background:#1b2634;border:1px solid #3a4a5e;padding:1px 6px;border-radius:6px}
+.scale{display:flex;justify-content:space-between;color:var(--dim);font-size:11px;margin-top:4px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.tbl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid #263241}
+.tbl td{padding:10px;border-bottom:1px solid #1a2633;vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.pill.free{background:rgba(55,208,139,.13);color:#7ee6b7;border:1px solid #22543f}
+.pill.cheap{background:rgba(88,166,255,.12);color:#9ac8ff;border:1px solid #24456e}
+.pill.mid{background:rgba(226,181,90,.12);color:var(--gold2);border:1px solid #5a4721}
+.pill.expensive{background:rgba(255,159,67,.12);color:#ffc38a;border:1px solid #5b3d1d}
+.plan{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:46px 1fr;gap:0 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#101823,#0d141c);padding:14px 16px;position:relative}
+.step>*:not(.no){grid-column:2;min-width:0}
+.step .no{grid-column:1;grid-row:1/-1;align-self:start;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;background:linear-gradient(180deg,#2a2113,#1a140b);border:1px solid #5a4721;color:var(--gold2)}
+.step h4{margin:0 0 3px;font-size:15.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.step .why{font-size:13.5px;color:#cfd6de;margin:2px 0 8px}
+.step .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.step .meta div{background:#0a1119;border:1px solid #1b2836;border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--muted)}
+.step .meta div b{display:block;color:var(--text);font-size:13px;margin-top:1px;font-weight:600}
+.step ul{margin:6px 0 0;padding-left:18px;color:#cbd4de;font-size:13px}
+.step li{margin:3px 0}
+.hl{color:var(--gold2);font-weight:700}
+.ok{color:var(--emerald);font-weight:700}.neg{color:var(--red);font-weight:700}.warn{color:var(--orange);font-weight:700}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#0a1119;border:1px solid #1b2836;border-radius:6px;padding:1px 5px;color:#cfd9e4}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.klist{display:grid;gap:6px;font-size:13px}
+.klist .it{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #1d2a38;padding:5px 0}
+.klist .it:last-child{border-bottom:none}
+.klist .it span:first-child{color:var(--muted)}
+.klist .it span:last-child{text-align:right}
+footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(--dim);font-size:12.5px}
+.note{font-size:12px;color:var(--dim);margin-top:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid #2a3a4c;border-radius:999px;padding:3px 10px;color:#cfd9e4;background:#0b121b;margin:2px 4px 2px 0}
+.badge.red{border-color:#5a2a2a;color:#ff9a9a;background:#180d0e}
+.badge.green{border-color:#215440;color:#8be8bd;background:#0c1612}
+.badge.gold{border-color:#5a4721;color:var(--gold2);background:#17130b}
+.trade{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.trade th{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid #263241;white-space:nowrap}
+.trade td{padding:9px 10px;border-bottom:1px solid #1a2633;vertical-align:top}
+.trade tr:last-child td{border-bottom:none}
+.trade .px{white-space:nowrap;color:var(--gold2);font-weight:700}
+.trade .mods{color:#cbd5df}
+.trade .itn{font-weight:700;color:#f1e9d8}
+.trade .base{color:var(--dim);font-weight:400}
+.filters{font-size:12px;color:var(--muted);margin:0 0 8px}
+.filters code{font-size:12px}
+.example{border:1px dashed #2c3d51;border-radius:12px;padding:12px 14px;background:#0a1119;margin-top:12px}
+.example h4{margin:0 0 6px;font-size:14px;color:var(--gold2)}
+.btnlink{display:inline-flex;align-items:center;gap:6px;background:#10202d;border:1px solid #2a4a63;color:#9fd0ff;border-radius:8px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:6px;white-space:nowrap}
+.btnlink:hover{border-color:#4aa8ff;color:#fff;text-decoration:none;background:#132a3c}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.links a{display:inline-block;font-size:12.5px;border:1px solid #2a4a63;background:#0d1a26;color:#9fd0ff;border-radius:999px;padding:3px 11px}
+.links a:hover{border-color:#4aa8ff;color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">
+      <span>PATH OF EXILE 2</span><span>•</span><span>ลีก <b>Conquerors of Wraeclast</b></span><span>•</span><span>ข้อมูลจาก poe.ninja (profile) + Path of Building import code</span>
+    </div>
+    <h1><span class="th">รำไทเก๊ก</span> <span style="font-weight:600;color:#b9c4d0;font-size:.55em">Level 88 · Master at Arms</span></h1>
+    <p class="sub">Duelist → Master at Arms · Account <b>Marinpoe#3590</b> · Eviscerate 681k DPS · EHP 6.2k · Life 1,583</p>
+    <div class="stats">
+      <div class="stat good"><div class="k">DPS (Eviscerate)</div><div class="v">681,250</div><div class="n">เฉลี่ยต่อครั้ง 94,963 · 7.17 ครั้ง/วิ</div></div>
+      <div class="stat gold"><div class="k">Average Burst</div><div class="v">1.12M</div><div class="n">PoB · มีบัฟ/วอร์คราย</div></div>
+      <div class="stat bad"><div class="k">EHP</div><div class="v">6,188</div><div class="n">ต่ำกว่า P10 ของคน Lv90–92</div></div>
+      <div class="stat bad"><div class="k">Life</div><div class="v">1,583</div><div class="n">base 1,452 × inc 9% เท่านั้น</div></div>
+      <div class="stat bad"><div class="k">Phys Max Hit</div><div class="v">1,864</div><div class="n">จุดตายหลัก · ธาตุ 5,883 · chaos 2,203</div></div>
+      <div class="stat warn"><div class="k">Armour / Evasion</div><div class="v">3,317 / 3,618</div><div class="n">phys DR 25% · evade 28% · deflect 19%</div></div>
+      <div class="stat warn"><div class="k">Resistances</div><div class="v">75/75/75 · 26%</div><div class="n">overcap +13 / +5 / 0 · chaos 26%</div></div>
+      <div class="stat warn"><div class="k">Spirit</div><div class="v">125</div><div class="n">ใช้ ~117 · เหลือ ~8 · ยังขาดเควสต์ +40</div></div>
+    </div>
+    <div class="mini">
+      <span>Crit <b>7.5%</b> × <b>230%</b> multi</span>
+      <span>Hit chance <b>100%</b></span>
+      <span>AoE <b>6.7m</b></span>
+      <span>Movement <b>127%</b></span>
+      <span>Attributes <b>172 / 116 / 78</b> (ต้องใช้ 171 / 113 / 75)</span>
+      <span>Charges <b>3 / 3 / 3</b></span>
+      <span>Life regen <b style="color:#ff8f8f">−35/s</b> (Berserk) · Mana regen <b>60/s</b></span>
+      <span>Passives <b>112</b> + Ascendancy <b>8</b> · Weapon-set <b>27 / 14 / 22</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="toc">
+  <a href="#verdict">สรุป 60 วินาที</a>
+  <a href="#bench">เทียบมาตรฐานคลาส</a>
+  <a href="#defense">ตรวจแนวรับ</a>
+  <a href="#offense">ตรวจแนวรุก</a>
+  <a href="#gear">ตรวจทีละชิ้น</a>
+  <a href="#plan">แผนอัปเกรด (เรียงความคุ้มค่า)</a>
+  <a href="#stats">จัด Stat / Attribute</a>
+  <a href="#ressafe">ค้นหาแบบกันธาตุพัง (Res-safe)</a>
+  <a href="#trade">ผลเช็คราคา trade</a>
+  <a href="#tree">พอยพาสซีฟ</a>
+  <a href="#play">วิธีเล่น/ข้อควรระวัง</a>
+</div>
+
+<!-- ===================== VERDICT ===================== -->
+<section id="verdict">
+  <h2><span class="bar"></span>สรุป 60 วินาที</h2>
+  <div class="verdict">
+    <div class="vcard good">
+      <span class="tag green">จุดแข็ง</span>
+      <h4>ดาเมจสูงมากสำหรับเลเวล 88</h4>
+      <p>Eviscerate อยู่ที่ <b>681,250 DPS</b> (PoB) — สูงกว่า P90 ของ Master at Arms เลเวล 90–92 ในดัชนีสาธารณะ (210k) หลายเท่า และ Average Burst 1.12M มาจากการสแต็ก <b>+Level of Attack/Melee Skills</b> ครบทุกช่อง (อาวุธ +3 ×2 เล่ม, ถุงมือ +2, สร้อย +1 → Eviscerate Lv 28), War Banner, Rage 44 กับ Berserk +67% rage effect, และการสลับชุดอาวุธ 3 เซ็ต (สองมือใหญ่คู่ / ไม้ตาล / Greentusk คู่)</p>
+    </div>
+    <div class="vcard bad">
+      <span class="tag red">จุดอ่อนหลัก</span>
+      <h4>ตัวบางเกินไป — ตายง่ายกว่าที่ดาเมจแรง</h4>
+      <p><b>Life 1,583</b> เกิดจาก base 1,452 × inc แค่ <b>9%</b> — ในพาสซีฟมีแค่ Goring (+3%) + Mysterious Vial (+5%) + Candlemass' Essence (+20 flat) และของสวมใส่มี life แค่ 3 ชิ้น (ลำตัว 61, เข็มขัด 117, รองเท้า 10) ขณะที่ <b>EHP 6,188</b> และ <b>Phys Max Hit 1,864</b> ต่ำกว่าเปอร์เซ็นไทล์ 10 ของผู้เล่น Master at Arms Lv90–92 (EHP P10 7,500; Life P10 1,879) และ Berserk ยังกิน life −35/s ตลอดเวลาที่เปิดอยู่</p>
+    </div>
+    <div class="vcard gold">
+      <span class="tag gold">คุ้มสุด · 3 อย่างแรก</span>
+      <h4>1) ฟรี: +40 Spirit (เควสต์ Act 5) + คืนแต้ม Projectile ที่เสียเปล่า → Ignore Pain / Insulated Treads</h4>
+      <p>เริ่มจากของ<b>ฟรี</b>ก่อน: เก็บเควสต์ +40 Spirit และ respec 4–9 แต้มจากกิ่ง Projectile ไป <b>Ignore Pain</b> (+2% stun threshold ต่อ rage → สูงสุด +88%) + <b>Insulated Treads</b> (ailment threshold 271) ต่อด้วยของ<b>ถูกสุดขีด</b>จาก trade: <b>Charm คืน life (1 ex)</b>, <b>Rune Greater Stone (+110 stun/ailment, 0.24 ex)</b> และชุดเกราะ/แหวน life สูงในราคา <b>1c–5ex</b> (ดูตารางราคาด้านล่าง) — เป้าหมาย Life 2,000–2,300+</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BENCH ===================== -->
+<section id="bench">
+  <h2><span class="bar"></span>เทียบค่ามาตรฐานคลาส (Master at Arms Lv90–92, ตัวอย่าง 100 ตัว)</h2>
+  <div class="panel">
+    <div class="grid3">
+      <div>
+        <div class="bm">
+          <div class="row"><b>Life</b><span>คุณ 1,583 · P10 1,879 · Med 2,446 · P75 2,747</span></div>
+          <div class="gauge">
+            <div class="zone" style="left:44%;width:45%"></div>
+            <div class="me" style="left:29%">คุณ 1,583</div>
+            <div class="mark" style="left:29%"></div>
+          </div>
+          <div class="scale"><span>1,000</span><span>P10 1,879</span><span>P25 2,168</span><span>Med 2,446</span><span>P75 2,747</span><span>3,000</span></div>
+        </div>
+        <p class="small muted" style="margin:8px 0 0">ต่ำกว่า P10 — ช่องที่ลงทุนแล้วเห็นผลชัดสุด</p>
+      </div>
+      <div>
+        <div class="bm">
+          <div class="row"><b>EHP</b><span>คุณ 6,188 · P10 7,500 · Med 14,000 · P75 19,000</span></div>
+          <div class="gauge">
+            <div class="zone" style="left:40%;width:50%"></div>
+            <div class="me" style="left:22%">คุณ 6,188</div>
+            <div class="mark" style="left:22%"></div>
+          </div>
+          <div class="scale"><span>3,000</span><span>P10 7.5k</span><span>P25 9.7k</span><span>Med 14k</span><span>P75 19k</span><span>26k</span></div>
+        </div>
+        <p class="small muted" style="margin:8px 0 0">ต่ำกว่า P10 เช่นกัน — แก้ที่ life + chaos res + armour/evasion</p>
+      </div>
+      <div>
+        <div class="bm">
+          <div class="row"><b>DPS (สกิลหลัก)</b><span>คุณ 681k · Med 57k · P75 94k · P90 210k</span></div>
+          <div class="gauge">
+            <div class="zone" style="left:18%;width:50%"></div>
+            <div class="me" style="left:93%">คุณ 681k</div>
+            <div class="mark" style="left:93%"></div>
+          </div>
+          <div class="scale"><span>0</span><span>P25 35k</span><span>Med 57k</span><span>P75 94k</span><span>P90 210k</span><span>≥300k</span></div>
+        </div>
+        <p class="small muted" style="margin:8px 0 0">เกิน P90 ไปไกล — ดาเมจไม่ใช่ปัญหา</p>
+      </div>
+    </div>
+    <p class="note">ที่มา: ดัชนี build สาธารณะของ poe.ninja ลีก Conquerors of Wraeclast, ตัวอย่าง Master at Arms เลเวล 90–92 จำนวน 100 ตัว (sort by level) — ตัวละครคุณเลเวล 88 จึงยังไม่ถูกดัชนีสาธารณะ แต่ข้อมูลบิลด์ดึงจากหน้า profile โดยตรง (last fetched 0 minutes ago). DPS ของคนอื่นเป็นของสกิลหลักคนละสกิล ใช้เทียบเชิงทิศทางเท่านั้น</p>
+  </div>
+</section>
+
+<!-- ===================== DEFENSE ===================== -->
+<section id="defense">
+  <h2><span class="bar"></span>ตรวจแนวรับ — ชั้นไหนรั่ว ชั้นไหนแน่น</h2>
+  <div class="panel" style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>ชั้นป้องกัน</th><th class="num">ตอนนี้</th><th>เป้าที่ควรไป</th><th>หมายเหตุ / สาเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td><b>Life</b></td><td class="num neg">1,583</td><td class="num">2,000–2,400+</td><td>base 1,452 × <b>inc 9%</b> เท่านั้น; ของมี life แค่ ลำตัว 61 (implicit), เข็มขัด 117, รองเท้า 10; Strength 172 โดน Giant's Blood หักครึ่งเหลือ +172 life; Berserk เปิดอยู่ −35/s</td></tr>
+        <tr><td><b>Energy Shield / Ward</b></td><td class="num">0 / 0</td><td>—</td><td>ไม่ได้ลงทุน ES/Ward — ไม่ใช่ปัญหา แต่หมายความว่าทุกดาเมจลง Life เต็ม ๆ</td></tr>
+        <tr><td><b>Armour</b> (phys DR 25%)</td><td class="num warn">3,317</td><td class="num">4,000–5,500</td><td>base 1,587 × inc 109% (helm 454 + body 836 + boots 297); Armour ถูกนำไปใช้กับธาตุ <b>72%</b> (helm 42% + Brinerot/Mutewind/Redblade 30% ต่อธาตุ) และ chaos 20% (Path of the Renegade) → เพิ่ม armour = ลดทั้ง phys และธาตุ</td></tr>
+        <tr><td><b>Evasion / Deflect</b><br><span class="small muted">evade 28% · deflect 19% (ลด 40%)</span></td><td class="num warn">3,618 / 2,604</td><td class="num">คงไว้/เพิ่ม</td><td>Evasion มาจาก gear 1,731 base ×2.09; Deflection มาจากพาสซีฟ 5×8% + body 15% + boots 17% ของ evasion</td></tr>
+        <tr><td><b>Block</b></td><td class="num">0%</td><td>ไม่ต้อง</td><td>ไม่ได้ลงทุน block เลย — ไม่แนะนำให้เริ่มจาก 0</td></tr>
+        <tr><td><b>Resistances</b></td><td class="num">75 / 75 / 75 · <span class="neg">26%</span></td><td>75/75/75 + overcap 10%+ · chaos 40%+</td><td>Fire overcap +13, Cold +5, <b>Lightning +0</b> (เสี่ยงกับ penetration/แผนที่ลด max res); Chaos 26% ทำให้ chaos max hit แค่ 2,203</td></tr>
+        <tr><td><b>Phys Max Hit</b> (จุดตายหลัก)</td><td class="num neg">1,864</td><td class="num">2,800+</td><td>ต่ำที่สุดในทุกชั้น — โดนทุบ phys หนัก ๆ ทีเดียวตาย; ต้องเพิ่ม life + armour</td></tr>
+        <tr><td><b>Elemental Max Hit</b></td><td class="num">5,883</td><td class="num">7,000+</td><td>ต้าน elemental ดีกว่า phys เพราะ armour 72% + เพดาน 75%</td></tr>
+        <tr><td><b>Chaos Max Hit</b></td><td class="num neg">2,203</td><td class="num">3,000+</td><td>chaos res 26% + armour 20% เท่านั้น — chaos res จากเข็มขัด 18% (crafted) + พาสซีฟ 8%</td></tr>
+        <tr><td><b>Life recovery</b></td><td class="num neg">−35/s</td><td class="num">≥0 + leech/overleech</td><td>Berserk: Lose 0.1% max life ต่อ Rage ต่อวิ (22 rage ≈ 34.8/s); regen พื้นฐานมีแค่ +8.7 (แหวน) +3.8 (สร้อย) = 12.5/s; ต้องพึ่ง flask + leech (Blood of the Arena / Gale Force + Life Leech III + Abundance)</td></tr>
+        <tr><td><b>Stun / Ailment</b></td><td class="num">Stun +45% &amp; 426 · Ailment ยังไม่มี</td><td class="num">+100% ขึ้นไป</td><td>+25% Venom Draught, +20% Redblade Discipline และ Strong Chin (Stun Threshold = 426 จากค่าที่ต่ำกว่าระหว่าง Armour/Evasion ของหมวก); ยังไม่ได้ Ignore Pain (2 แต้ม, +2% ต่อ rage → สูงสุด +88%) หรือ Insulated Treads (2 แต้ม, ailment threshold 271)</td></tr>
+        <tr><td><b>Charms</b></td><td class="num warn">3 ช่อง</td><td class="num">คืน Life + utility</td><td>Thawing Charm คืน <b>Mana</b> (ไม่ใช่ Life), Grounding คืน Life 35–52, Silver Charm ยังไม่มี mod รอง</td></tr>
+        <tr><td><b>Quest reward ที่ยังขาด</b></td><td class="num warn">1 รายการ</td><td class="num">+40 Spirit ฟรี</td><td>Act 5 Blighted Crypt – Gemcrust Skull (+40 Spirit) — poe.ninja ขึ้น "Missing"</td></tr>
+      </tbody>
+    </table>
+    <div class="callout red" style="margin-top:14px">
+      <b>สรุปแนวรับ:</b> ปัญหาไม่ใช่ชั้นใดชั้นหนึ่งโดยเฉพาะ แต่คือ <b>Life ต่ำมาก + ไม่มี regen + chaos res ต่ำ + phys max hit หลักพันต้น ๆ</b> ซ้อนกัน ทำให้แม้แต่ hit แรง ๆ ก็จบเกม — แก้ที่ life เป็นหลัก, เพิ่ม chaos res, และใช้ 4 แต้มฟรีจาก Projectile ไป Ignore Pain / Insulated Treads จะเห็นผลทันทีโดยไม่ต้องซื้อของ
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OFFENSE ===================== -->
+<section id="offense">
+  <h2><span class="bar"></span>ตรวจแนวรุก — ดาเมจมาจากไหน และต่อยอดตรงไหนคุ้ม</h2>
+  <div class="split">
+    <div class="panel">
+      <h3 style="margin-top:0">Eviscerate — สกิลหลัก</h3>
+      <div class="klist">
+        <div class="it"><span>เลเวลเจม</span><span><b>28</b> (19 +3 Phoenix Sever +3 Woe Barb +1 สร้อย +2 ถุงมือ) · quality 20%</span></div>
+        <div class="it"><span>DPS / Avg Hit</span><span><b>681,250</b> · 94,963 · Burst 1.12M</span></div>
+        <div class="it"><span>ความเร็ว / Crit / Hit</span><span>7.17 ครั้ง/วิ · 8% crit × 230% multi · hit 100%</span></div>
+        <div class="it"><span>ประเภทดาเมจ</span><span>Physical เป็นหลัก (Brutality II +30% เป็น extra phys, ลด elemental 50%)</span></div>
+        <div class="it"><span>รัศมี</span><span>6.7 m (โซนถูกเพิ่ม 10% ต่อ Killing Blow ระหว่างใช้ สูงสุด +100%)</span></div>
+        <div class="it"><span>Support 6 ลิงก์</span><span>Brutality II · Heavy Swing · Momentum · Close Combat II · Heft</span></div>
+      </div>
+      <h3>กลไก Frenzy charge</h3>
+      <p class="small" style="color:#cfd6de;margin:0">Eviscerate ต้องใช้ 1 Frenzy Charge ต่อการร่าย และ <b>Strikes 4 ครั้งต่อ Frenzy Charge ที่ใช้ ด้วย 480% more Attack Speed</b> — Killing Blow ยังได้ Additional Strikes และขยายโซนระหว่างใช้; ขณะใช้จะไม่ได้ Frenzy Charge ใหม่. แหล่งชาร์จหลักคือ <b>Engage</b> (Lv 25): "Consumes Parried on Hit to grant 3 Frenzy Charges" โดยใช้ <b>Set 3 = Greentusk 2 เล่ม</b> (off-hand: Engage applies Parried; main-hand: Hits ไม่ลบ Parried + ทุก Hit นับเป็น Consuming Parried) + Weapon Mastery: Determination (+1 วิ Parried; ทุก 6 วิ มี Vampiric Strike) + Combat Prowess (+12% skill speed หลังใช้ Frenzy Charge)</p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">ตัวคูณ/บัฟที่สแต็กอยู่</h3>
+      <div class="klist">
+        <div class="it"><span>อาวุธหลัก (Set 1)</span><span>Phoenix Sever Greatsword · <b>504 pDPS</b> · 134% phys, +15–25 phys, 2× rune 36% phys, <b>+3 all Attack Skills</b>, 97% inc damage เมื่อมี 5 Buried Blades</span></div>
+        <div class="it"><span>อาวุธรอง (Set 1)</span><span>Woe Barb Greatsword · <b>531 pDPS</b> + 2–105 lightning · 148% phys, 15% attack speed, <b>+3 all Attack Skills</b>, 2× rune 36% phys</span></div>
+        <div class="it"><span>Giant's Blood</span><span>ถือ 2H สองเล่มพร้อมกันได้ (จึงเป็น dual-wield Greatsword) — แลกกับ attribute req ×3 และ life จาก Str หักครึ่ง</span></div>
+        <div class="it"><span>Rage</span><span>สูงสุด <b>44</b> (Battle Trance +8, small +2 ×3) · Berserk +67% increased Rage effect</span></div>
+        <div class="it"><span>War Banner</span><span>25% more Attack Damage · 25% inc Attack Speed · 50% inc Accuracy (aura 5.9m, ~13.5 วิ)</span></div>
+        <div class="it"><span>Whispers of the Damned</span><span>Empowered Attacks ได้ +57% ของดาเมจเป็น extra Chaos</span></div>
+        <div class="it"><span>Boosted/Glory (Set 1)</span><span>For Justice / For Battle / For Honour / Readied Recovery / Overwhelm / Singular Purpose / Colossal Weapon</span></div>
+        <div class="it"><span>Blood of the Arena</span><span>20% ของ physical hit → Blood Loss; leech 34% เมื่อ Killing Blow / 20% เมื่อ consumed</span></div>
+      </div>
+      <div class="callout green" style="margin-top:12px"><b>ต่อยอดดาเมจแบบคุ้ม:</b> Crit ต่ำ (7.5%/230%) ไม่ควรลงทุน crit; Jewel ใน 0.4 <b>ไม่มี % increased maximum Life</b> (ค้น trade แล้วได้ 0 รายการ — life บน jewel มีแค่ leech / on kill / recoup / regen rate) ดังนั้น jewel เป็นช่อง <b>ดาเมจ/ยูทิล</b> ไม่ใช่ช่อง life; ช่อง life ที่คุ้มสุดคือ <b>หมวก / ลำตัว / แหวน / รองเท้า / ถุงมือ</b> (ราคา 1c–5ex ตามตาราง)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GEAR ===================== -->
+<section id="gear">
+  <h2><span class="bar"></span>ตรวจทีละชิ้น: อะไรดีอยู่แล้ว อะไรยังขาด</h2>
+  <div class="panel" style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>ช่อง</th><th>ไอเทมตอนนี้</th><th>จุดเด่น</th><th>ที่ขาด / โอกาส</th></tr></thead>
+      <tbody>
+        <tr><td><b>อาวุธหลัก</b></td><td>Phoenix Sever · Greatsword · <span class="hl">504 pDPS</span></td><td>+3 all Attack Skills (crafted) · 134% phys +15–25 · 2× rune 36% phys · 97% inc damage เมื่อมี 5 Buried Blades · +25% strike range · +38 life/kill</td><td>Base 1.00 APS ช้า; ดาเมจพึ่ง condition Buried Blades; อัปเกรด pDPS แพงไม่คุ้ม</td></tr>
+        <tr><td><b>อาวุธรอง</b></td><td>Woe Barb · Greatsword · <span class="hl">531 pDPS</span></td><td>+3 all Attack Skills (crafted) · 148% phys · 15% attack speed · fractured +169 accuracy, +2–105 lightning, 43 mana/kill · 2× rune 36% phys</td><td>lightning 2–105 โดน Brutality II −50% elemental; ตัวจริงคือ stat stick +3 skill &amp; phys</td></tr>
+        <tr><td><b>หมวก</b></td><td>Honour Crest · Gallant Helm · 454 / 426</td><td>+42% ของ Armour ไปใช้กับ Elemental Damage (แกนหลักของบิลด์) · +40% fire, +22% light res · 90% inc A/E (+30 Armour, +34 Evasion)</td><td><span class="neg">ไม่มี life เลย</span> (+85 mana) · rune Greater Desert (+18% fire res) เกิน cap → เปลี่ยนได้ถ้าชดเชย fire 5% · ของใหม่ life 100–215 มีราคา 4c–5ex</td></tr>
+        <tr><td><b>ลำตัว</b></td><td>Entropy Coat · Dastard Armour · 836 / 738</td><td>+30 Spirit · implicit +61 life · +10% cold, +32% light res · Deflection 15% ของ Evasion · desecrated 34% inc A/E +40 Armour +36 Evasion · 2× Greater Iron Rune</td><td><span class="neg">ไม่มี explicit life</span> · ต้องรักษา light res 32% &amp; cold 10% ถ้าเปลี่ยนชิ้น — ตัวเลือก life 200+ ราคา 1c–3ex</td></tr>
+        <tr><td><b>ถุงมือ</b></td><td>Foe Fingers · Engraved Bracers · 289 Evasion</td><td><span class="hl">+2 to Level of all Melee Skills</span> · +18 Dex · +16% cold res (รวม rune +18% = 34%) · Adds 1–25 lightning · 73% inc Evasion · corrupted</td><td><span class="neg">ไม่มี life</span> · +18 Dex สำคัญกับ req · +2 melee ห้ามหาย — ของใหม่ +2 melee + life 105–155 ราคา 5c–1div</td></tr>
+        <tr><td><b>รองเท้า</b></td><td>Bramble Road · Veteran Sabatons · 297 / 271</td><td>30% movement speed · +22% cold, +29% light res · Deflection 17% ของ Evasion · desecrated 85% inc A/E · rune +18% light res</td><td>life แค่ <span class="neg">+10</span> · ของใหม่ life 105–140 + Deflection 15–21% ราคา 1c–1ex</td></tr>
+        <tr><td><b>สร้อย</b></td><td>Victory Gorget · Crimson Amulet</td><td>+1 to Level of all Melee Skills · +35 Spirit · +16 all Attributes · +22% fire res · +153 mana · 3.8 life regen</td><td>ไม่มี life · 19% increased Energy Shield (ไม่ได้ใช้ ES) · เปลี่ยนยากเพราะต้องรักษา +1 melee/+35 spirit/+attrs → เก็บไว้</td></tr>
+        <tr><td><b>แหวน 1</b></td><td>Soul Whorl · Emerald Ring</td><td>Adds 16–23 phys + 1–3 fire + 1–10 light · +16% all elemental res · crafted +34% fire res · implicit +153 accuracy</td><td><span class="neg">ไม่มี life / attributes</span> — แต่ต้องถือ fire res 50% ไว้; ถ้าเปลี่ยนต้องชดเชย fire</td></tr>
+        <tr><td><b>แหวน 2</b></td><td>Soul Grasp · Unset Ring</td><td>implicit <b>+1 additional Skill Slot</b> · +13 all Attributes · Adds 12–24 phys + 2–40 light · 8.7 life regen/s · 47% mana regen</td><td><span class="neg">ไม่มี life/res</span> · +13 all attr สำคัญมาก (Int 78/75) — ตัวแทน: Dire Loop (1 ex) ให้ +108 life, +36 Str/Dex แต่ <b>ไม่มี Int</b> → ต้องมี +Int จากชิ้นอื่น</td></tr>
+        <tr><td><b>เข็มขัด</b></td><td>Sorrow Girdle · Ornate Belt</td><td><b>+117 life</b> · 2 Charm Slots + 12% reduced Charm Charges used · +18% chaos res (crafted) · +40% cold res · 28% flask life recovery rate · +0.43 flask charges/s · +14 Str/Int</td><td>ดีอยู่แล้ว — เก็บไว้</td></tr>
+        <tr><td><b>Charm / Flask</b></td><td>Thawing · Grounding · Silver · Mana Flask + Life Flask</td><td>Grounding คืน life 35–52 เมื่อช็อก · Life Flask +61–65% amount recovered +55–62% charges gained · Mana Flask 51–55% inc recovery rate</td><td><span class="warn">Thawing คืน Mana (33–50) ไม่ใช่ Life</span> → เปลี่ยนเป็นตัวคืน Life (1 ex) · Silver Charm ยังเป็น normal ไม่มี mod รอง</td></tr>
+        <tr><td><b>Jewels ×4</b></td><td>Ruby: Armageddon Bliss · Blight Joy · Glyph Curio · Loath Blood</td><td>รวม ๆ ให้ stun buildup 12–18% · phys/melee/sword damage 8–12% · rage when hit · banner duration</td><td><span class="neg">ไม่มี attack speed; มี dead mod หลายตัว</span>: "from Equipped Shield" (ไม่ถือโล่), "Stun Buildup with Maces" (ใช้ดาบ), "Totem Placement Speed", "Knockback Distance" → เปลี่ยนเป็นตัว physics/melee + stun buildup ราคา 1 vaal–5 ex</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== PLAN ===================== -->
+<section id="plan">
+  <h2><span class="bar"></span>แผนอัปเกรด — เรียงตามความคุ้มค่า (ฟรี → แพง)</h2>
+  <div class="plan">
+
+    <div class="step">
+      <div class="no">1</div>
+      <h4>เก็บเควสต์ที่ขาด: Act 5 Blighted Crypt → <span class="hl">+40 Spirit</span> <span class="pill free">ฟรี</span></h4>
+      <div class="why">poe.ninja ขึ้น Quest Reward ว่า "Missing" อยู่ 1 รายการ และเป็น +40 Spirit พอดี — Spirit จะขึ้นจาก 125 → 165 (ตอนนี้ใช้ไป ~117 จากบัฟ persistent 4 ตัว: Wind Dancer 30 + War Banner 30 + Scavenged Plating 30 + Berserk 30 เหลือ ~8) ทำให้มีที่ให้บัฟเพิ่มอีก 30–40 Spirit หรืออย่างน้อยก็ไม่ตึงมือ</div>
+      <div class="meta">
+        <div>ค่าใช้จ่าย<b>0 (แค่ไปเก็บเควสต์ Act 5)</b></div>
+        <div>ผลที่ได้<b>Spirit 125 → 165 (+40)</b></div>
+        <div>ผลต่อบิลด์<b>เพิ่มบัฟ/ความยืดหยุ่น</b></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">2</div>
+      <h4>คืนแต้มจากกิ่ง Projectile ที่ไม่ได้ใช้ → <span class="hl">Ignore Pain + Insulated Treads (+ Fortifying Blood)</span> <span class="pill free">ฟรี</span></h4>
+      <div class="why">พาสซีฟ 8 แต้มอยู่ในกิ่ง Projectile Damage ที่ Eviscerate (Melee/Strike) ไม่ได้ใช้เลย: 43578, 41210 (Ricochet), 59028, 8092, 13081, 48588, 2455, 59915 — ปลายกิ่ง 4 ตัวหลัง (13081, 48588, 2455, 59915) เป็น 100% dead points; 44605 (Remorseless) ให้แค่ +5 Str/Dex + 30% stun buildup ในระยะ 2m; และ 49657 (Attribute +5) ยังต้องเก็บไว้เพราะ attribute เกิน req แค่ 1/3/3</div>
+      <ul>
+        <li><b>Ignore Pain</b> (node 7341, 2 แต้ม): Gain 3 Rage when Hit by an Enemy; ทุก Rage +2% increased Stun Threshold → ที่ 44 rage = <b>+88% stun threshold</b> (เดิม +45% → ~+133%)</li>
+        <li><b>Insulated Treads</b> (node 9736, 2 แต้ม): Ailment Threshold = ค่าที่ต่ำกว่าระหว่าง Armour/Evasion ของรองเท้า (271) + 25% increased Armour and Evasion</li>
+        <li>ถ้าได้ attribute เพิ่มจากของใหม่ (เช่น แหวน/หมวกที่มี Int/Str/Dex) จะคืนเพิ่มอีก 4 แต้ม (43578, 41210, 59028, 8092) → <b>Fortifying Blood</b> (node 35855, 3 แต้ม: +15% life leeched, +40% Armour and Evasion while Leeching) หรือ Titanic (65160, 4 แต้ม: +30% stun buildup, +30% stun threshold, +5% Str) และคืน 49657/44605 ได้เมื่อ attribute เกินพอจริง</li>
+      </ul>
+      <div class="meta">
+        <div>ค่าใช้จ่าย<b>0 (Orb of Regret / respec แต้มในเกม)</b></div>
+        <div>ผลที่ได้<b>Stun threshold +88% · Ailment threshold 271 · (A/E +40% ขณะ leech)</b></div>
+        <div>ข้อควรระวัง<b>อย่ารื้อ 49657/44605 ถ้ายังไม่มี attribute ทดแทน (Str/Dex จะหลุด req อาวุธ)</b></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">3</div>
+      <h4>Rune ในหมวก + Charm คืน Life <span class="pill cheap">~1.2 ex</span></h4>
+      <div class="why">หมวกใส่ Greater Desert Rune (+18% fire res) แต่ fire overcap แค่ +13% (ถอดออกจะเหลือ 70/75) — ทางเลือก defensive ที่ดีกว่ามาก: <b>Greater Stone Rune</b> (Armour: +110 Stun and Ailment Threshold · ~0.24 ex!), <b>Greater Body Rune</b> (Armour: +75 maximum Life · ~3.9 ex) หรือ <b>Greater Rebirth Rune</b> (Armour: Regenerate 0.45% max Life/s · ~1.5 ex) — แต่ต้องชดเชย fire res 5% จาก jewel/gear ใหม่; ส่วน Charm: Thawing ตัวปัจจุบันคืน Mana ควรเปลี่ยนเป็นตัวที่ <b>Recover Life when Used</b> (เช่น Botanic Thawing Charm of the Sylvan 1 ex: Recover 227 Life + 0.25 charges/s)</div>
+      <div class="meta">
+        <div>Rune ที่แนะนำ (helm)<b>Greater Stone Rune (~0.24 ex) / Greater Body Rune (~3.9 ex) / Greater Rebirth Rune (~1.5 ex)</b></div>
+        <div>Charm ที่แนะนำ<b>Botanic Thawing Charm of the Sylvan (~1 ex: Recover 227 Life เมื่อ Frozen + 0.25 charges/s)</b></div>
+        <div>ผลที่คาด<b>+110 stun/ailment threshold หรือ +75 life; เมื่อโดน Freeze ฮีล 227 life ทันที</b></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">4</div>
+      <h4>แหวน 2 → <span class="hl">Dire Loop (Unset Ring, 1 ex)</span> — +108 life +36 Str +36 Dex +16% fire res <span class="pill cheap">1 ex</span></h4>
+      <div class="why">แทน Soul Grasp ได้เกือบตรง ๆ (Unset Ring เหมือนกัน → ยังได้ +1 additional Skill Slot) และได้ +108 life, +36 Str, +36 Dex, +16% fire res, Adds 15–26 phys · quality +20% attribute modifiers. <b>แลกกับ</b>: เสีย +13 all Attributes (โดยเฉพาะ Int: 78 → 65 จะต่ำกว่า req 75 ไป 10) และเสีย 8.7 life regen, 47% mana regen, Adds 2–40 lightning — ดังนั้นต้องคู่กับหมวก/ถุงมือที่มี <b>+Int อย่างน้อย 10</b> (เช่นหมวกในข้อ 5 ที่ +19–32 Int)</div>
+      <div class="meta">
+        <div>ราคาตลาด (trade2)<b>1 ex (in demand)</b></div>
+        <div>ผลที่คาด<b>+108 life (+118 actual) · Str/Dex เหลือเฟือมาก → คืนแต้ม attribute node ได้หลายแต้ม</b></div>
+        <div>ข้อควรระวัง<b>Int จะขาด 10 — ต้องมี +Int จากหมวกใหม่/ถุงมือ (Rift Knuckle +26 Int)</b></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="no">5</div>
+      <h4>หมวกใหม่: life 100–215 + คงแกน "Armour also applies to Elemental" <span class="pill cheap">4c–5ex</span></h4>
+      <div class="why">ช่องนี้คุ้มที่สุดในการซื้อ: หมวก rare ที่มี life ≥90 + Armour applies ≥38% มีอยู่ 8 ชิ้นในตลาด ราคา <b>4c–12ex</b> — และตัวที่เพิ่ม light/fire res ด้วยก็มีในราคา 1c–5ex</div>
+      <div class="meta">
+        <div>Hate Crest · Cryptic Helm · <b>4c</b><b>370/337 · 97% inc A/E · +120 life · +32 Int · +42% applies</b></div>
+        <div>Fate Crown · Cryptic Helm · <b>5c</b><b>390/355 · 97% inc A/E · +100 life · +26 Int · +40% fire res · +42% applies · rune Lesser Desert (+10% fire)</b></div>
+        <div>Apocalypse Shelter · Gladiatorial Helm · <b>7c</b><b>398/361 · 93% inc A/E · +146 life · +29 Int · +66 mana · +38% applies · 17.2 regen/s</b></div>
+        <div>Rune Veil · Gladiatorial Helm · <b>7c</b><b>375/340 · 82% inc A/E · +215 life · +12 Int · +37% fire res · +39% applies</b></div>
+        <div>Viper Shelter · Saintly Crown · <b>1c</b><b>233/64 · +196 life · +38% light res · +38% applies (แขน-armour/ES ต่ำกว่าเดิม)</b></div>
+        <div>Cataclysm Crown · Champion Helm · <b>10c</b><b>321/292 · 63% inc A/E · +109 life · +21 Int · +35% light res · +38% applies</b></div>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">Trade-off: หมวกเดิมให้ fire 40 (+rune 18) + light 22 — ถ้าเลือกหมวกที่ไม่มี fire/light ต้องชดเชยจากช่องอื่น (Dire Loop +16 fire, Sorrow Sanctuary body +28 fire, Blood Hold gloves +22 light, ฯลฯ) หมวก Fate Crown/Rune Veil/Rune... ที่ยังมี fire res จะเปลี่ยนง่ายสุด</p>
+    </div>
+
+    <div class="step">
+      <div class="no">6</div>
+      <h4>ลำตัวใหม่: life 200+ + Spirit + regen <span class="pill cheap">1c–7ex</span></h4>
+      <div class="why">ตัวเดิม 836/738 + Spirit 30 แต่ <b>ไม่มี explicit life</b>; ในตลาดมีลำตัว life ≥100 + Spirit ≥25 + inc A/E ≥80% อยู่ 24 ชิ้น เริ่มที่ 1c</div>
+      <div class="meta">
+        <div>Pain Curtain · Dastard Armour · <b>1c</b><b>implicit +73 life · 600/546 · 98% A/E · +218 life · +56 Spirit · +25 Dex · 34.1 regen/s</b></div>
+        <div>Sorrow Sanctuary · Thane Mail · <b>1c</b><b>621/564 · 103% A/E · +202 life · +47 Spirit · +28% fire res · Hits against you 25% reduced crit dmg bonus</b></div>
+        <div>Viper Guardian · Death Mail · <b>3ex</b><b>567/516 · 81% A/E · +227 life · +40 Spirit · +27 Dex · +32% light res · 23.2 regen/s</b></div>
+        <div>Rune Ward · Overclad Armour · <b>1c</b><b>+5% evasion as extra armour · 562/511 · 106% A/E · +123 life · +60 Spirit · +249 stun threshold</b></div>
+        <div>Rapture Mantle · Overclad Armour · <b>6ex</b><b>+7% evasion as extra armour · 519/471 · 90% A/E · +211 life · +50 Spirit · +25 Str · +236 stun threshold</b></div>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">Trade-off: ลำตัวเดิมให้ light res 32 &amp; cold 10 &amp; Deflection 15% ของ evasion — Pain Curtain/Sorrow ไม่มี res จึงต้องชดเชย (Viper Guardian ให้ light 32 เท่าเดิมและขาดแค่ cold 5%); armour/evasion base ลดลง ~200–270 แต่ life +166–230 + regen 23–34/s คุ้มกว่า</p>
+    </div>
+
+    <div class="step">
+      <div class="no">7</div>
+      <h4>ถุงมือ +2 Melee Skills + life — <span class="hl">Armageddon Palm 5c</span> หรือตัวมี cold res <span class="pill cheap">5c–30c</span></h4>
+      <div class="why">ของเดิม +2 melee (+18 Dex, cold 34% รวม rune) ไม่มี life; ของใหม่ต้องคง +2 melee และ +Dex กลับมา</div>
+      <div class="meta">
+        <div>Armageddon Palm · Sirenscale Gloves · <b>5c</b><b>ES 105 · 95% inc ES · +153 life · +31 Dex · +26% cold res · +2 melee · +83 mana</b></div>
+        <div>Bramble Palm · Elegant Wraps · <b>5c</b><b>+105 life · +2 melee · +31% cold res · Deflection 18% of Evasion (Eva 85/ES 26)</b></div>
+        <div>Vengeance Nails · War Wraps · <b>5c</b><b>+120 life · +2 melee · +35% cold res (Eva 104/ES 32)</b></div>
+        <div>Cataclysm Grip · Sirenscale Gloves · <b>13c</b><b>+119 life · +2 melee · +38% cold res · +18% chaos res · Adds 1–38 lightning</b></div>
+        <div>Honour Nails · Elegant Wraps · <b>1div</b><b>+155 life · +2 melee · +28% cold res · +247 accuracy · 54 life/kill · Eva 158/ES 48</b></div>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">ระวัง Dex: ตัวที่ไม่มี +Dex (Bramble Palm, Vengeance Nails, Cataclysm Grip, Honour Nails) จะทำให้ Dex 116 → 98 (ต่ำกว่า req 113) → ต้องคู่กับ Dire Loop (+36 Dex) หรือเลือก Armageddon Palm (+31 Dex) — ตัวนี้ยังได้ +153 life และ +31 Dex ในราคา 5c; cold จะหายไป 8% (จาก 34→26) เหลือ 72/75 ต้องเติม cold 3% จากที่อื่น (เช่น rune/gear อื่น)</p>
+    </div>
+
+    <div class="step">
+      <div class="no">8</div>
+      <h4>รองเท้า: life 105–140 + Deflection 15–21% <span class="pill cheap">1c–1ex</span></h4>
+      <div class="why">รองเท้าเดิม life +10 เท่านั้น; ตัวเลือกถูกมาก (มี 61 ชิ้นในตลาดที่ move ≥30%, life ≥70, Deflection ≥12%)</div>
+      <div class="meta">
+        <div>Rage Spur · Noble Sabatons · <b>1 ex</b><b>141/128 · 30% move · +136 life · 30% reduced Attribute Requirements · Deflection 21% · 22 regen/s</b></div>
+        <div>Corruption Trail · Cinched Boots · <b>1 ex</b><b>Eva 222 · 30% move · +117 life · +13% chaos res · Deflection 19% · 51% reduced chill duration</b></div>
+        <div>Eagle Pace · Blacksteel Sabatons · <b>1 ex</b><b>154/140 · 30% move · +118 life · +31 Dex · +7% fire res · Deflection 15%</b></div>
+        <div>Dusk Pace · Hunting Shoes · <b>1c</b><b>Eva 75/ES 25 · 30% move · +140 life · Deflection 16% · 18% rarity</b></div>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">trade-off: รองเท้าเดิมมี cold 22 + light 29 (+rune 18) — ตัวเลือกถูกเหล่านี้ไม่มี res จึงต้องเลือก/combo ให้ชดเชย (หรือใช้ <b>Rage Spur 1ex</b> เป็นตัวเลือกที่ 30% reduced attribute requirements ช่วยเรื่อง Giant's Blood ด้วย)</p>
+    </div>
+
+    <div class="step">
+      <div class="no">9</div>
+      <h4>Jewels 4 เม็ด: เก็บกวาด dead mod → phys/melee + stun buildup <span class="pill cheap">1 vaal–5 ex</span></h4>
+      <div class="why">Jewel 0.4 ไม่มี % maximum Life (ยืนยันจาก trade: ค้น life% บน jewel ได้ 0 รายการ) — จึงเป็นช่องเพิ่มดาเมจ/ยูทิลเท่านั้น: ปัจจุบันมี dead mod หลายตัว (shield mod, mace stun, totem placement, knockback) และไม่มี attack speed; ตลาด jewel ที่ global phys ≥10% + melee ≥10% มี 77 ชิ้น เริ่ม 1 vaal</div>
+      <div class="meta">
+        <div>Empyrean Ruin · Ruby · <b>1 vaal</b><b>+12% stun threshold · 10% global phys · 11% melee</b></div>
+        <div>Phoenix Flame · Ruby (corrupted) · <b>1 ex</b><b>18% stun buildup · 17% Flammability magnitude · 12% global phys · 12% melee</b></div>
+        <div>Rapture Ember · Ruby · <b>1 ex</b><b>11% global phys · 10% melee · 18% Glory generation · 4% Sand Disk travel</b></div>
+        <div>Behemoth Creed · Ruby · <b>5 ex</b><b>12% stun buildup · 12% global phys · 10% melee</b></div>
+        <div>Foe Cut · Ruby · <b>4 ex</b><b>11% global phys · 11% melee · 9% warcry CDR · 17% mace stun (dead)</b></div>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">ผลต่อ DPS: จำกัด (ของเดิมให้ 8–12% phys/melee อยู่แล้ว) — ทำหลังจากเรื่อง life/res จบ; เน้นเปลี่ยนเม็ดที่มี dead mod เยอะสุดก่อน (Glyph Curio, Blight Joy, Armageddon Bliss)</p>
+    </div>
+
+    <div class="step">
+      <div class="no">10</div>
+      <h4>อาวุธ: <span class="neg">ไม่คุ้มที่จะเปลี่ยนตอนนี้</span> <span class="pill expensive">10c–6 div</span></h4>
+      <div class="why">ค้น 2H sword rare ที่ +3 all Attack Skills &amp; inc Phys ≥150% ทั้งลีก: มีแค่ <b>8 ชิ้น</b> ราคา 10c–6 div; ตัวที่ pDPS สูงกว่า Phoenix Sever (504) คือ Torment Scalpel (538 pDPS, 6 div, +7%) และ Pandemonium Scratch (553 pDPS, 6 div, +10%) — แต่เสีย 97% inc damage จาก Buried Blades และ +25% strike range; ตัวถูกสุด 10c (Corruption Bane 461 pDPS, +3 skills, leech 9.3% phys as life, 70% stun buildup) เป็น sidegrade ด้าน sustain ไม่ใช่ upgrade ดาเมจ</div>
+      <div class="meta">
+        <div>Corruption Bane · Ornate Longsword · <b>10c</b><b>240–498 phys · 1.25 APS (461 pDPS) + 62–83 fire · 212% inc phys · +3 attack skills · leech 9.3% phys as life · 70% stun buildup</b></div>
+        <div>Torment Scalpel · Greatsword · <b>6 div</b><b>322–755 phys · 1.00 APS (538 pDPS) · 168%+27% phys · +14% crit dmg · +25 Str · +3 attack skills · 2× rune</b></div>
+        <div>Pandemonium Scratch · Balanced Longsword · <b>6 div</b><b>385–536 · 1.20 APS (553 pDPS) · 120%+40% phys · adds 15–25 phys · +26 Dex · 20% reduced attr req · +3 attack skills · corrupted</b></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="example">
+    <h4>ตัวอย่าง "ชุดเปลี่ยนสายอึด" งบประหยัด (ราคาตลาด ณ วันเช็ค)</h4>
+    <p class="small" style="margin:0 0 6px;color:#cfd6de"><b>เริ่มจาก:</b> Life 1,583 · Str/Dex/Int 172/116/78 · Res (รวม hidden −42) F 88 / C 80 / L 75 / Chao 26</p>
+    <ul class="small" style="margin:0 0 6px;padding-left:18px;color:#cbd4de">
+      <li><b>ลำตัว → Viper Guardian Death Mail (3 ex)</b>: +227 life, +40 Spirit, +27 Dex, +32% light res (เท่าเดิม), 23.2 regen/s, 567/516 · เทียบเดิม: <b>+166 life, +10 Spirit, +27 Dex, +23 regen/s</b>, light เท่าเดิม, cold −10 (เหลือ 70 ต้องเติม 5), armour/evasion −269/−222 base และเสีย Deflection 15%</li>
+      <li><b>ถุงมือ → Armageddon Palm (5c)</b>: +153 life, +31 Dex, +26 cold, +2 melee, ES 105 · เทียบเดิม: <b>+153 life, +13 Dex</b>, cold −8 (รวม rune เดิม 34 → 26) → เติม cold อีก ~13%</li>
+      <li><b>Charm → Botanic Thawing Charm of the Sylvan (1 ex)</b>: Recover 227 Life เมื่อ Frozen + 0.25 charges/s</li>
+      <li><b>Jewel 4 เม็ด → ตัวละ 1 vaal–1 ex</b> (Empyrean Ruin / Phoenix Flame / Rapture Ember ฯลฯ) เพื่อแทน dead mod</li>
+      <li><b>ฟรี:</b> +40 Spirit เควสต์ Act 5 · respec 4 แต้ม Projectile → Ignore Pain + Insulated Treads</li>
+    </ul>
+    <p class="small" style="margin:0;color:#cfd6de"><b>รวมค่าใช้จ่ายตัวอย่าง ≈ 3 ex + 5c + 1 ex + ~4 ex ≈ 8–10 ex (≈ 0.03 divine)</b> → Life <b>1,583 → ~1,900 (+20%)</b>, regen −35 → <b>−12/s</b> (regen +23/s), Spirit 125→135 (+40 จากเควสต์ = 175), stun threshold +88%, ได้ ailment threshold, Dex เหลือเฟือ — <b>แต่ต้องแก้ cold res ที่ขาดรวม ~13% และอย่าลืม attribute Int (ถ้าเปลี่ยนแหวนเป็น Dire Loop)</b></p>
+    <p class="small muted" style="margin:6px 0 0">ถ้าซื้อเพิ่ม: หมวก Hate Crest 4c (+120 life +32 Int +42% applies) หรือ Fate Crown 5c (+100 life +26 Int +40% fire) + แหวน Dire Loop 1 ex (+108 life +36 Str/Dex) → Life แตะ <b>2,100–2,300</b> ในงบรวมไม่ถึง 1 div (แต่ต้องจัด res/attribute ตามที่ระบุในแต่ละข้อ)</p>
+  </div>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section id="stats">
+  <h2><span class="bar"></span>จัด Stat: Attribute แน่น + Res ต้องชดเชย (ปัญหาที่เจอตอนเปลี่ยนของ)</h2>
+  <div class="panel">
+    <div class="callout red">
+      <b>ต้นตอ:</b> Giant's Blood คูณ <b>Attribute Requirements ของอาวุธ ×3</b> (ลดลงจาก Vaal Artefacts 30% + Manifold Master 20% + Phoenix Sever 20% เหลือReq Str 171 / Dex 113 / Int 75) ขณะที่ค่าที่มีคือ <b>172 / 116 / 78</b> — margin แค่ <b>+1 / +3 / +3</b> เท่านั้น! ถ้าถอดชิ้นที่ให้ Str/Dex/Int (หรือสลับเป็นของที่ไม่มี attr) เมื่อไหร่ requirement จะหลุดทันที และทำให้ "ใส่ของบางชิ้นไม่ได้" — ต้อง <b>ใส่ของที่เพิ่ม attr ก่อน แล้วค่อยถอดของเดิม</b> เสมอ
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div>
+        <h3 style="margin-top:0">Attribute: ต้องใช้ vs มีอยู่</h3>
+        <table class="tbl">
+          <thead><tr><th>Stat</th><th class="num">มี</th><th class="num">ต้องใช้</th><th class="num">margin</th></tr></thead>
+          <tbody>
+            <tr><td><b>Strength</b></td><td class="num">172</td><td class="num">171</td><td class="num warn">+1</td></tr>
+            <tr><td><b>Dexterity</b></td><td class="num">116</td><td class="num">113</td><td class="num warn">+3</td></tr>
+            <tr><td><b>Intelligence</b></td><td class="num">78</td><td class="num">75</td><td class="num warn">+3</td></tr>
+          </tbody>
+        </table>
+        <p class="small" style="color:#cfd6de;margin:8px 0 0"><b>ที่มา:</b> พาสซีฟ Attribute <b>33 แต้ม (~+165)</b> · Tattoo +5 Str / +5 Dex / +5 Int · สร้อย Victory Gorget +16 all · แหวน2 Soul Grasp +13 all · เข็มขัด +14 Str &amp; Int · ถุงมือ +18 Dex · Greentusk +20 Dex / +11 Dex (Set 3) · Attribute base ตามเลเวล/คลาส</p>
+        <p class="small muted" style="margin:6px 0 0">ถ้าจะเอา "ของที่ไม่มี attr" แทนของเดิม ให้ดูคอลัมน์ Δ ในตารางด้านล่างก่อน — ตัวที่แนะนำส่วนใหญ่มี attr ชดเชยมาให้ (Dire Loop +36 Str/Dex, Armageddon Palm +31 Dex, Hate Crest +32 Int, Apocalypse Shelter +29 Int, Eagle Pace +31 Dex, Viper Guardian +27 Dex)</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">สร้อย/แหวน — ทำไมบางชิ้นไม่แนะนำ</h3>
+        <ul class="small" style="color:#cfd6de;margin:0;padding-left:18px">
+          <li><b>สร้อย Victory Gorget — เก็บไว้ครับ</b> ไม่ใช่แค่เรื่องธาตุ แต่แบก 4 อย่างไว้พร้อมกัน: <b>+1 Melee Skills</b> (ดาเมจ), <b>+35 Spirit</b> (บัฟ), <b>+16 all Attributes</b> (ช่วย margin +16!), <b>+22% fire res</b> — ถ้าซื้อใหม่ต้องได้ครบทั้ง 4 + life ด้วย ราคาจะกระโดดและไม่คุ้มในงบนี้ (19% inc ES เป็น dead mod แต่ยอมไว้ก่อน)</li>
+          <li><b>แหวน 2 Soul Grasp — แนะนำให้เปลี่ยนเป็น Dire Loop (1 ex)</b> แต่ <b>ต้องเปลี่ยนหมวกที่มี +Int ก่อน</b> เพราะ Soul Grasp ให้ +13 all (ถอดแล้ว Int เหลือ 65 &lt; 75) ส่วน Dire Loop ให้ +36 Str/+36 Dex (ไม่มี Int) +108 life +16% fire res + คง implicit +1 Skill Slot</li>
+          <li><b>แหวน 1 Soul Whorl — ยังไม่แนะนำตอนนี้</b> เพราะถือ <b>fire res ไว้ 50%</b> (all-elemental +16 &amp; crafted fire +34) และ accuracy +153 — ถ้าเปลี่ยน fire จะพัง 50% ต้องชดเชยจากหลายช่องก่อน</li>
+          <li><b>ผลรวม res ปัจจุบัน (หลัง hidden penalty −42% ทุกธาตุ):</b> Fire 130→88 (overcap 13) · Cold 122→80 (overcap 5) · Light 117→75 (overcap 0) · Chaos 26 — เป้าหมายผลรวมดิบ ≥117 ทุกธาตุเสมอ</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>ลำดับการเปลี่ยนของที่ Stat ไม่พัง (ทำตามลำดับ)</h3>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>ลำดับ</th><th>เปลี่ยนอะไร</th><th>Attribute ที่เปลี่ยน (สุทธิ)</th><th>เงื่อนไข / สิ่งที่ต้องชดเชย</th></tr></thead>
+      <tbody>
+        <tr><td class="num">0</td><td>เก็บ <b>+40 Spirit</b> (Act 5) + respec 4 แต้ม Projectile → Ignore Pain + Insulated Treads · เปลี่ยน Charm เป็น Botanic Thawing Charm 1 ex</td><td>ไม่กระทบ attribute เลย</td><td>ทำได้ทันที ไม่มีความเสี่ยง</td></tr>
+        <tr><td class="num">1</td><td><b>หมวกใหม่</b> — เลือกที่มี +Int: Hate Crest (+32 Int, 4c) · Fate Crown (+26 Int, 5c) · Apocalypse Shelter (+29 Int, 7c) · Cataclysm Crown (+21 Int, 10c)</td><td>Int <b>+21 ถึง +32</b> (Str/Dex เท่าเดิม)</td><td>หมวกเดิมให้ fire 40 (+rune 18) + light 22 → ถ้าหมวกใหม่ไม่มี ต้องชดเชย (Fate Crown ยังมี fire 40 + rune 10; Cataclysm Crown มี light 35)</td></tr>
+        <tr><td class="num">2</td><td><b>แหวน 2 → Dire Loop</b> (1 ex) — หลังหมวก +Int ≥13 เรียบร้อย</td><td>Str 172→195 (+23) · Dex 116→139 (+23) · Int −13 (ชดเชยด้วยหมวก: 78+26−13=91)</td><td>Int ต้อง ≥75 หลังหัก −13 · ได้ life +108, fire +16, Spirit ไม่เปลี่ยน; เสีย 8.7 regen, 47% mana regen</td></tr>
+        <tr><td class="num">3</td><td><b>ถุงมือ → Armageddon Palm</b> (5c): +153 life, +31 Dex, +26 cold, +2 melee, ES 105</td><td>Dex 139→152 (+13 สุทธิ; เดิม +18 Dex → ใหม่ +31 Dex)</td><td>cold ลดลง 8 (จาก 34→26) → เติม cold ~8% จากที่อื่น (rune/jewel/สร้อยถ้าอัป)</td></tr>
+        <tr><td class="num">4</td><td><b>ลำตัว → Viper Guardian</b> (3 ex) หรือ Pain Curtain (1c)</td><td>Dex +27 (Viper) / +25 (Pain) · Str/Int เท่าเดิม</td><td>Viper Guardian คง light 32 เท่าเดิม, cold −10 (ชดเชย 5%) · Pain Curtainให้ life เยอะสุดแต่เสีย light 32 + cold 10 + Deflection 15%</td></tr>
+        <tr><td class="num">5</td><td><b>รองเท้า → Eagle Pace</b> (1 ex, +31 Dex) หรือ <b>Rage Spur</b> (1 ex, <b>30% reduced Attribute Requirements</b>, +136 life, Deflection 21%, 22 regen/s)</td><td>Eagle Pace: Dex +31 · Rage Spur: ไม่มี attr แต่ลด req 30%</td><td>รองเท้าเดิมให้ cold 22 + light 29 (+rune 18) → ต้องชดเชยถ้าเปลี่ยน เป็นตัวที่ไม่มี res</td></tr>
+        <tr><td class="num">6</td><td>หลังทำครบ: attribute จะเหลือเฟือ (Str ~195 / Dex ~179–210 / Int ~91) → <b>คืนพอยต์จากกิ่ง Attribute ที่เกิน/ทางตัน (เช็คการเชื่อมต่อใน PoB)</b> ไปลง Ignore Pain / Insulated Treads / Fortifying Blood / Titanic หรือ notable ฝั่งป้องกัน/ดาเมจ</td><td>คืนได้ทีละ 5 แต้มต่อ 1 พอยต์ (เช่นคืน 10–15 พอยต์ = −50 ถึง −75 attr ที่เกิน)</td><td>อย่าให้หลุด req 171/113/75 · ทดสอบใน PoB ก่อนใช้ Orb of Regret ทุกครั้ง</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>ตัวช่วยถาวร: ลด Attribute Requirements (%) — ทางออกถ้าไม่อยากแบก 33 แต้ม attribute</h3>
+    <div class="grid3">
+      <div class="callout green" style="margin:0"><b>Rage Spur · Noble Sabatons · 1 ex</b> — 30% reduced Attribute Requirements · 30% move · +136 life · Deflection 21% · 22 regen/s <span class="small muted">(boots ปัจจุบันไม่มี attr อยู่แล้ว → ได้ reduction ฟรี ๆ แต่เสีย cold 22 + light 47 จาก boots เดิม)</span></div>
+      <div class="callout green" style="margin:0"><b>Rift Knuckle · Adorned Gloves · 5 ex</b> — 35% reduced Attribute Requirements · +127 life · +2 melee · +26 Int · Adds 2–40 lightning <span class="small muted">(แทน Foe Fingers: +18 Dex → ใหม่ +26 Int; เสีย cold 34 + evasion 289)</span></div>
+      <div class="callout green" style="margin:0"><b>Rune Sanctuary · Lamellar Mail · 2 ex</b> — 25% reduced Attribute Requirements · 412/372 · 79% inc A/E · +105 life · +39 Spirit · +23% fire res · +14% chaos res <span class="small muted">(ตัวเลือกถูกสำหรับลด req + ได้ fire/chaos res แต่ A/E ต่ำกว่า Entropy Coat)</span></div>
+    </div>
+    <p class="small muted" style="margin:8px 0 0">หมายเหตุ: ในเกม mod "reduced Attribute Requirements" จากหลายชิ้นอาจรวมกันแบบบวก — ควร import เข้า PoB ตรวจตัวเลข Req จริงก่อนลงทุนทุกครั้ง (PoB แสดงแถบ Attributes ว่าต้องใช้เท่าไร); ถ้าลด req ได้ 50%+ จะคืนแต้ม attribute ได้มากถึง ~15–20 แต้มเลยทีเดียว</p>
+  </div>
+</section>
+
+<!-- ===================== RES-SAFE ===================== -->
+<section id="ressafe">
+  <h2><span class="bar"></span>ค้นหาแบบ “กันธาตุพัง” (Res-safe · Instant Buyout)</h2>
+  <div class="panel">
+    <div class="callout red">
+      <b>ตอบตรง ๆ:</b> ใช่ครับ — ถ้าเปลี่ยนทีละชิ้นโดยไม่เช็คธาตุ <b>res จะพังได้จริง</b> เพราะ gear เดิมถือ res ไว้เกือบทั้งหมด และมี hidden penalty −42% ทุกธาตุ (ผลรวมดิบต้อง ≥117 ถึงจะ cap 75) — ตารางเก่ามีบรรทัด “Trade-off” ต่อชิ้นอยู่แล้ว แต่ยังไม่ชัดพอ จึงเพิ่มหน้านี้ให้: <b>(1)</b> ตารางว่าช่องไหนถือธาตุอะไร <b>(2)</b> ลิงก์ค้นหาแบบบังคับธาตุขั้นต่ำ (Instant Buyout) <b>(3)</b> ตัวอย่างของจริงที่เอามาแทนแล้ว Δres/Δattr ไม่พัง
+    </div>
+
+    <h3>ช่องไหนถือธาตุ/สเตตอะไร (ต้องชดเชยถ้าเปลี่ยน)</h3>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>ช่อง</th><th class="num">Fire</th><th class="num">Cold</th><th class="num">Light</th><th class="num">Chaos</th><th>อย่างอื่นที่ถือ</th></tr></thead>
+      <tbody>
+        <tr><td><b>หมวก</b> Honour Crest</td><td class="num">+58 <span class="dim">(40 + rune 18)</span></td><td class="num">–</td><td class="num">+22</td><td class="num">–</td><td>Armour applies 42% · 454/426</td></tr>
+        <tr><td><b>ลำตัว</b> Entropy Coat</td><td class="num">–</td><td class="num">+10</td><td class="num">+32</td><td class="num">–</td><td>+30 Spirit · Deflection 15% · 836/738</td></tr>
+        <tr><td><b>ถุงมือ</b> Foe Fingers</td><td class="num">–</td><td class="num">+34 <span class="dim">(16 + rune 18)</span></td><td class="num">–</td><td class="num">–</td><td>+18 Dex · +2 Melee · 289 Eva</td></tr>
+        <tr><td><b>รองเท้า</b> Bramble Road</td><td class="num">–</td><td class="num">+22</td><td class="num">+47 <span class="dim">(29 + rune 18)</span></td><td class="num">–</td><td>30% move · Deflection 17% · 297/271</td></tr>
+        <tr><td><b>แหวน 1</b> Soul Whorl</td><td class="num">+50 <span class="dim">(16 all + 34)</span></td><td class="num">+16</td><td class="num">+16</td><td class="num">–</td><td>+153 accuracy</td></tr>
+        <tr><td><b>แหวน 2</b> Soul Grasp</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td><b>+13 all Attributes</b> · +1 skill slot · regen</td></tr>
+        <tr><td><b>สร้อย</b> Victory Gorget</td><td class="num">+22</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td><b>+16 all Attributes</b> · +1 Melee · +35 Spirit</td></tr>
+        <tr><td><b>เข็มขัด</b> Sorrow Girdle</td><td class="num">–</td><td class="num">+40</td><td class="num">–</td><td class="num">+18</td><td>+117 life · +14 Str/Int · 2 charm slots</td></tr>
+        <tr><td><b>รวม</b> (ก่อน −42)</td><td class="num">130 → <b>88</b></td><td class="num">122 → <b>80</b></td><td class="num">117 → <b>75</b></td><td class="num">26</td><td>โบนัส chaos +8 มาจากพาสซีฟ Path of the Renegade</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small muted" style="margin:6px 0 0">เป้าหมาย: ผลรวมดิบ F/C/L ≥ 117 ทุกธาตุ (ถึง cap 75%) · Str ≥171 · Dex ≥113 · Int ≥75</p>
+
+    <h3>ลิงก์ค้นหาแบบบังคับธาตุขั้นต่ำ (Instant Buyout) — ของที่ได้มาจะ “ไม่พังธาตุ” โดยตัวมันเอง</h3>
+    <div class="links">
+      <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WPzQ6DIBCE34WzaRRU1FdpGkN1bUnwJ7A2NcZ372IvGj20nGCY-XZ2Zg4Vjo4VM-sH1H3HCuagGq26G2BLwBptEOxqwGmAcvPeXCuF8OjttOMo2_ajvTzBtICeZZXVuPeQRGPoBGsTgl2_g3y-q9mmAH3ommR4D0ZXGi8-UAqe5yKWYSzI-1JmBM9vNcGzkKi1dn4VCjbKOFiCc4pIeRZxmR4pIvuDInnCYx7LIyX5mRKlMhLU5ITCzza6nUjLBz_y8PPZAQAA" target="_blank" rel="noopener">Instant Buyout · หมวก: life≥80 + applies≥38 + fire≥35 + light≥20 (279 ชิ้น)</a>
+      <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42PwQ6DIBBE_4WzMRZJFH-laQzV1ZCgGFhMjfHfu9iLRg_lBLMzb4eVeVQYPKtWZifUdmQV89AEp94G2JawThsEtxtwmaA-vA_XRiH01i0njnKDDS7tjZ3BR5ZTTuPZQxKtoZPsTQj2_C2K-bFlhwI00C3J8JmMbjSmMVDLR1kIyck4KxMgwgdNZE7EVvv4DQp1ynjYkltCzqXMRZGJ_AIps78pgvMs44Xk4lqlvKG8bqTtCzAN5v-PAQAA" target="_blank" rel="noopener">Instant Buyout · ถุงมือ: +2 melee + life≥80 + cold≥28 (1,576 ชิ้น — ระวัง req Int สูง)</a>
+      <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WPwQ6DIBBE_4WzaRCpir_SNIbqakhQDKCpMf57F3vR6KHlBLMzb4eFOC_96EixEDN4ZXpSEAfVaOVLA1kj0ijtwW4GPw9Q7t67ayU9tMbOB460nRntrdVmAhdYVlrljx6UcA2eaGuCsMd3Ucj3NdkVwIGqUYb3oFWl_C0EShHnGRcMjZPUIwR4p5DMkFgrF76BoUZqB2t0SUiYEAnPKE9OkIz-TOGMUcoywfi5yv2PLmmc0zjh6YkSX1GeF9L6AfkRcC7VAQAA" target="_blank" rel="noopener">Instant Buyout · ถุงมือ (มี +Dex ≥15): +2 melee + life≥70 + cold≥25 + Dex≥15 (205 ชิ้น)</a>
+      <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA43PXw-CIBAA8O_Cs2uIJNJXaa2RnsVG4eBsNed377AXnT7IE9yf3x0Di2iwj-w0MN-h9S92YhHqPpibAzZmrLUOIUwF-O3gOnvPrrVBuPvwXTgmPH0fDvUDIiYqmGBxWUIhmkInmxYh6_yfk9pfDZvNp4RtKAyfztna4iE1XAuhdSEVlwXVvo3rIflPS3jOObGNjekr1NkaF2HMthld5UJypcoVI467lbxUeaFK2metVLsVKQTnQmkhV8oWctkIjT_KKpAP2AEAAA" target="_blank" rel="noopener">Instant Buyout · ลำตัว: life≥100 + Spirit≥25 + light≥28 + cold≥8 (10,000 ชิ้น)</a>
+      <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WQQQ6DIBBF78LaGBi0VK_SNA0qbUhQDIxNG-PdO7QbG7uwrODPzPt_mFlEjVNk9cz8iNYPrGbRtFPQjTNsydjVOjTh3YDP0VxW79W11WhuPjy_ODr0fgp54z3GhAo6WPxuIYlc6GTvIMQ6fXzS-NCxlT8VbEeyeYzOthbzNHABKHkppSoV9d61m0zi95bgkhO1szFtQoNX7aJZsp8UCVUlC8ULuaGoPyhcUhJxPIoNRcBuSgHAOagKig0F9mcRByWkOtBS-_7l_ENaXpUqH3MeAgAA" target="_blank" rel="noopener">Instant Buyout · รองเท้า: 30% move + life≥70 + Deflect≥12 + cold≥20 + light≥30 (340 ชิ้น)</a>
+    </div>
+
+    <h3>ตัวอย่างของจริงจากผลค้นหา res-safe + Δ เทียบของเดิม (Instant Buyout)</h3>
+    <div style="overflow-x:auto">
+    <table class="trade">
+      <thead><tr><th>ช่อง</th><th>ตัวอย่าง (ราคา IB)</th><th>ΔRes เทียบของเดิม</th><th>ΔAttr</th><th>แลกกับอะไร</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>หมวก</b></td>
+          <td><span class="itn">Victory Crest · Divine Crown · 1c</span><br><span class="base">276A/77ES · 40% inc A/ES · +175 life · +37% fire · +31% light · +38% applies</span></td>
+          <td>F: 58 (40+18rune) → <b>55</b> (37 ในตัว + rune Greater Desert 18) = −3 → <b>127 ✓</b><br>L: 22→31 (+9) → 126 ✓<br>C เท่าเดิม 122 ✓</td>
+          <td>ไม่เปลี่ยน (Str 172 / Dex 116 / Int 78)</td>
+          <td>เสีย 454/426 → <b>276A/77ES</b> (armour −178, evasion −426 base ≈ −370/−890 หลังคูณ)</td>
+        </tr>
+        <tr>
+          <td><b>หมวก (ตัวเลือก)</b></td>
+          <td><span class="itn">Demon Halo · Saintly Crown · 1c</span><br><span class="base">248A/69ES · 32% inc A/ES · +112 life · +38% fire · +34% light · +42% applies</span></td>
+          <td>F 58→56 (38 ในตัว + rune Desert 18) → 128 ✓ · L 22→34 (+12) → 129 ✓</td>
+          <td>ไม่เปลี่ยน</td>
+          <td>เสีย 454/426 → 248A/69ES</td>
+        </tr>
+        <tr>
+          <td><b>ถุงมือ</b></td>
+          <td><span class="itn">Dragon Touch · Embroidered Gloves · 15c</span><br><span class="base">ES 63 (62% inc ES) · +106 life · +111 mana · +2 melee · +20 Dex · +36% cold · req Int 67 (ใส่ได้!)</span></td>
+          <td>C: 34→36 (+2) → <b>124 ✓</b> (overcap +7)</td>
+          <td>Dex: +18→+20 (+2) → 118 ✓</td>
+          <td>เสีย 289 Evasion → ES 63</td>
+        </tr>
+        <tr>
+          <td><b>ลำตัว</b></td>
+          <td><span class="itn">Behemoth Curtain · Belted Coat · 1 ex</span><br><span class="base">Eva 451 · +133 life · +52 Spirit · +28% cold · +43% light · +193 Stun Threshold · thorns</span></td>
+          <td>C +18 → 140 ✓ · L +11 → 128 ✓</td>
+          <td>Spirit 30→52 (+22) ✓</td>
+          <td>เสีย 836/738 → Eva 451 + เสีย Deflection 15% ของ evasion</td>
+        </tr>
+        <tr>
+          <td><b>รองเท้า</b></td>
+          <td><span class="itn">Armageddon Sole · Drakeskin Boots · 10c (corrupted)</span><br><span class="base">Eva 442 · +166 Eva · 30% move · +90 life · +33% cold · +37% light · Deflect 16%</span></td>
+          <td>C +11 ✓ · L −10 (47→37) → <b>ต้องมี +light +10 จากช่องอื่น</b> เช่น Behemoth Curtain (+11) → 127 ✓</td>
+          <td>ไม่เปลี่ยน</td>
+          <td>Evasion 271→442 ดีขึ้น · เสีย rune Greater Storm (+18 light) ที่ติดมากับรองเท้าเดิม (อยู่ในตัวเลข 47 แล้ว)</td>
+        </tr>
+        <tr>
+          <td><b>แหวน 2</b></td>
+          <td><span class="itn">Dire Loop · Unset Ring · 1 ex</span><br><span class="base">+1 skill slot · adds 15–26 phys · +108 life · +36 Str · +36 Dex · +16% fire</span></td>
+          <td>F +16 ✓</td>
+          <td><span class="warn">−13 all</span> → Int 78→65 ✗ (req 75) ต้องมี +Int ≥10 ก่อน</td>
+          <td>ยังไม่ควรเปลี่ยนถ้ายังไม่มี +Int (เช่นหมวก/ถุงมือมี Int หรือ Rune Greater Resolve +12 Int)</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="callout green" style="margin-top:12px">
+      <b>ตัวอย่างชุดเปลี่ยน 2 ชิ้นที่ res + attribute (รวม req ของไอเทม) ไม่พัง — คำนวณแล้ว:</b> <b>หมวก Victory Crest (1c) + Greater Desert Rune (~1.3 ex) + ถุงมือ Dragon Touch (15c)</b><br>
+      • Res: Fire 130→127 ✓ · Cold 122→124 ✓ · Light 117→126 ✓ · Chaos 26 เท่าเดิม<br>
+      • Attribute: Str 172 (req 171 ✓) · Dex 116→118 ✓ · Int 78 ✓ · <b>req ของไอเทมเองก็ผ่าน</b> (Victory Crest Lv75 Str59/Int59 · Dragon Touch Lv56 Int67)<br>
+      • ผล: <b>Life +281 flat → ~1,890 (+19%)</b> · +2 Melee คงอยู่ · +111 mana<br>
+      • แลกกับ: Armour 3,317→~2,945 · Evasion 3,618→~2,120 · +ES ~180 (helm/gloves เดิมเป็น pure armour/evasion) — <b>ชุดนี้การันตีไม่พังทั้งธาตุและ attribute แต่แลก evasion; ถ้าไม่รีบใช้เป็นชุดประหยัดก่อน แล้วค่อยอัปเป็นชิ้น hybrid (Armour+Evasion) แพงขึ้นทีหลัง</b><br>
+      • <b>ข้อควรระวังที่เจอตอนค้น:</b> ถุงมือชนิด ES ราคาถูกหลายตัว (Sirenscale/Vaal Gloves) <b>ต้อง Int 94–101</b> ซึ่งคุณมี 78 → <b>ใส่ไม่ได้!</b> ต้องเลือกชิ้นที่ req ไม่เกิน (เช่น Dragon Touch Int 67) — เช็คช่อง Requires ทุกครั้งก่อนซื้อ
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRADE ===================== -->
+<section id="trade">
+  <h2><span class="bar"></span>ผลเช็คราคาใน poe2 trade (Trade2 API · ลีก Conquerors of Wraeclast)</h2>
+  <div class="panel">
+    <p class="small muted" style="margin-top:0">อัตราอ้างอิง poe.ninja economy: <b>1 Divine ≈ 24.4 Chaos ≈ 324 Exalted</b> (1 Chaos ≈ 13.3 ex) · ราคาเป็นราคาที่ถูกที่สุด/ตัวอย่างจากการเรียงราคาน้อย→มาก ณ 21 ธ.ค. 2026 (ออนไลน์) — ของถูกอาจถูกกวาดไปแล้ว และรายการที่ไม่มี res อาจต้องเลือกชิ้นที่มี res ชดเชยในราคาสูงขึ้นเล็กน้อย</p>
+    <p class="small" style="margin:0 0 8px;color:#9fd0ff"><b>ลิงก์ค้นหา trade2 (สร้างสด ๆ 21 ธ.ค. 2026 · กรองเฉพาะ <b>Instant Buyout</b> = ซื้อได้ทันทีไม่ต้องกระซิบ):</b> กดเพื่อเปิดผลค้นหาจริงในเว็บ trade (ต้องล็อกอิน) — ตัวเลขในตารางด้านล่างเป็นตัวอย่างราคาจากผลค้นหารอบก่อน (online) เพื่ออ้างอิง; ในผลค้นหา Instant Buyout จะมีจำนวนชิ้นมากกว่า (ดูตัวเลขบนปุ่ม/link bar) — ส่วน Rune เป็น item ประเภท currency จึงไม่รองรับตัวกรอง Instant Buyout (ลิงก์ rune ใช้สถานะออนไลน์ตามเดิม) · ถ้าขึ้น "Failed to load search state" แปลว่า search state หมดอายุ ให้บอกผมสร้างลิงก์ใหม่</p>
+    <div class="links">
+  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42PzQ6DIBCE34WzMQr4-ypNY6iuLQn-BNamxvjuXexFo4dygtmZb4eFOVQ4OVYubBhRDz0rmYN6suphgK0Ba7VBsJsB5xGq3Xt3rRXCc7DzgaNsN0w2fIHpAD3LKqvx6CGJ1tAJtiYEu_0W-XzfsF0BGuiGZPiMRtcaQx-oBC8KIbNICvK-lZnA8ztN8CIiaqOd_woFW2UcrME1RaQ8j3mWniki_5vCZRLLiKc8OVGyqy73C2n9AnqHy9WTAQAA" target="_blank" rel="noopener">Instant Buyout · หมวก A: life≥90 + applies≥38 + inc A/E≥70 <span style="opacity:.65">(1,151 ชิ้น)</span></a>
+  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA43PSw6DIBAA0LuwNqaIFfUqTWOoji0JfgJDU2O8ewe70eiirGA-b4aZOVToHStnNoyoh56VzEHtrXoYYEvEWm0Q7FqA0wjV5r251grhOdhp5yjbDd7GLzAdYLCsshr3NRSiMXSidRPCbr9Bob9v2GYBSuiGwvAZja41xqGhEklRiFReUkG1b2U8BL_ThOdXUhvtwleosVXGwRKdKyJLcp7I7KiI_G-FZ5ILMlJ5UPiZcj8JLV9yVIeakwEAAA" target="_blank" rel="noopener">Instant Buyout · หมวก B: life≥85 + applies≥38 + light res≥18 <span style="opacity:.65">(4,631 ชิ้น)</span></a>
+  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42PzQ6DIBCE34WzMYj4-ypNY6iuLQn-BNamxvjuXexFo4dygtmZb5aFOVQ4OVYubBhRDz0rmYN6suphgK0Ba7VBsJsB5xGq3Xt3rRXCc7DzgaNsN0w2rF_g0KOsshqPFpKohU6wLUKs26_Hx_uG7fppoBuS4TMaXWsMfaCKRVHEMuMyJu9bmQk8v9MEjzgnbKOd_wolW2UcrME1psgjIXmWpSeMSP6mCJlEkotUJCdKfrXL_UJav7KS1SSTAQAA" target="_blank" rel="noopener">Instant Buyout · ลำตัว: life≥100 + Spirit≥25 + inc A/E≥80 <span style="opacity:.65">(2,984 ชิ้น)</span></a>
+  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22P3Q6DMAiF34Vrszir8-dVlsV0FQ1Jp6bFZcb47qPuRjO5gsPhAxbwrHnyUC0wjExDDxV4NJPTT4uwRtCSZXSbgecR6129S41m7AY3HzjaGPRe1Iujvgswpx3x0SSS7JGItlOEdv9tCoC-gd0F0qBGZPyMlgzxJQzUKilLleZxqsT71nbCwH-RwPNMqA358IsMttp6XKNzSqySrIxvRfFHuaoTyuNEWr9ndYs_TgEAAA" target="_blank" rel="noopener">Instant Buyout · แหวน: life≥75 + adds phys ≥13 <span style="opacity:.65">(10,000 ชิ้น)</span></a>
+  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42PTQqDMBCF75K1SIxpbbxKKZLqKIFoJD9SEe_eid0oumhWM2_e-2ayEOelD46UCzGjV2YgJXFQByvfGsiakFZpD3Yz-HmEatfvylp66IydDxxpexNs2mkzgYssK63yRw9KuAZfsl2CsOdvUcwPDdkdgAPVoAyfUata-TQGKpE9Ci4YGiepA0R4r5DMkNgoF7-BoVZqB2tySciZEDkvKM9PkDv9m8IZo5QVgvETJbtdUF4X0voF0-Ou5I8BAAA" target="_blank" rel="noopener">Instant Buyout · ถุงมือ: +2 melee + life≥60 + cold res≥15 <span style="opacity:.65">(2,772 ชิ้น)</span></a>
+  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WPwQ6DIBBE_4WzMQga1F9pGoOKDQmKgaWpMf57F3vR6KWcYHbmzbISDxKCJ_VK7AzaTqQmXnXBydYosiVk0AaU2w2wzKo5vA_XToJ6WbecONKNNri0tRZ8RDnpNJwtKGELnmRfBFmPX0-MTz059ONA9yirz2x0pyGNgYaxghaci0Kg9y1NUJE_aoRzitRe-_gTDA7SeLUltxTOqorngub8QhF_UCjHTbKyzC6UjN1QnjfS9gX3WTLHkgEAAA" target="_blank" rel="noopener">Instant Buyout · รองเท้า: 30% move + life≥70 + Deflect≥12 <span style="opacity:.65">(10,000 ชิ้น)</span></a>
+  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22NywrCMBBFf0VmXVw0RrFbf8GdiIzN1A6kaWgSH4T8uxPFndtz7-FkCBFjCtBlmH3k2UEHgfq04NUSlAbiy5Ow44gPdrfVYcRlguajiXXKvwM6I3hgG2n5DmwE09Nb7jmuq3Bp1VarfbvZafne0Saq4YmlqrTEDIfaFXFAG6ic_6DyBqLS-fG0AAAA" target="_blank" rel="noopener">Instant Buyout · Thawing Charm: Recover Life ≥35 <span style="opacity:.65">(1,798 ชิ้น)</span></a>
+  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42PwQqDMAyG3yVnGa0Vh77KGNJpHBmdShu3ifjuS91FwcNySv4_-ZLMENjyGKCcoR-Y-g5KCFiP3t4cwpJAS47Rrw08DVht6k1aW8Z776cd54FvdJHhrSfeeyIJXiJZLxDI5bdAPNs1sFksBjUi42dwVBOf4kCljVa6yLIil96XdSNG_pMErpVQGwrxBRlsrQu4JMcUpVKTp-Zs_qNcD6TlCydNLFhFAQAA" target="_blank" rel="noopener">Instant Buyout · Jewels: global phys≥10 + melee≥10 <span style="opacity:.65">(1,689 ชิ้น)</span></a>
+  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22P0QqDMAxF_yXPImoVN39lDOlsHIXOljbOifjvS92LMvPU3Htzki4QSNIYoFnAOtJ2gAYCdqOXD4OwJtBrQ-i3AM0O212_e3aS8Gn9fOBMKJ0dUppsmKxXkeal13RMscSLuJLtFsbdfqvYk4OC3QlsaMUyfpzRnaY0DrQiE1VeZqKuOfuWZsTIf2mGC4YqHeJfeK6XJuCanELyKrvmoiyKyx-ErRPM_URavz_bLFdPAQAA" target="_blank" rel="noopener">Instant Buyout · อาวุธ: +3 Attack Skills + phys≥150% <span style="opacity:.65">(8,841 ชิ้น)</span></a>
+  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUsrPy8nMS1Wq1VEqqSxIBQq4F6UmlqQWKQSX5OelKgSVgiQBgMsP3ToAAAA" target="_blank" rel="noopener">Greater Stone Rune <span style="opacity:.65">(1,794 ชิ้น)</span></a>
+  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUsrPy8nMS1Wq1VEqqSxIBQq4F6UmlqQWKTjlp1QqBJWC5AAXUVmlOQAAAA" target="_blank" rel="noopener">Greater Body Rune <span style="opacity:.65">(1,853 ชิ้น)</span></a>
+  <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUsrPy8nMS1Wq1VEqqSxIBQq4F6UmlqQWKQSlJmUWlWQoBJWCpAExy2PjPAAAAA" target="_blank" rel="noopener">Greater Rebirth Rune <span style="opacity:.65">(1,633 ชิ้น)</span></a>
+</div>
+
+    <h3 style="margin-top:6px">1) หมวก — ฟิลเตอร์: helmet rare · Life ≥90 · Armour applies to Elemental ≥38% · inc Armour and Evasion ≥70% <span class="pill cheap">Instant Buyout · 1,151 ชิ้น</span> <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42PzQ6DIBCE34WzMQr4-ypNY6iuLQn-BNamxvjuXexFo4dygtmZb4eFOVQ4OVYubBhRDz0rmYN6suphgK0Ba7VBsJsB5xGq3Xt3rRXCc7DzgaNsN0w2fIHpAD3LKqvx6CGJ1tAJtiYEu_0W-XzfsF0BGuiGZPiMRtcaQx-oBC8KIbNICvK-lZnA8ztN8CIiaqOd_woFW2UcrME1RaQ8j3mWniki_5vCZRLLiKc8OVGyqy73C2n9AnqHy9WTAQAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหาใน trade</a></h3>
+    <div style="overflow-x:auto"><table class="trade">
+      <thead><tr><th>ราคา</th><th>ไอเทม</th><th>stats ที่เกี่ยวข้อง</th></tr></thead>
+      <tbody>
+        <tr><td class="px">4 chaos</td><td><span class="itn">Hate Crest</span> <span class="base">Cryptic Helm</span></td><td class="mods">370 Armour / 337 Evasion · 97% inc A/E · <b>+120 life</b> · +32 Int · +42% Armour applies · 18% rarity</td></tr>
+        <tr><td class="px">5 chaos</td><td><span class="itn">Fate Crown</span> <span class="base">Cryptic Helm</span></td><td class="mods">390 / 355 · 97% inc A/E · <b>+100 life</b> · +26 Int · +40% fire res · +42% applies · +10 Armour/+9 Eva · rune Lesser Desert (+10% fire)</td></tr>
+        <tr><td class="px">7 chaos</td><td><span class="itn">Apocalypse Shelter</span> <span class="base">Gladiatorial Helm</span></td><td class="mods">398 / 361 · 93% inc A/E · <b>+146 life</b> · +29 Int · +66 mana · +38% applies · 17.2 life regen/s</td></tr>
+        <tr><td class="px">7 chaos</td><td><span class="itn">Rune Veil</span> <span class="base">Gladiatorial Helm</span></td><td class="mods">375 / 340 · 82% inc A/E · <b>+215 life</b> · +12 Int · +35 mana · +37% fire res · +39% applies</td></tr>
+        <tr><td class="px">10 chaos</td><td><span class="itn">Cataclysm Crown</span> <span class="base">Champion Helm</span></td><td class="mods">321 / 292 · 63% inc A/E · <b>+109 life</b> · +21 Int · +35% light res · +38% applies</td></tr>
+        <tr><td class="px">1 chaos</td><td><span class="itn">Viper Shelter</span> <span class="base">Saintly Crown</span></td><td class="mods">233 Armour / 64 ES · +196 life · +117 mana · +38% light res · +38% applies (defence ต่ำกว่าเดิม)</td></tr>
+        <tr><td class="px">10 ex</td><td><span class="itn">Maelström Ward</span> <span class="base">Cryptic Helm</span></td><td class="mods">363 / 330 · 93% inc A/E · +176 life · +38% cold res · +43% applies</td></tr>
+        <tr><td class="px">12 ex</td><td><span class="itn">Dragon Salvation</span> <span class="base">Gallant Helm</span></td><td class="mods">336 / 304 · 99% inc A/E · +102 life · +19 Int · +29% fire res · +41% applies</td></tr>
+      </tbody></table></div>
+
+    <h3>2) ลำตัว — ฟิลเตอร์: chest rare · Life ≥100 · Spirit ≥25 · inc Armour and Evasion ≥80% <span class="pill cheap">Instant Buyout · 2,984 ชิ้น</span> <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42PzQ6DIBCE34WzMYj4-ypNY6iuLQn-BNamxvjuXexFo4dygtmZb5aFOVQ4OVYubBhRDz0rmYN6suphgK0Ba7VBsJsB5xGq3Xt3rRXCc7DzgaNsN0w2rF_g0KOsshqPFpKohU6wLUKs26_Hx_uG7fppoBuS4TMaXWsMfaCKRVHEMuMyJu9bmQk8v9MEjzgnbKOd_wolW2UcrME1psgjIXmWpSeMSP6mCJlEkotUJCdKfrXL_UJav7KS1SSTAQAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหาใน trade</a></h3>
+    <div style="overflow-x:auto"><table class="trade">
+      <thead><tr><th>ราคา</th><th>ไอเทม</th><th>stats ที่เกี่ยวข้อง</th></tr></thead>
+      <tbody>
+        <tr><td class="px">1 chaos</td><td><span class="itn">Pain Curtain</span> <span class="base">Dastard Armour</span></td><td class="mods">implicit +73 life · 600/546 · 98% inc A/E · <b>+218 life</b> · +56 Spirit · +25 Dex · 34.1 life regen/s</td></tr>
+        <tr><td class="px">1 chaos</td><td><span class="itn">Sorrow Sanctuary</span> <span class="base">Thane Mail</span></td><td class="mods">621/564 · 103% inc A/E · +202 life · +47 Spirit · +28% fire res · implicit: hits against you have 25% reduced Critical Damage Bonus</td></tr>
+        <tr><td class="px">3 ex</td><td><span class="itn">Viper Guardian</span> <span class="base">Death Mail</span></td><td class="mods">567/516 · 81% inc A/E · +227 life · +40 Spirit · +27 Dex · +32% light res · 23.2 life regen/s</td></tr>
+        <tr><td class="px">1 chaos</td><td><span class="itn">Rune Ward</span> <span class="base">Overclad Armour</span></td><td class="mods">Gain 5% Evasion as extra Armour · 562/511 · 106% inc A/E · +123 life · +60 Spirit · +249 Stun Threshold</td></tr>
+        <tr><td class="px">6 ex</td><td><span class="itn">Rapture Mantle</span> <span class="base">Overclad Armour</span></td><td class="mods">Gain 7% Evasion as extra Armour · 519/471 · 90% inc A/E · +211 life · +50 Spirit · +25 Str · +236 Stun Threshold</td></tr>
+        <tr><td class="px">7 ex</td><td><span class="itn">Woe Carapace</span> <span class="base">Gladiator Armour</span></td><td class="mods">463/421 · 89% inc A/E · +161 life · +47 Spirit · +14 Dex · +30% fire res · 37% reduced Ignite Duration</td></tr>
+      </tbody></table></div>
+
+    <h3>3) แหวน — ฟิลเตอร์: ring rare · Life ≥75 · Adds Physical Damage to Attacks ≥13 <span class="pill cheap">Instant Buyout · 10,000 ชิ้น</span> <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22P3Q6DMAiF34Vrszir8-dVlsV0FQ1Jp6bFZcb47qPuRjO5gsPhAxbwrHnyUC0wjExDDxV4NJPTT4uwRtCSZXSbgecR6129S41m7AY3HzjaGPRe1Iujvgswpx3x0SSS7JGItlOEdv9tCoC-gd0F0qBGZPyMlgzxJQzUKilLleZxqsT71nbCwH-RwPNMqA358IsMttp6XKNzSqySrIxvRfFHuaoTyuNEWr9ndYs_TgEAAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหาใน trade</a></h3>
+    <div style="overflow-x:auto"><table class="trade">
+      <thead><tr><th>ราคา</th><th>ไอเทม</th><th>stats ที่เกี่ยวข้อง</th></tr></thead>
+      <tbody>
+        <tr><td class="px">1 ex <span class="pill mid">in demand</span></td><td><span class="itn">Dire Loop</span> <span class="base">Unset Ring</span></td><td class="mods">implicit +1 Skill Slot · Adds 15–26 phys · <b>+108 life</b> · <b>+36 Str · +36 Dex</b> · +16% fire res · quality +20% attribute modifiers</td></tr>
+        <tr><td class="px">1 ex</td><td><span class="itn">Brood Twirl</span> <span class="base">Emerald Ring</span></td><td class="mods">implicit +131 accuracy · Adds 8–19 phys + 9–16 cold · +75 life · +25 Dex · +29% light res</td></tr>
+        <tr><td class="px">1 ex</td><td><span class="itn">Vortex Turn</span> <span class="base">Pearl Ring</span></td><td class="mods">Adds 16–26 phys · +117 life · +22 Dex · 58% increased Mana Regeneration Rate</td></tr>
+        <tr><td class="px">1 ex</td><td><span class="itn">Honour Grip</span> <span class="base">Iron Ring</span></td><td class="mods">Adds 10–16 phys · +103 life · +28 Int · +9% chaos res</td></tr>
+        <tr><td class="px">1 ex</td><td><span class="itn">Eagle Circle</span> <span class="base">Sapphire Ring</span></td><td class="mods">implicit +25% cold res · Adds 9–18 phys · +76 life · Gain 36 Life per enemy killed</td></tr>
+        <tr><td class="px">2 ex</td><td><span class="itn">Doom Hold</span> <span class="base">Unset Ring</span></td><td class="mods">implicit +1 Skill Slot · Adds 11–15 phys · +101 life · +11 Dex · Leech 6.18% of Physical Attack Damage as Mana</td></tr>
+      </tbody></table></div>
+
+    <h3>4) ถุงมือ — ฟิลเตอร์: gloves rare · +2 Level of all Melee Skills · Life ≥60 · cold res ≥15% <span class="pill cheap">Instant Buyout · 2,772 ชิ้น</span> <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42PTQqDMBCF75K1SIxpbbxKKZLqKIFoJD9SEe_eid0oumhWM2_e-2ayEOelD46UCzGjV2YgJXFQByvfGsiakFZpD3Yz-HmEatfvylp66IydDxxpexNs2mkzgYssK63yRw9KuAZfsl2CsOdvUcwPDdkdgAPVoAyfUata-TQGKpE9Ci4YGiepA0R4r5DMkNgoF7-BoVZqB2tySciZEDkvKM9PkDv9m8IZo5QVgvETJbtdUF4X0voF0-Ou5I8BAAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหาใน trade</a></h3>
+    <div style="overflow-x:auto"><table class="trade">
+      <thead><tr><th>ราคา</th><th>ไอเทม</th><th>stats ที่เกี่ยวข้อง</th></tr></thead>
+      <tbody>
+        <tr><td class="px">5 chaos</td><td><span class="itn">Armageddon Palm</span> <span class="base">Sirenscale Gloves</span></td><td class="mods">95% inc Energy Shield (ES 105) · <b>+153 life</b> · +83 mana · +2 melee · +31 Dex · +26% cold res</td></tr>
+        <tr><td class="px">5 chaos</td><td><span class="itn">Bramble Palm</span> <span class="base">Elegant Wraps</span></td><td class="mods">Eva 85 / ES 26 · +105 life · +2 melee · +31% cold res · Gain Deflection Rating equal to 18% of Evasion Rating</td></tr>
+        <tr><td class="px">5 chaos</td><td><span class="itn">Vengeance Nails</span> <span class="base">War Wraps</span></td><td class="mods">Eva 104 / ES 32 · +120 life · +2 melee · +35% cold res</td></tr>
+        <tr><td class="px">13 chaos</td><td><span class="itn">Cataclysm Grip</span> <span class="base">Sirenscale Gloves</span></td><td class="mods">ES 54 · Adds 1–38 lightning · +119 life · +2 melee · +38% cold res · +18% chaos res</td></tr>
+        <tr><td class="px">1 divine</td><td><span class="itn">Honour Nails</span> <span class="base">Elegant Wraps</span></td><td class="mods">Eva 158 / ES 48 · 86% inc Eva/ES · +247 accuracy · +155 life · +2 melee · +28% cold res · 54 life/kill</td></tr>
+        <tr><td class="px">1 ex</td><td><span class="itn">Blood Hold</span> <span class="base">Pauascale Gloves</span></td><td class="mods">ES 34 · +168 accuracy · +99 life · +2 melee · +22% light res (ไม่มี cold — ระวัง Dex)</td></tr>
+      </tbody></table></div>
+
+    <h3>5) รองเท้า — ฟิลเตอร์: boots rare · 30%+ Movement Speed · Life ≥70 · Deflection ≥12% <span class="pill cheap">Instant Buyout · 10,000 ชิ้น</span> <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WPwQ6DIBBE_4WzMQga1F9pGoOKDQmKgaWpMf57F3vR6KWcYHbmzbISDxKCJ_VK7AzaTqQmXnXBydYosiVk0AaU2w2wzKo5vA_XToJ6WbecONKNNri0tRZ8RDnpNJwtKGELnmRfBFmPX0-MTz059ONA9yirz2x0pyGNgYaxghaci0Kg9y1NUJE_aoRzitRe-_gTDA7SeLUltxTOqorngub8QhF_UCjHTbKyzC6UjN1QnjfS9gX3WTLHkgEAAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหาใน trade</a></h3>
+    <div style="overflow-x:auto"><table class="trade">
+      <thead><tr><th>ราคา</th><th>ไอเทม</th><th>stats ที่เกี่ยวข้อง</th></tr></thead>
+      <tbody>
+        <tr><td class="px">1 ex</td><td><span class="itn">Rage Spur</span> <span class="base">Noble Sabatons</span></td><td class="mods">141/128 · 30% move · <b>+136 life</b> · 30% reduced Attribute Requirements · Deflection 21% of Evasion · 22 life regen/s</td></tr>
+        <tr><td class="px">1 ex</td><td><span class="itn">Corruption Trail</span> <span class="base">Cinched Boots</span></td><td class="mods">Eva 222 · 30% move · +117 life · +13% chaos res · Deflection 19% · 51% reduced Chill Duration</td></tr>
+        <tr><td class="px">1 ex</td><td><span class="itn">Eagle Pace</span> <span class="base">Blacksteel Sabatons</span></td><td class="mods">154/140 · 30% move · +118 life · +31 Dex · +7% fire res · Deflection 15%</td></tr>
+        <tr><td class="px">1 ex</td><td><span class="itn">Entropy Slippers</span> <span class="base">Bold Sabatons</span></td><td class="mods">126/115 · 30% move · +105 life · +23 Dex · Deflection 20% · 51% reduced Chill Duration</td></tr>
+        <tr><td class="px">1 chaos</td><td><span class="itn">Dusk Pace</span> <span class="base">Hunting Shoes</span></td><td class="mods">Eva 75/ES 25 (+15% quality) · 30% move · +140 life · Deflection 16% · 18% rarity</td></tr>
+      </tbody></table></div>
+
+    <h3>6) Charm — ฟิลเตอร์: Thawing Charm · Recover Life when Used ≥35 <span class="pill cheap">Instant Buyout · 1,798 ชิ้น</span> <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22NywrCMBBFf0VmXVw0RrFbf8GdiIzN1A6kaWgSH4T8uxPFndtz7-FkCBFjCtBlmH3k2UEHgfq04NUSlAbiy5Ow44gPdrfVYcRlguajiXXKvwM6I3hgG2n5DmwE09Nb7jmuq3Bp1VarfbvZafne0Saq4YmlqrTEDIfaFXFAG6ic_6DyBqLS-fG0AAAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหาใน trade</a></h3>
+    <div style="overflow-x:auto"><table class="trade">
+      <thead><tr><th>ราคา</th><th>ไอเทม</th><th>mods</th></tr></thead>
+      <tbody>
+        <tr><td class="px">1 ex</td><td><span class="itn">Botanic Thawing Charm of the Sylvan</span></td><td class="mods">Used when you become Frozen · <b>Recover 227 Life when Used</b> · Gains 0.25 Charges per Second</td></tr>
+        <tr><td class="px">1 ex</td><td><span class="itn">Sprouting Thawing Charm of the Foliage</span></td><td class="mods">Used when you become Frozen · Recover 98 Life when Used · Gains 0.15 Charges per Second</td></tr>
+        <tr><td class="px">1 ex</td><td><span class="itn">Blooming Thawing Charm</span></td><td class="mods">Used when you become Frozen · Recover 85 Life when Used</td></tr>
+        <tr><td class="px">1 ex</td><td><span class="itn">Floral Thawing Charm of the Apprentice</span></td><td class="mods">Used when you become Frozen · Recover 37 Life · 16% reduced Charges per use</td></tr>
+      </tbody></table></div>
+
+    <h3>7) Jewels — ฟิลเตอร์: jewel rare · inc Global Physical Damage ≥10% · inc Melee Damage ≥10% <span class="pill cheap">Instant Buyout · 1,689 ชิ้น</span> <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42PwQqDMAyG3yVnGa0Vh77KGNJpHBmdShu3ifjuS91FwcNySv4_-ZLMENjyGKCcoR-Y-g5KCFiP3t4cwpJAS47Rrw08DVht6k1aW8Z776cd54FvdJHhrSfeeyIJXiJZLxDI5bdAPNs1sFksBjUi42dwVBOf4kCljVa6yLIil96XdSNG_pMErpVQGwrxBRlsrQu4JMcUpVKTp-Zs_qNcD6TlCydNLFhFAQAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหาใน trade</a></h3>
+    <div style="overflow-x:auto"><table class="trade">
+      <thead><tr><th>ราคา</th><th>ไอเทม</th><th>mods</th></tr></thead>
+      <tbody>
+        <tr><td class="px">1 vaal</td><td><span class="itn">Empyrean Ruin</span> <span class="base">Ruby</span></td><td class="mods">12% increased Stun Threshold · 10% global phys · 11% melee</td></tr>
+        <tr><td class="px">1 ex</td><td><span class="itn">Phoenix Flame</span> <span class="base">Ruby (corrupted)</span></td><td class="mods">18% increased Stun Buildup · 17% Flammability Magnitude · 12% global phys · 12% melee</td></tr>
+        <tr><td class="px">1 ex</td><td><span class="itn">Rapture Ember</span> <span class="base">Ruby</span></td><td class="mods">11% global phys · 10% melee · 18% Glory generation · 4% Sand Disk Travel Distance</td></tr>
+        <tr><td class="px">5 ex</td><td><span class="itn">Behemoth Creed</span> <span class="base">Ruby</span></td><td class="mods">12% increased Stun Buildup · 12% global phys · 10% melee</td></tr>
+        <tr><td class="px">4 ex</td><td><span class="itn">Foe Cut</span> <span class="base">Ruby</span></td><td class="mods">11% global phys · 11% melee · 9% Warcry Cooldown Recovery Rate · 17% Stun Buildup with Maces</td></tr>
+      </tbody></table></div>
+    <p class="small muted" style="margin:6px 0 0">หมายเหตุ: ค้น jewel + "increased maximum Life" (explicit.stat_983749596) → <b>0 รายการ</b>; ค้น jewel + "increased Physical Damage" (stat_1509134228) → 0 รายการ (เพราะ jewel ใช้ข้อความ "increased Global Physical Damage" คนละ stat id) — jewel 0.4 ไม่มี % maximum life</p>
+
+    <h3>8) อาวุธ — ฟิลเตอร์: 2H sword rare · +3 Level of all Attack Skills · inc Physical Damage ≥150% <span class="pill mid">Instant Buyout · 8,841 ชิ้น</span> <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22P0QqDMAxF_yXPImoVN39lDOlsHIXOljbOifjvS92LMvPU3Htzki4QSNIYoFnAOtJ2gAYCdqOXD4OwJtBrQ-i3AM0O212_e3aS8Gn9fOBMKJ0dUppsmKxXkeal13RMscSLuJLtFsbdfqvYk4OC3QlsaMUyfpzRnaY0DrQiE1VeZqKuOfuWZsTIf2mGC4YqHeJfeK6XJuCanELyKrvmoiyKyx-ErRPM_URavz_bLFdPAQAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหาใน trade</a></h3>
+    <div style="overflow-x:auto"><table class="trade">
+      <thead><tr><th>ราคา</th><th>ไอเทม</th><th>stats</th></tr></thead>
+      <tbody>
+        <tr><td class="px">10 chaos</td><td><span class="itn">Corruption Bane</span> <span class="base">Ornate Longsword</span></td><td class="mods">240–498 phys @1.25 APS (461 pDPS) + 62–83 fire · 212% inc phys · +127 accuracy · leech 9.3% phys as life · 70% increased Stun Buildup · +3 attack skills</td></tr>
+        <tr><td class="px">6 div</td><td><span class="itn">Torment Scalpel</span> <span class="base">Greatsword</span></td><td class="mods">322–755 phys @1.00 APS (538 pDPS) · 168% + 27% phys · +14% crit dmg bonus · +25 Str · +69 accuracy · +3 attack skills · 2× rune Greater Iron</td></tr>
+        <tr><td class="px">6 div</td><td><span class="itn">Pandemonium Scratch</span> <span class="base">Balanced Longsword</span></td><td class="mods">385–536 @1.20 APS (553 pDPS) · 120% + 40% phys · adds 15–25 phys · 20% reduced attr req · +26 Dex · +3 attack skills · corrupted · 2× Perfect Iron</td></tr>
+        <tr><td class="px">6 div</td><td><span class="itn">Doom Song</span> <span class="base">Ancestral Sword</span></td><td class="mods">286–512 @1.25 APS (499 pDPS) · 159% phys · adds 27–44 phys · +33 Dex · +3 attack skills · Buried Blades are Ancestrally Boosted</td></tr>
+      </tbody></table></div>
+
+    <h3>9) Rune (ราคา poe.ninja economy · ยังไม่รวมค่าซื้อ) <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUsrPy8nMS1Wq1VEqqSxIBQq4F6UmlqQWKQSX5OelKgSVgiQBgMsP3ToAAAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหาใน trade</a> <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUsrPy8nMS1Wq1VEqqSxIBQq4F6UmlqQWKTjlp1QqBJWC5AAXUVmlOQAAAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหาใน trade</a> <a class="btnlink" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUsrPy8nMS1Wq1VEqqSxIBQq4F6UmlqQWKQSlJmUWlWQoBJWCpAExy2PjPAAAAA" target="_blank" rel="noopener">🔎 เปิดผลค้นหาใน trade</a></h3>
+    <div style="overflow-x:auto"><table class="trade">
+      <thead><tr><th>ราคา</th><th>Rune</th><th>ผลเมื่อใส่ใน Armour (หมวก)</th></tr></thead>
+      <tbody>
+        <tr><td class="px">~0.24 ex</td><td class="itn">Greater Stone Rune</td><td class="mods">+110 to Stun and Ailment Threshold (Bonded: +20 life, +20 mana) — <b>คุ้มสุด</b></td></tr>
+        <tr><td class="px">~3.9 ex</td><td class="itn">Greater Body Rune</td><td class="mods">+75 to maximum Life</td></tr>
+        <tr><td class="px">~1.5 ex</td><td class="itn">Greater Rebirth Rune</td><td class="mods">Regenerate 0.45% of maximum Life per second</td></tr>
+        <tr><td class="px">~1.3 ex</td><td class="itn">Greater Desert Rune</td><td class="mods">+18% to Fire Resistance (ตัวที่ใส่อยู่ — ถอดได้แต่ต้องชดเชย fire 5%)</td></tr>
+        <tr><td class="px">~4.6 ex</td><td class="itn">Greater Iron Rune</td><td class="mods">Armour: 18% increased Armour, Evasion and Energy Shield · Weapon: 18% increased Physical Damage</td></tr>
+        <tr><td class="px">~1.1 ex</td><td class="itn">Greater Glacial Rune</td><td class="mods">+18% to Cold Resistance (ตัวเลือกชดเชย cold)</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<!-- ===================== TREE ===================== -->
+<section id="tree">
+  <h2><span class="bar"></span>พอยพาสซีฟ &amp; แอสเซนแดนซี</h2>
+  <div class="split">
+    <div class="panel">
+      <h3 style="margin-top:0">โครงสร้างพอยต์</h3>
+      <div class="klist">
+        <div class="it"><span>Passive หลัก</span><span><b>112</b> แต้ม (+ Bonus 1) · Ascendancy <b>8</b></span></div>
+        <div class="it"><span>Weapon-set passives</span><span>Set 1 <b>27</b> · Set 2 <b>14</b> · Set 3 <b>22</b></span></div>
+        <div class="it"><span>Jewel sockets</span><span>4 (Ruby ทั้งหมด: Armageddon Bliss, Blight Joy, Glyph Curio, Loath Blood)</span></div>
+        <div class="it"><span>Attribute nodes</span><span><b>33 แต้ม</b> (+165 attr) — ประมาณ 30% ของแต้มทั้งหมด เพราะ Giant's Blood คูณ req อาวุธ ×3</span></div>
+        <div class="it"><span>Projectile nodes (ไม่ได้ใช้)</span><span>7 small + Ricochet (+Remorseless = +5 Str/Dex &amp; stun) → <b>เสียเปล่า ~8–9 แต้ม</b></span></div>
+        <div class="it"><span>Life nodes</span><span>มีแค่ Goring (+3%), Mysterious Vial (+5%), Candlemass' Essence (+20 flat) — น้อยมาก</span></div>
+      </div>
+      <h3>Ascendancy / Keystones ที่ใช้</h3>
+      <p class="small" style="color:#cfd6de;margin:0">
+        <span class="badge gold">Giant's Blood (Keystone)</span>
+        <span class="badge">Formative Years</span><span class="badge">Traditions of Combat</span><span class="badge">Defensive Styles</span><span class="badge">Manifold Master</span><span class="badge">Pit Fighter</span><span class="badge">Abundance</span><span class="badge">Vaal Artefacts</span>
+      </p>
+      <p class="small muted" style="margin-top:8px">Abundance ทำให้ Life Leech เกิน max life ได้ (แต่ leech น้อยลง 80% ตอน full life) — เข้ากับ Gale Force + Life Leech III / Blood of the Arena; Vaal Artefacts: Martial weapons −30% req, bleeding aggravate, leech คิดจาก fire ด้วย; Manifold Master: +1 weapon set, weapon mastery ฟรีเซ็ตละ 1 (Pinpoint ที่ Set 2, Determination ที่ Set 3)</p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Notables ที่เลือก</h3>
+      <p class="small" style="color:#cfd6de;margin:0 0 8px"><b>สาย Armour &amp; Res:</b> Brinerot Ferocity, Mutewind Agility, Redblade Discipline, Path of the Renegade (Armour ไปใช้กับธาตุ +30% ต่อธาตุ และ chaos 20%), Strong Chin</p>
+      <p class="small" style="color:#cfd6de;margin:0 0 8px"><b>สายดาเมจ:</b> Greatsword (+30% crit dmg bonus, +0.3m strike range), Cruel Methods (Break 40% armour, 15% phys), Ripping Blade, Blood Rush, Overwhelm, Colossal Weapon, For Justice / For Battle / For Honour, Readied Recovery, Singular Purpose (Set 1 Boosted skills), Roaring Cries + Vocal Empowerment (Set 2 warcry), Urgent Call + Escalation (Set 3 warcry), Combat Prowess, Sand in the Eyes, Price of Freedom, Battle Trance</p>
+      <p class="small" style="color:#cfd6de;margin:0"><b>ที่ควรเปลี่ยน:</b> กิ่ง Projectile (ดูข้อ 2 ในแผน) และถ้าอนาคตอยากลด attribute tax 33 แต้ม ต้องเปลี่ยนอาวุธ/ลดการพึ่ง Giant's Blood ซึ่งเป็นการรีบิลด์ใหญ่ ไม่แนะนำตอนนี้ — แต่หลังได้ Dire Loop (+36 Str/Dex) + หมวก +Int ก็คืน Attribute node 5 แต้มได้หลายจุด (เช่น 5 แต้ม = +25 Str ที่เกินความจำเป็น)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PLAY ===================== -->
+<section id="play">
+  <h2><span class="bar"></span>วิธีเล่น &amp; ข้อควรระวัง</h2>
+  <div class="grid2">
+    <div class="panel">
+      <h3 style="margin-top:0">ลูปการเล่น</h3>
+      <ul class="small" style="color:#cfd6de;margin:0;padding-left:18px">
+        <li><b>Set 3 (Greentusk คู่)</b> — Engage เพื่อสร้าง Parried/Frenzy Charge (Engage กิน Parried → +3 Frenzy Charges; Greentusk off-hand ทำให้ Engage ติด Parried, main-hand ไม่ลบ Parried และทุก Hit นับเป็น Consuming)</li>
+        <li><b>Set 1 (Phoenix Sever + Woe Barb)</b> — Eviscerate ใช้ Frenzy Charge เพื่อระเบิด 4 strikes ต่อ charge ที่ +480% attack speed; ระหว่างนี้ใช้ Sandblast (Set 1/3) สร้าง Glory + Break Armour</li>
+        <li><b>วอร์คราย:</b> War Banner (ต้อง 100 Glory) + Whispers of the Damned (empower +57% chaos) + Intimidate (shockwave) + Ferocious Roar (เฉพาะ Set 2 = Amor Mandragora)</li>
+        <li><b>Berserk</b> เปิดไว้เพื่อ +67% rage effect แต่แลกกับ life drain −35/s; ถ้าไม่สู้ควรปิด/จัดการ rage</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">ข้อควรระวังก่อนเปลี่ยนของ</h3>
+      <ul class="small" style="color:#cfd6de;margin:0;padding-left:18px">
+        <li><b>Attribute แน่นมาก:</b> Str 172/ต้องใช้ 171, Dex 116/113, Int 78/75 — ถอดชิ้นที่มี Str/Dex/Int แล้วอาจทำให้ถืออาวุธไม่ได้ (Giant's Blood ×3) ต้องเช็คทุกครั้ง</li>
+        <li><b>Res ต้องคง cap:</b> หมวกให้ fire 40 + light 22, ลำตัวให้ cold 10 + light 32, รองเท้า cold 22 + light 29 (+rune light 18), แหวน1 all res 16 + fire 34, สร้อย fire 22, เข็มขัด cold 40 + chaos 18, ถุงมือ cold 16 + rune 18 — มี hidden penalty −42% ทุกธาตุ (ผลรวม fire 130 → แสดง 88) ถ้าเปลี่ยนชิ้นใดต้องชดเชยให้ผลรวม ≥117 ทุกธาตุ</li>
+        <li><b>Spirit:</b> ใช้ ~117/125 — ถ้าถอดลำตัว (+30) หรือสร้อย (+35) ต้องหาชดเชย ไม่งั้นบัฟหลุด; เควสต์ +40 ช่วยให้ยืดหยุ่นขึ้นมาก</li>
+        <li><b>Berserk + life ต่ำ:</b> อย่ายืนในพื้นพิษ/เลือดโดยไม่มี Leech — พยายามให้ Blood of the Arena / Gale Force leech ทำงานตลอด</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>ที่มาข้อมูล: โปรไฟล์ poe.ninja (<a href="https://poe.ninja/poe2/profile/Marinpoe-3590/conquerorsofwraeclast/character/%E0%B8%A3%E0%B8%B3%E0%B9%84%E0%B8%97%E0%B9%80%E0%B8%81%E0%B9%8A%E0%B8%81" target="_blank">poe.ninja/poe2/profile/Marinpoe-3590/conquerorsofwraeclast/character/รำไทเก๊ก</a>) · Path of Building export code (15136 chars, sha256 9eb6df53…6198b) · PoE2 charModel API (model/8) · Passive tree data (PathOfBuilding-PoE2 TreeData 1_0) · ราคาจาก official trade2 API ลีก Conquerors of Wraeclast · ราคา Rune/อัตราเงินจาก poe.ninja economy · ตรวจเมื่อ 21 ธ.ค. 2026 10:05–10:20 น.</div>
+  <div style="margin-top:6px">หมายเหตุ: ตัวเลข DPS/EHP/Max hit เป็นค่าที่ PoB/poe.ninja คำนวณจากบิลด์ ณ ตอนดึงข้อมูล (last fetched 0 นาทีก่อน) — ผลในเกมจริงขึ้นกับ config, บัฟที่เปิดจริง และการเล่น; ราคา trade ผันผวนและอาจมีของถูกกว่าที่ไม่ได้ลงขายตอนเช็ค; การเปลี่ยนหลายชิ้นพร้อมกันต้องตรวจ res/attribute ในเกมหรือ PoB ก่อนกดซื้อ</div>
+</footer>
+
+</div>
+</body>
+</html>

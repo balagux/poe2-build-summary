@@ -1,0 +1,52 @@
+# สรุปบิลด์ รำไทเก๊ก — Lv.88 Master at Arms (Path of Exile 2)
+
+หน้าเว็บสรุป (static single-page) จากการวิเคราะห์บิลด์ตัวละคร **รำไทเก๊ก** ลีก **Conquerors of Wraeclast** (PoE2) โดยดึงข้อมูลจริงจากโปรไฟล์ poe.ninja + Path of Building import code และเช็คราคาจาก official Trade2 API
+
+![preview](preview.png)
+
+## เปิดดู
+
+- เปิดไฟล์ `index.html` ได้เลย (ไม่ต้องใช้เซิร์ฟเวอร์ ไม่มี dependency ภายนอก)
+- หรือเผยแพร่ผ่าน GitHub Pages: push repo นี้ แล้วไปที่ **Settings → Pages → Deploy from branch → main / (root)** จะได้ URL ประมาณ
+  `https://<username>.github.io/poe2-build-summary/`
+
+## เนื้อหาในหน้าเว็บ
+
+| หัวข้อ | เนื้อหา |
+|---|---|
+| สรุป 60 วินาที | จุดแข็ง/จุดอ่อน และ 3 อย่างที่คุ้มที่สุด |
+| เทียบค่ามาตรฐานคลาส | Life / EHP / DPS เทียบ Master at Arms Lv90–92 (n=100 จากดัชนีสาธารณะ poe.ninja) |
+| ตรวจแนวรับ | Life, Armour, Evasion, Deflect, Block, Res, Max Hit, Recovery, Stun/Ailment, Charm, Quest reward ที่ขาด |
+| ตรวจแนวรุก | Eviscerate Lv28, Support 6 ลิงก์, กลไก Frenzy charge ผ่าน Engage + Greentusk, บัฟ/ตัวคูณ |
+| ตรวจทีละชิ้น | จุดเด่น/ที่ขาด ของไอเทมทุกช่อง + 4 Jewels |
+| แผนอัปเกรด 10 ข้อ | เรียงตามความคุ้มค่า (ฟรี → แพง) พร้อมตัวเลขคาดหวัง |
+| จัด Stat / Attribute | วิธีแก้ปัญหา Str/Dex/Int ไม่พอ (Giant's Blood ×3) ลำดับการเปลี่ยนของ และตัวช่วย reduced Attribute Requirements |
+| ค้นหาแบบกันธาตุพัง (Res-safe) | ตารางว่าช่องไหนถือธาตุอะไร + ลิงก์ค้นหา Instant Buyout ที่บังคับค่า res ขั้นต่ำ + ตัวอย่างที่คำนวณแล้วไม่พังธาตุ/attribute/req |
+| ผลเช็คราคา trade | ตัวอย่างราคาจาก Trade2 API (Instant Buyout) หมวก/ลำตัว/แหวน/ถุงมือ/รองเท้า/Charm/Jewels/อาวุธ/Rune |
+| พอยพาสซีฟ | โครงสร้างพอยต์, notables, ascendancy, แต้มที่เสียเปล่า (กิ่ง Projectile) |
+| วิธีเล่น/ข้อควรระวัง | ลูปการเล่น, ข้อควรระวังก่อนเปลี่ยนของ |
+
+## ไฟล์ในโปรเจกต์
+
+```
+index.html                 หน้าเว็บสรุปทั้งหมด (inline CSS, ไม่มี JS ภายนอก)
+preview.png                ภาพตัวอย่างหน้าเว็บ
+data/charModel.json        ข้อมูลตัวละครจาก poe.ninja model API (defensiveStats, skills, items, passives)
+data/pob-code.txt          Path of Building import code (ต้นฉบับจาก poe.ninja profile)
+data/pob-build.xml         XML ที่ถอดได้จาก import code
+data/trade-links-ib.json   ลิงก์ค้นหา Trade2 แบบ Instant Buyout ที่ใช้ในหน้าเว็บ (search state มีอายุ)
+```
+
+## แหล่งข้อมูล
+
+- **poe.ninja** — หน้าโปรไฟล์ `/poe2/profile/Marinpoe-3590/conquerorsofwraeclast/character/รำไทเก๊ก` (PoB import code + `model/8` JSON)
+- **Path of Building Community (PoE2)** — `src/TreeData/1_0/tree.json` สำหรับชื่อ/สถานะพาสซีฟ
+- **Official Trade2 API** — `pathofexile.com/api/trade2` (ค้นหาแบบ `"status":{"option":"securable"}` = Instant Buyout) และราคา currency จาก poe.ninja economy
+- ข้อมูล ณ วันที่ **21 ธันวาคม 2026**
+
+## หมายเหตุ
+
+- ตัวเลข DPS/EHP/Max Hit เป็นค่าที่ PoB/poe.ninja คำนวณจากบิลด์ ณ เวลาที่ดึงข้อมูล (ไม่ใช่ผลในเกมจริง 100%)
+- ราคาในหน้าเว็บเป็นตัวอย่าง ณ วันเช็ค ไม่ใช่ราคาการันตี และของอาจถูกกวาดไปแล้ว
+- ลิงก์ค้นหา trade เป็น **search state** ที่ฝังมา — ถ้าเปิดแล้วขึ้น `Failed to load search state` แปลว่า state หมดอายุ ต้องสร้างลิงก์ใหม่จากตัวกรองเดิม
+- โครงการนี้ไม่มีความเกี่ยวข้องกับ Grinding Gear Games; Path of Exile เป็นเครื่องหมายการค้าของ GGG
