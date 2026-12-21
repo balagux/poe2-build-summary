@@ -135,6 +135,16 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
 .tb-links{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .tb-links a{display:inline-block;font-size:12.5px;font-weight:700;border:1px solid #7a6330;background:#1a1408;color:#ffe0a0;border-radius:999px;padding:5px 14px}
 .tb-links a:hover{background:#2a2110;border-color:#e2b55a;color:#fff;text-decoration:none}
+.cm-arrow{align-self:center;color:#7f93a8;font-weight:800;padding:0 1px}
+.chainmap{margin:4px 0 12px}
+.cm-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;font-size:11.5px;line-height:1.3}
+.cm-node{display:inline-flex;flex-direction:column;justify-content:center;border-radius:8px;padding:4px 7px;border:1px solid #2a3a4c;background:#0c141d;min-width:76px}
+.cm-node b{font-size:12px}
+.cm-node i{font-style:normal;font-size:10.5px;color:#b9c6d4}
+.cm-node.keep{border-color:#2f7a52;background:#0f2418}
+.cm-node.dead{border-color:#7a3338;background:#241013}
+.cm-node.half{border-color:#8a6a2f;background:#241b0d}
+.cm-node.set3{border-color:#3b5a78;background:#0f1c2a}
 .jewel-top{margin:6px 0 14px;border:2px solid #e2b55a;border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,#2a1f0c 0%,#151006 55%,#0d1414 100%);box-shadow:0 0 0 1px #5a4721,0 8px 28px rgba(226,181,90,.16);position:relative;overflow:hidden}
 .jewel-top::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 190px at 92% 0%,rgba(226,181,90,.26),transparent 70%);pointer-events:none}
 .jewel-top .jt-title{position:relative;font-size:clamp(16.5px,2.2vw,21px);font-weight:800;color:#fff7e6;margin:9px 0 3px;line-height:1.4}
@@ -1136,6 +1146,33 @@ footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(-
         <div class="it"><span>Attribute nodes</span><span><b>33 แต้ม</b> (+165 attr) — ประมาณ 30% ของแต้มทั้งหมด เพราะ Giant's Blood คูณ req อาวุธ ×3</span></div>
         <div class="it"><span>Projectile branch (ไม่ได้ใช้)</span><span>โซ่ต่อเนื่องจาก Attribute +5 (49657 <b>ต้องเก็บไว้</b>): <b>43578</b> → <b>41210 Ricochet</b> → <b>59028</b> → <b>8092</b> → <b>44605 Remorseless</b> (+5 Str/Dex · 30% stun buildup ในระยะ 2m) → <b>13081</b> → <b>48588</b> → <b>2455</b> → <b>59915</b> → (Attack Speed ของ Set 3: 14254, 97) · small 7 ตัว = 43578/59028/8092/59915/13081 (+10% projectile) + 48588/2455 (+8%) → <b>เสียเปล่า ~8–9 แต้ม</b> (Eviscerate เป็น melee ไม่มี projectile)</span></div>
         <div class="it"><span>Life nodes</span><span>มีแค่ Goring (+3%), Mysterious Vial (+5%), Candlemass' Essence (+20 flat) — น้อยมาก</span></div>
+      </div>
+      <h3>แผนที่กิ่ง Projectile — เรียงตามโซ่จริงในทรี (ค้นในเกมด้วยชื่อ ★)</h3>
+      <div class="chainmap">
+        <div class="cm-row">
+          <span class="cm-node keep"><b>Attribute</b><i>49657 · +5 any · เก็บ</i></span>
+          <span class="cm-arrow">→</span>
+          <span class="cm-node dead"><b>Projectile Damage</b><i>43578 · +10%</i></span>
+          <span class="cm-arrow">→</span>
+          <span class="cm-node dead"><b>Ricochet ★</b><i>41210 · +15% · chain จาก terrain</i></span>
+          <span class="cm-arrow">→</span>
+          <span class="cm-node dead"><b>Projectile Damage</b><i>59028 · +10%</i></span>
+          <span class="cm-arrow">→</span>
+          <span class="cm-node dead"><b>Projectile Damage</b><i>8092 · +10%</i></span>
+          <span class="cm-arrow">→</span>
+          <span class="cm-node half"><b>Remorseless ★</b><i>44605 · +15% projectile · 30% stun buildup 2m · +5 Str/Dex</i></span>
+          <span class="cm-arrow">→</span>
+          <span class="cm-node dead"><b>Projectile Damage</b><i>13081 · +10%</i></span>
+          <span class="cm-arrow">→</span>
+          <span class="cm-node dead"><b>Projectile Damage</b><i>48588 · +8%</i></span>
+          <span class="cm-arrow">→</span>
+          <span class="cm-node dead"><b>Projectile Damage</b><i>2455 · +8%</i></span>
+          <span class="cm-arrow">→</span>
+          <span class="cm-node dead"><b>Projectile Damage</b><i>59915 · +10%</i></span>
+          <span class="cm-arrow">→</span>
+          <span class="cm-node set3"><b>Set 3: Attack Speed</b><i>14254 / 97 (ต่อจาก 13081/59915)</i></span>
+        </div>
+        <p class="small muted" style="margin:6px 0 0">★ = notable (มีชื่อให้ค้นในเกม) · small ทั้ง 7 ตัวชื่อ <b>“Projectile Damage”</b> เหมือนกันหมด → ในเกมค้น <b>“Ricochet”</b> หรือ <b>“Remorseless”</b> (หรือพิมพ์ <b>“Projectile”</b> แล้วดูโซ่ต่อกันตามแผนภาพ) · <span style="color:#7ee6a7">เขียว = เก็บ</span> · <span style="color:#ff8c8c">แดง = คืนได้</span> · <span style="color:#ffc36b">เหลือง = เก็บ/คืนก็ได้</span> · <span style="color:#8fb6d8">น้ำเงิน = Weapon Set 3</span></p>
       </div>
       <h3>Ascendancy / Keystones ที่ใช้</h3>
       <p class="small" style="color:#cfd6de;margin:0">
