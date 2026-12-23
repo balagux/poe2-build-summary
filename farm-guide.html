@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>💸 ฟาร์ม Div → HH ฉบับจ้วด · Guide 1.0 (23 ธ.ค. 2026)</title>
+<style>
+
+:root{
+  --bg:#070a0f; --bg2:#0c1219; --panel:#111923; --panel2:#0e151e; --line:#1f2b38;
+  --text:#e9e4d8; --muted:#93a1b0; --dim:#6b7887;
+  --gold:#e2b55a; --gold2:#f5d48a; --emerald:#37d08b; --red:#ff5d5d; --blue:#58a6ff; --violet:#b18cff;
+  --orange:#ff9f43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 15% -10%, #1b2431 0%, transparent 60%),radial-gradient(900px 500px at 95% 0%, #1d1a10 0%, transparent 55%),var(--bg);color:var(--text);font-family:"Noto Sans Thai","Leelawadee UI","Sarabun","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.65;font-size:15px}
+a{color:var(--gold2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 70px}
+.hero{position:relative;margin-top:22px;border:1px solid #2a3442;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#141b25 0%,#0e141c 55%,#15120c 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 85% 10%,rgba(226,181,90,.16),transparent 70%);pointer-events:none}
+.hero-in{position:relative;padding:26px 26px 20px}
+.kicker{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);letter-spacing:.4px}
+.kicker b{color:var(--gold2);font-weight:600}
+h1{margin:8px 0 2px;font-size:clamp(26px,4vw,42px);letter-spacing:.2px;font-weight:800}
+h1 .th{background:linear-gradient(90deg,#fff 10%,var(--gold2) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-top:14px}
+.stat{background:rgba(9,13,19,.66);border:1px solid #243040;border-radius:12px;padding:10px 12px}
+.stat .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.stat .v{font-size:19px;line-height:1.3;font-weight:800;margin-top:1px}
+.stat .n{font-size:11.5px;color:var(--dim)}
+.stat.good .v{color:var(--emerald)} .stat.bad .v{color:var(--red)} .stat.warn .v{color:var(--orange)} .stat.gold .v{color:var(--gold2)}
+.mini{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:13px;color:var(--muted);font-size:12.5px}
+.mini span b{color:var(--text)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.toc a{font-size:12.5px;border:1px solid #263241;background:#0d1420;color:#cdd6e0;padding:6px 11px;border-radius:999px}
+.toc a:hover{border-color:var(--gold);color:var(--gold2);text-decoration:none}
+section{margin-top:26px}
+h2{font-size:20px;margin:0 0 12px;display:flex;align-items:center;gap:10px;letter-spacing:.2px}
+h2 .bar{display:inline-block;width:4px;height:20px;border-radius:4px;background:linear-gradient(180deg,var(--gold2),#a5792c)}
+h3{font-size:15.5px;margin:16px 0 8px;color:#f2ead8}
+.muted{color:var(--muted)} .dim{color:var(--dim)} .small{font-size:12.5px}
+.panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.callout{border-left:3px solid var(--gold);background:linear-gradient(90deg,rgba(226,181,90,.10),rgba(226,181,90,.02));border-radius:0 12px 12px 0;padding:14px 16px}
+.callout.red{border-color:var(--red);background:linear-gradient(90deg,rgba(255,93,93,.10),rgba(255,93,93,.02))}
+.callout.green{border-color:var(--emerald);background:linear-gradient(90deg,rgba(55,208,139,.10),rgba(55,208,139,.02))}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.vcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,#111a24,#0d141c)}
+.vcard h4{margin:0 0 6px;font-size:14px;letter-spacing:.3px}
+.vcard.bad{border-color:#4a2727;background:linear-gradient(180deg,#1c1213,#120c0d)}
+.vcard.good{border-color:#1f4a37;background:linear-gradient(180deg,#0f1b16,#0b1210)}
+.vcard.gold{border-color:#4a3d22;background:linear-gradient(180deg,#1a1610,#100d08)}
+.vcard p{margin:0;font-size:13.5px;color:#cfd6de}
+.vcard .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin-bottom:8px;letter-spacing:.4px;font-weight:700}
+.tag.red{background:rgba(255,93,93,.14);color:#ff8f8f;border:1px solid #5a2a2a}
+.tag.green{background:rgba(55,208,139,.12);color:#7ee6b7;border:1px solid #22543f}
+.tag.gold{background:rgba(226,181,90,.13);color:var(--gold2);border:1px solid #5a4721}
+.tag.blue{background:rgba(88,166,255,.12);color:#9ac8ff;border:1px solid #24456e}
+.bm{margin-top:10px}
+.bm .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.bm .row b{color:var(--text);font-size:13px}
+.gauge{position:relative;height:16px;border-radius:8px;background:#0a0f16;border:1px solid #223040;overflow:visible}
+.gauge .zone{position:absolute;top:3px;bottom:3px;border-radius:6px;background:linear-gradient(90deg,#7a3a2f,#c9973a 50%,#2f8f66);opacity:.5}
+.gauge .mark{position:absolute;top:-5px;width:4px;height:26px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #070a0f,0 0 10px rgba(255,255,255,.55)}
+.gauge .me{position:absolute;top:-24px;transform:translateX(-50%);font-size:11.5px;font-weight:800;white-space:nowrap;color:#fff;background:#1b2634;border:1px solid #3a4a5e;padding:1px 6px;border-radius:6px}
+.scale{display:flex;justify-content:space-between;color:var(--dim);font-size:11px;margin-top:4px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.tbl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid #263241}
+.tbl td{padding:10px;border-bottom:1px solid #1a2633;vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.pill.free{background:rgba(55,208,139,.13);color:#7ee6b7;border:1px solid #22543f}
+.pill.cheap{background:rgba(88,166,255,.12);color:#9ac8ff;border:1px solid #24456e}
+.pill.mid{background:rgba(226,181,90,.12);color:var(--gold2);border:1px solid #5a4721}
+.pill.expensive{background:rgba(255,159,67,.12);color:#ffc38a;border:1px solid #5b3d1d}
+.plan{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:46px 1fr;gap:0 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#101823,#0d141c);padding:14px 16px;position:relative}
+.step>*:not(.no){grid-column:2;min-width:0}
+.step .no{grid-column:1;grid-row:1/-1;align-self:start;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;background:linear-gradient(180deg,#2a2113,#1a140b);border:1px solid #5a4721;color:var(--gold2)}
+.step h4{margin:0 0 3px;font-size:15.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.step .why{font-size:13.5px;color:#cfd6de;margin:2px 0 8px}
+.step .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.step .meta div{background:#0a1119;border:1px solid #1b2836;border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--muted)}
+.step .meta div b{display:block;color:var(--text);font-size:13px;margin-top:1px;font-weight:600}
+.step ul{margin:6px 0 0;padding-left:18px;color:#cbd4de;font-size:13px}
+.step li{margin:3px 0}
+.hl{color:var(--gold2);font-weight:700}
+.ok{color:var(--emerald);font-weight:700}.neg{color:var(--red);font-weight:700}.warn{color:var(--orange);font-weight:700}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#0a1119;border:1px solid #1b2836;border-radius:6px;padding:1px 5px;color:#cfd9e4}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.klist{display:grid;gap:6px;font-size:13px}
+.klist .it{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #1d2a38;padding:5px 0}
+.klist .it:last-child{border-bottom:none}
+.klist .it span:first-child{color:var(--muted)}
+.klist .it span:last-child{text-align:right}
+footer{margin-top:34px;border-top:1px solid #1c2835;padding-top:16px;color:var(--dim);font-size:12.5px}
+.note{font-size:12px;color:var(--dim);margin-top:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid #2a3a4c;border-radius:999px;padding:3px 10px;color:#cfd9e4;background:#0b121b;margin:2px 4px 2px 0}
+.badge.red{border-color:#5a2a2a;color:#ff9a9a;background:#180d0e}
+.badge.green{border-color:#215440;color:#8be8bd;background:#0c1612}
+.badge.gold{border-color:#5a4721;color:var(--gold2);background:#17130b}
+.trade{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.trade th{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid #263241;white-space:nowrap}
+.trade td{padding:9px 10px;border-bottom:1px solid #1a2633;vertical-align:top}
+.trade tr:last-child td{border-bottom:none}
+.trade .px{white-space:nowrap;color:var(--gold2);font-weight:700}
+.trade .mods{color:#cbd5df}
+.trade .itn{font-weight:700;color:#f1e9d8}
+.trade .base{color:var(--dim);font-weight:400}
+.filters{font-size:12px;color:var(--muted);margin:0 0 8px}
+.filters code{font-size:12px}
+.example{border:1px dashed #2c3d51;border-radius:12px;padding:12px 14px;background:#0a1119;margin-top:12px}
+.example h4{margin:0 0 6px;font-size:14px;color:var(--gold2)}
+.btnlink{display:inline-flex;align-items:center;gap:6px;background:#10202d;border:1px solid #2a4a63;color:#9fd0ff;border-radius:8px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:6px;white-space:nowrap}
+.btnlink:hover{border-color:#4aa8ff;color:#fff;text-decoration:none;background:#132a3c}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.links a{display:inline-block;font-size:12.5px;border:1px solid #2a4a63;background:#0d1a26;color:#9fd0ff;border-radius:999px;padding:3px 11px}
+.links a:hover{border-color:#4aa8ff;color:#fff;text-decoration:none}
+.topbuy{margin-top:16px;border:2px solid #e2b55a;border-radius:18px;padding:18px 20px;background:linear-gradient(135deg,#2a1f0c 0%,#151006 55%,#0d1414 100%);box-shadow:0 0 0 1px #5a4721,0 12px 40px rgba(226,181,90,.18);position:relative;overflow:hidden}
+.topbuy::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 180px at 90% 0%,rgba(226,181,90,.28),transparent 70%);pointer-events:none}
+.topbuy .tb-badge{position:relative;display:inline-block;background:linear-gradient(90deg,#ffb347,#e2b55a);color:#1a1206;font-weight:800;font-size:12.5px;padding:3px 12px;border-radius:999px;letter-spacing:.3px}
+.topbuy .tb-title{position:relative;font-size:clamp(19px,2.6vw,27px);font-weight:800;margin:10px 0 4px;color:#fff7e6;line-height:1.35}
+.topbuy .tb-sub{position:relative;color:#e8d9b5;font-size:13.5px;margin:0 0 8px}
+.tb-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:10px 0 12px}
+.tb-grid div{background:rgba(8,12,10,.72);border:1px solid #4a3d22;border-radius:10px;padding:8px 11px}
+.tb-grid span{display:block;font-size:11px;color:#c8b98c;text-transform:uppercase;letter-spacing:.4px}
+.tb-grid b{display:block;font-size:16.5px;color:#ffe7ae;line-height:1.35}
+.tb-grid i{display:block;font-style:normal;font-size:11.5px;color:#7ee6b7;font-weight:700}
+.tb-foot{position:relative;font-size:12.5px;color:#dfd3b6;line-height:1.65}
+.tb-links{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tb-links a{display:inline-block;font-size:12.5px;font-weight:700;border:1px solid #7a6330;background:#1a1408;color:#ffe0a0;border-radius:999px;padding:5px 14px}
+.tb-links a:hover{background:#2a2110;border-color:#e2b55a;color:#fff;text-decoration:none}
+.cm-arrow{align-self:center;color:#7f93a8;font-weight:800;padding:0 1px}
+.chainmap{margin:4px 0 12px}
+.cm-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;font-size:11.5px;line-height:1.3}
+.cm-node{display:inline-flex;flex-direction:column;justify-content:center;border-radius:8px;padding:4px 7px;border:1px solid #2a3a4c;background:#0c141d;min-width:76px}
+.cm-node b{font-size:12px}
+.cm-node i{font-style:normal;font-size:10.5px;color:#b9c6d4}
+.cm-node.keep{border-color:#2f7a52;background:#0f2418}
+.cm-node.dead{border-color:#7a3338;background:#241013}
+.cm-node.half{border-color:#8a6a2f;background:#241b0d}
+.cm-node.set3{border-color:#3b5a78;background:#0f1c2a}
+.jewel-top{margin:6px 0 14px;border:2px solid #e2b55a;border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,#2a1f0c 0%,#151006 55%,#0d1414 100%);box-shadow:0 0 0 1px #5a4721,0 8px 28px rgba(226,181,90,.16);position:relative;overflow:hidden}
+.jewel-top::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 190px at 92% 0%,rgba(226,181,90,.26),transparent 70%);pointer-events:none}
+.jewel-top .jt-title{position:relative;font-size:clamp(16.5px,2.2vw,21px);font-weight:800;color:#fff7e6;margin:9px 0 3px;line-height:1.4}
+.jewel-top .jt-sub{position:relative;font-size:12.5px;color:#e8d9b5;margin:0 0 4px}
+.jewel-top .tb-links{margin-top:10px}
+.calc-grid{display:grid;grid-template-columns:minmax(300px,410px) minmax(0,1fr);gap:16px;align-items:start}
+.calc-grid>div{min-width:0}
+@media(max-width:980px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
+.calc-field{margin-bottom:8px}
+.calc-field label{display:block;font-size:12.5px;color:#e8d9b5;font-weight:700;margin-bottom:4px}
+.calc-field select,.calc-field textarea,.calc-field input[type=text]{width:100%;box-sizing:border-box;background:#0a1119;color:#eef3f8;border:1px solid #2a3a4c;border-radius:10px;padding:8px 10px;font-size:13px;font-family:inherit}
+.calc-field textarea{font-family:Consolas,Menlo,monospace;font-size:12px;line-height:1.45;resize:vertical;white-space:pre;min-height:150px}
+.calc-field select:focus,.calc-field textarea:focus,.calc-field input[type=text]:focus{outline:none;border-color:#e2b55a}
+.calc-simple{border:1px solid #2f4256;border-radius:12px;padding:10px 12px;background:#0b131c;margin-bottom:10px}
+.calc-simple-head{font-size:12.5px;font-weight:800;color:#ffe0a0;margin-bottom:8px;line-height:1.45}
+.calc-nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.calc-nums label{display:block;font-size:11px;color:#c8d3df;font-weight:700;line-height:1.3}
+.calc-nums input{width:100%;box-sizing:border-box;margin-top:2px;background:#0a1119;color:#eef3f8;border:1px solid #2a3a4c;border-radius:8px;padding:5px 7px;font-size:13px;font-family:inherit}
+.calc-nums input:focus{outline:none;border-color:#e2b55a}
+.calc-req,.calc-paste{margin-top:8px;border:1px solid #223142;border-radius:10px;padding:7px 10px;background:#0a121b}
+.calc-req summary,.calc-paste summary{cursor:pointer;font-size:12.5px;color:#cfe0f0;font-weight:700;line-height:1.45}
+.calc-req[open] summary,.calc-paste[open] summary{color:#ffe0a0;margin-bottom:4px}
+.calc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cbtn{cursor:pointer;font-size:13px;font-weight:700;border:1px solid #3a4a5c;background:#111c28;color:#dfe9f3;border-radius:999px;padding:7px 16px;font-family:inherit}
+.cbtn:hover{border-color:#4aa8ff;color:#fff}
+.cbtn.primary{background:linear-gradient(90deg,#ffb347,#e2b55a);color:#1a1206;border-color:#e2b55a}
+.cbtn.primary:hover{filter:brightness(1.08);color:#1a1206}
+.calc-msg{margin-top:8px;min-height:18px;color:#cfd6de;line-height:1.5}
+.calc-msg.err{color:#ff9c9c}
+.calc-msg.ok{color:#8fe3b0}
+.calc-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.calc-presets button{cursor:pointer;font-size:12px;border:1px solid #4a3d22;background:#1a1408;color:#ffe0a0;border-radius:10px;padding:5px 10px;font-family:inherit;text-align:left;line-height:1.35}
+.calc-presets button:hover{border-color:#e2b55a;background:#2a2110}
+.calc-presets button b{display:block;font-size:12.5px}
+.calc-presets button span{opacity:.8;font-size:11px}
+.calc-table{width:100%}
+.calc-table td,.calc-table th{font-size:12.5px}
+.calc-table td:first-child,.calc-table th:first-child{white-space:normal;min-width:118px}
+.calc-table .num{text-align:right;white-space:nowrap}
+.calc-table td:last-child,.calc-table th:last-child{white-space:nowrap}
+.calc-table .r-cap{color:#8fe3b0;font-weight:700}
+.calc-table .r-bad{color:#ff8c8c;font-weight:700}
+.calc-table .r-warn{color:#ffc36b;font-weight:700}
+.calc-verdict{border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6}
+.calc-verdict.ok{background:#0f2418;border:1px solid #2f7a52;color:#d9f7e6}
+.calc-verdict.bad{background:#2a1114;border:1px solid #8a3a3f;color:#ffe1e1}
+.calc-verdict.idle{background:#101a24;border:1px solid #2a3a4c;color:#cfd6de}
+.calc-verdict ul{margin:6px 0 0;padding-left:18px}
+.calc-chip{display:inline-block;background:#122031;border:1px solid #2f4a66;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;font-size:12px;color:#dfe9f3}
+.calc-chip button{background:none;border:none;color:#ff9c9c;cursor:pointer;font-size:13px;font-weight:800;margin-left:6px;padding:0 2px;font-family:inherit}
+
+/* ==== visual additions (viz bars, ROI cards, roadmap) ==== */
+.viz{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.vrow{display:grid;grid-template-columns:150px minmax(0,1fr) 210px;gap:10px;align-items:center}
+.vname{font-size:12.5px;color:#c8d3df;font-weight:700}
+.vbars{display:flex;flex-direction:column;gap:3px}
+.vbar{height:11px;border-radius:6px;min-width:2px}
+.vbar.old{background:#3a4654}
+.vbar.new{background:linear-gradient(90deg,#2f9e6a,#7ee6b7)}
+.vbar.new.bad{background:linear-gradient(90deg,#9e6a2f,#ffc36b)}
+.vval{font-size:12px;color:#cfd6de;text-align:right;white-space:nowrap}
+.vval b{color:#fff}
+.vdelta{font-weight:800;font-size:12px}
+.vdelta.up{color:#7ee6b7}
+.vdelta.down{color:#ffc36b}
+@media(max-width:680px){.vrow{grid-template-columns:96px minmax(0,1fr) 130px}.vval{white-space:normal}}
+.roi{display:flex;flex-direction:column;gap:10px}
+.roi-card{display:grid;grid-template-columns:54px minmax(0,1fr) 170px;gap:12px;border:1px solid #2a3a4c;border-radius:14px;padding:12px 14px;background:#0b131c;align-items:start}
+.roi-card.gold{border-color:#8a6a2f;background:linear-gradient(135deg,#241b0d,#0e1318)}
+.roi-card.green{border-color:#2f7a52;background:linear-gradient(135deg,#0f2418,#0b131c)}
+.roi-card.blue{border-color:#2f4a66;background:linear-gradient(135deg,#0e1a28,#0b131c)}
+.roi-card.red{border-color:#7a3338;background:linear-gradient(135deg,#241013,#0b131c)}
+.roi-rank{font-size:26px;font-weight:900;color:#ffe0a0;text-align:center;line-height:1.1}
+.roi-rank small{display:block;font-size:10.5px;font-weight:800;color:#8fa3b8;margin-top:2px}
+.roi-title{font-size:15px;font-weight:800;color:#fff;line-height:1.45}
+.roi-desc{font-size:12.5px;color:#cfd6de;line-height:1.65;margin-top:4px}
+.roi-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.roi-chip{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:#122031;border:1px solid #2f4a66;color:#cfe6ff}
+.roi-chip.ok{background:#0f2418;border-color:#2f7a52;color:#b6f0d0}
+.roi-chip.bad{background:#241013;border-color:#7a3338;color:#ffc9c9}
+.roi-side{text-align:right}
+.roi-cost{display:inline-block;font-weight:900;font-size:14px;color:#1a1206;background:linear-gradient(90deg,#ffb347,#e2b55a);border-radius:8px;padding:3px 10px;white-space:nowrap}
+.roi-cost.free{background:linear-gradient(90deg,#2f9e6a,#7ee6b7);color:#062012}
+.roi-cost.no{background:#3a1c1f;color:#ffb3b3;border:1px solid #7a3338;font-size:12.5px}
+.stars{font-size:15px;letter-spacing:1px;margin-top:6px;color:#e2b55a;white-space:nowrap}
+.stars .off{color:#33414f}
+.roi-side .scorelbl{font-size:10.5px;color:#8fa3b8;font-weight:700;margin-top:2px}
+@media(max-width:720px){.roi-card{grid-template-columns:44px minmax(0,1fr)}.roi-side{grid-column:1 / -1;text-align:left}}
+.roadmap{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:8px}
+.rm-step{flex:1 1 150px;min-width:140px;border:1px solid #2a3a4c;border-radius:12px;padding:9px 11px;background:#0b131c}
+.rm-step .rm-no{font-size:10.5px;font-weight:900;color:#8fa3b8;letter-spacing:.4px}
+.rm-step .rm-t{font-size:13px;font-weight:800;color:#fff;line-height:1.4;margin:2px 0 3px}
+.rm-step .rm-d{font-size:11.5px;color:#cfd6de;line-height:1.5}
+.rm-step.free{border-color:#2f7a52;background:linear-gradient(135deg,#0f2418,#0b131c)}
+.rm-step.cheap{border-color:#8a6a2f;background:linear-gradient(135deg,#241b0d,#0b131c)}
+.rm-step.mid{border-color:#2f4a66;background:linear-gradient(135deg,#0e1a28,#0b131c)}
+.rm-step.no{border-color:#7a3338;background:linear-gradient(135deg,#241013,#0b131c)}
+.rm-arrow{align-self:center;color:#7f93a8;font-weight:900;font-size:16px}
+/* ==== easy pack banner ==== */
+.easy-banner{margin:14px 0 4px;border:2px solid #38d6b0;border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,#062a26 0%,#071813 55%,#0b1220 100%);box-shadow:0 0 0 1px #1d6f5e,0 12px 36px rgba(56,214,176,.18);position:relative;overflow:hidden}
+.easy-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 190px at 90% 0%,rgba(56,214,176,.22),transparent 70%);pointer-events:none}
+.eb-badge{position:relative;display:inline-block;background:linear-gradient(90deg,#38d6b0,#8ff0d6);color:#052019;font-weight:900;font-size:12.5px;padding:3px 12px;border-radius:999px;letter-spacing:.2px}
+.eb-title{position:relative;font-size:clamp(17px,2.3vw,23px);font-weight:800;margin:10px 0 4px;color:#ecfff8;line-height:1.45}
+.eb-title .eb-hl{color:#7ff0cf;background:rgba(56,214,176,.12);border-radius:6px;padding:0 5px}
+.eb-sub{position:relative;color:#cfe9e0;font-size:13px;line-height:1.6;margin:0 0 6px}
+.eb-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:8px;margin:10px 0 10px}
+.eb-grid div{background:rgba(5,12,10,.68);border:1px solid #1f574a;border-radius:10px;padding:8px 11px}
+.eb-grid span{display:block;font-size:11px;color:#9fd8c6;text-transform:uppercase;letter-spacing:.4px}
+.eb-grid b{display:block;font-size:16px;color:#c9ffe9;line-height:1.3}
+.eb-grid i{display:block;font-style:normal;font-size:11.5px;color:#8fe3b0;font-weight:700}
+.eb-foot{position:relative;font-size:12.5px;color:#d6e8e1;line-height:1.65}
+.easy-banner .tb-links a{border-color:#1f574a;background:#062019;color:#aef3dc}
+.easy-banner .tb-links a:hover{background:#0b3328;border-color:#38d6b0;color:#fff}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="wrap">
+  <div class="hero" style="padding-bottom:10px">
+    <div class="hero-in">
+      <div class="kicker">
+        <span>PATH OF EXILE 2 · 1.0</span><span>•</span><span>ลีก <b>Conquerors of Wraeclast</b></span><span>•</span><span><b>Guide ฉบับเต็ม</b> — ข้อมูล 23 ธ.ค. 2026</span>
+      </div>
+      <h1><span class="th">💸 ฟาร์ม Div ไป HH แบบจ้วด</span></h1>
+      <p class="sub">สรุปทุกฟาร์ม 1.0 · ใช้อะไรฟาร์ม · ของแพงราคาเท่าไร · ลิงก์ซื้อ · Atlas/Master/Tablet · แผน sprint ~4 ชม. · <a href="index.html" style="color:#7fd7ff">← กลับหน้าสรุปบิลด์</a></p>
+      <div class="stats">
+        <div class="stat good"><div class="k">เป้าหมาย</div><div class="v">Headhunter</div><div class="n">297–305 div (2+ charm · Str/Dex≥15 · Life≥55) · plain 284 div</div></div>
+        <div class="stat good"><div class="k">เงินตอนนี้</div><div class="v">~195–200 div</div><div class="n">100 (ขายของ) + Legacy Blackbraid ~95–100 (100/112/114 div)</div></div>
+        <div class="stat warn"><div class="k">ช่องว่าง</div><div class="v">~100–110 div</div><div class="n">Ritual 30/hr ≈ 3.5–4 ชม. · Abyss 20–30+/hr ≈ 4–5 ชม. · Boss rush 40+/hr ≈ 2.5–3 ชม.</div></div>
+        <div class="stat"><div class="k">ไทม์ไลน์</div><div class="v">4–5 ชม.</div><div class="n">แบบจ้วด: Ritual → HH (หรือ Abyss non-200% Deli)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <a href="#routes">🏁 เปรียบเทียบเส้นทาง</a>
+    <a href="#prices">🏷️ ราคาของแพง/ของที่ต้องใช้</a>
+    <a href="#ritual">🔮 Ritual (30 div/hr)</a>
+    <a href="#abyss">🌀 Abyss Ulaman (20–30+ div/hr)</a>
+    <a href="#tablet">🔷 Irradiated Tablet Farm</a>
+    <a href="#breach">⚡ Breach Rare/Gold</a>
+    <a href="#expedition">🧭 Grand Expedition</a>
+    <a href="#boss">👑 Boss rush / Citadel / Sekhemas</a>
+    <a href="#plan">⏱️ แผน sprint + checklist</a>
+    <a href="#sources">📚 ที่มา</a>
+  </div>
+
+  <!-- ===================== ROUTES ===================== -->
+  <section id="routes">
+    <h2><span class="bar"></span>🏁 เปรียบเทียบเส้นทาง — ตัวไหนจ้วดสุด
+    </h2>
+    <div class="panel">
+      <div style="overflow-x:auto">
+      <table class="trade">
+        <thead><tr><th>ฟาร์ม</th><th class="num">div/hr (ครีเอเตอร์รายงาน)</th><th class="num">เวลาถึง ~100–110 div</th><th class="num">ต้นทุน</th><th>ต้องมี / ข้อควรระวัง</th></tr></thead>
+        <tbody>
+          <tr><td><b>🔮 Ritual</b></td><td class="num"><b>~30 div/hr</b></td><td class="num"><b>~3.5–4 ชม.</b></td><td class="num">Ritual Tablet reroll +1 = 3 div (หรือ omen 3–5c)</td><td>Atlas Ritual tree · T15 · จัด tribute ดี ๆ · <b>เริ่มง่ายสุด</b> · หา unique ผ่าน Rite of the Nameless + Tainted (belts/flasks) มีลุ้น HH/Mageblood</td></tr>
+          <tr><td><b>🌀 Abyss Ulaman</b><br><span class="small muted">non-200% Deli / 200% Deli</span></td><td class="num"><b>20–30+ div/hr</b><br><span class="small muted">มี 200 div/day claim</span></td><td class="num"><b>~4–5 ชม.</b></td><td class="num">2× Amethyst 4–20 div (chaos 75) · Unforeseen 13–16c · Abyss Tablet 25c–1 div · Waystone T15 ถูก</td><td>Master <b>Hilda</b> + Abyss tree + City 4 tablets · <b>chaos 0% = เจ็บ</b> ต้องใส่ 2× Amethyst ก่อน · 100% rarity ช่วย · แรงสุดหลัง HH</td></tr>
+          <tr><td><b>🔷 Irradiated Tablet Farm</b></td><td class="num">low-budget · รายได้ดี</td><td class="num">ช้ากว่า Ritual/Abyss</td><td class="num"><b>~5–9c/แมป</b> (3 tablets 2–3c/ใบ + waystone ~1 alch–2 ex)</td><td>Master <b>Jado</b> + Mountain/Ocean · ได้ tablet ทุกชนิด → craft/ขาย (Ritual reroll = 3 div) · <b>ที่สุดสำหรับ seed/ระหว่างเก็บเงิน</b> · ใช้ของดรอปเอง sustain</td></tr>
+          <tr><td><b>⚡ Breach Rare / Gold</b></td><td class="num">100–300 div/day<br><span class="small muted">(~10–25+ div/hr)</span></td><td class="num">~5–8 ชม.</td><td class="num">Breach Tablet 1–2c · Wraeclast Besieged (เช็คราคา)</td><td>สายไว AoE · Jado + Ocean/Water · gold 250–600k/map (gold ใช้ progression ไม่ใช่ divine) · Breach rare drop raw currency/div/tablet</td></tr>
+          <tr><td><b>👑 Heart of the Well / Citadel / boss rush</b></td><td class="num"><b>40+ div/hr</b><br><span class="small muted">low-budget 20+ div/hr</span></td><td class="num"><b>~2.5–3 ชม.</b></td><td class="num">key/atlas เฉพาะ + บอสคิลเลอร์</td><td>ต้องมี single-target พอ (1.36M มีลุ้น) + เรียนรู้ mechanic · ไม่เหมาะมือใหม่สุด</td></tr>
+          <tr><td><b>🧭 Grand Expedition</b></td><td class="num">S-tier · claim 1,000+ div (juiced)</td><td class="num">—</td><td class="num">high investment</td><td>logbooks / Grand Expeditions / Verisium · currency turn-in ได้ถึง 10 div ต่อครั้ง · ต้องเรียนรู้ + บอส · ทำหลัง HH</td></tr>
+          <tr><td><b>🛡️ Trial of Sekhemas</b></td><td class="num">S-tier (relics/jewels)</td><td class="num">—</td><td class="num">relic set (75% honour res)</td><td>รายได้หลัก = jewels/relics · ต้องมี relic + ทำลอง Honours · ทำหลัง HH</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small muted" style="margin:8px 0 0">ตัวเลข div/hr เป็น <b>claim ของครีเอเตอร์/ไกด์</b> ไม่ใช่การันตี — ขึ้นกับบิลด์, RNG, ตลาด, ความเร็วเคลียร์, rarity · ตรวจจาก Maxroll tier list (17 ธ.ค. 2026) + guide (19/22 ธ.ค.) + poebuilds.cc tracker (23 ธ.ค.)</p>
+    </div>
+  </section>
+
+  <!-- ===================== PRICES ===================== -->
+  <section id="prices">
+    <h2><span class="bar"></span>🏷️ ราคาของแพง & ของที่ต้องใช้ (trade2 23 ธ.ค. 2026)</h2>
+    <div class="panel">
+      <h3 style="margin-top:0">🎯 เป้าหมาย/ของแรง</h3>
+      <div style="overflow-x:auto">
+      <table class="trade">
+        <thead><tr><th>ของ</th><th>stat / หมายเหตุ</th><th class="num">ราคา</th><th>ลิงก์</th></tr></thead>
+        <tbody>
+          <tr><td><b>Headhunter</b></td><td>2+ charm · Str≥15 · Dex≥15 · Life≥55 (playmap steal rare mods 60 วิ)</td><td class="num"><b>297–305 div</b><br><span class="small muted">plain เริ่ม 284 div · 111 listing</span></td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACqXPTWrDMBAF4Lu8tQiWrLi2TtA7hBAUa9IKZNnRT6kxuntw0oVDuih0NwMz35tZEJNOOUItGKdkRw-FSH0O-uwIhcHrgaDwTtp8Zp8ogOFiXaJwX0rzRKdNvyl7nehjDPOTrfueYhzDvDuTS2tA0MGm56Hs7TUTSimF3Q-MUIdH1kp4s73hsMAaKNhhcra3abcunLjkjehE1wkwfGmXaU0YrIcShcHYuD5ooC7aRSrsB6HvLSKrtpK8baR8Qfj-z0otGt5WvJbN_5Suq-VbJesXZf-bcizHcgO4tKJX3gEAAA" target="_blank" rel="noopener">HH เป้า</a> · <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACqXPTWrDMBAF4Lu8tQiWrLqWTtA7hBAUe9IKZNnVT6kxuntR2oVDuih0NwMz35vZEJNJOUJvmJdkZw-NSEMO5uIIhcGbiaDxQmZ8yz5RAMPVukThtpTWhc67flcOJtHrHNY72wwDxTiH9XAhl2pAMMGm-6Hs7XsmlFIKux0YoY_fWZXw4_6G4wY7QsNOi7ODTYe6cOaSd0IJpQQYPozLVBMm66FFYRhtrA-O0FfjIhX2g9DnHpFN30jed1I-ILz_s9KKjvcNb2X3P0WpVj43sn1Qnn5TTuVUvgCwV3Rm3gEAAA" target="_blank" rel="noopener">ตึง ๆ (Str/Dex≥18 · Life≥58)</a></td></tr>
+          <tr><td><b>Mageblood</b></td><td>Utility Belt · Legacy of Mage's Legacy ×4 · 20% flask instant · roll duplicate 25–50%</td><td class="num"><b>325 div+</b><br><span class="small muted">3,612 listing</span></td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWMQQ6DMBAD_-Iz6gPyB95QbVKDIoUs3WwOEeLvFT2BT7Y0ngPNxXtDOKC7Z60IaEzdJBbinFBlIwJmWRmL6gcTllyc9v_42Pm-7VtN4lzVxkMtKbE1tfGKLH75TSz7E-o1fztxXvkB9h0D_qEAAAA" target="_blank" rel="noopener">Mageblood</a></td></tr>
+          <tr><td><b>Legacy of Blackbraid</b></td><td>body rune +50% Armour→Elemental (bonded ไม่ทำงาน)</td><td class="num"><b>100 / 112 / 114 div</b> (3 listing)</td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWMwQ6AIAxDf4Xs7Bdw9Ow_mDkHIRIwYxyI8d8NnqCnNm3fA0VRawH7QL415AQWClMVPCLDu4ALUVn-gbab9yEPllDZZ2kTh6oIJ2od079TubFHaiY7s0ak6xAMJ7xdH9TBAnqUAAAA" target="_blank" rel="noopener">Legacy (securable)</a></td></tr>
+          <tr><td><b>Kalandra's Touch</b></td><td>แหวนกระจก Reflects opposite Ring</td><td class="num">~54–58 div (164)</td><td>—</td></tr>
+          <tr><td><b>Amethyst Ring</b> (Ring1 ซ้าย)</td><td>chaos 28–29 · fire 40+ · cold 24+ (ขั้นต่ำ 22) · life 70+ · mana 60+</td><td class="num"><b>~9–10 div</b> (chaos≥26·fire≥35·cold≥18·life≥60 · 3 listing) · ผ่อนสเปก 2–3 div</td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACo3PwY7CIBAG4FcxcyamO9BWuPkKXo0xSFFJsG1gutmm4d1NyR7a1IM3CP988zNBJE1DBDVB15PrWlAQrRmCvnkLicHdebIhB2js7XVxXxyNJvvowrhytDE2xi6M--Dax4wFHRytQ0GHvGfGVw_Hl6XnGGl3ysMpJZbLRlDn6T8Oum1g0fE8gWtAgf3rvTOO9vPAFSVycaiwlMDgV_shL3q5FhRWiUHj4vzbBtRd-2gT-6hwXmOJAkW9UXj5tSIQiwJriWKj_By-74JSclEXgm-UqvigXNIlvQHYem1A6wEAAA" target="_blank" rel="noopener">Ring A</a></td></tr>
+          <tr><td><b>Amethyst Ring</b> (Ring2 ขวา)</td><td>chaos 28–29 · light 32+ · mana regen 60–70% · life 70+ · mana 60+</td><td class="num"><b>~9–10 div</b> (chaos≥26·light≥28·regen≥55·life≥60 · 2 listing) · ผ่อนสเปก 1–3 div</td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACo3PwYrDIBAG4FdZ5iwl0USjt77CXksp1tiuYJOgk6Uh-O4l0kNCeuhtZP75ZpwhosYxgpqhH9D1HSiI1oxBX72FRODmPNqQAzgN9rJ6r0qj0d77MG0cbYyNsQ_TIbjuvmBBB4fbUNAh71nwTeP4sPg3Rfz5zcMpJZKPjaBO8zsOumthdeNpBteCAvscvDMOD8vAhUrKqobTWgKBf-3HvOjhOlCUJwKti8tvW1A37aNN5KNSclEywVkl9krztSIaWZZCFs0OqeuvEUalZJUoKrZTePFBOadzegECRHUI6gEAAA" target="_blank" rel="noopener">Ring B</a></td></tr>
+          <tr><td><b>Amethyst Ring</b> (แบบประหยัด 1 วง)</td><td>chaos ≥25 + life ≥60 (แทน Agony Knot)</td><td class="num">2c–20c</td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACm2PwWrDQAxEf6XovISwdtJ6b_2FXkMI6lpJBRvbSHKJMfvvwUsPNs1NQjNvRjOooY0KYYZ-MO47CKAUR8HvRJAdXDkZSRHYNNBlta_GiEa3XqYNB2Mk1V6mnXB3W2CCwrYVCUrJWeCbw-ed7GdSe_sq5pyzK2UVwmn-kwN2Law6nmbgFgLQY0gc2XaL4eIbX9UfR39owMEvprEE3bmD4A_ZQcu6fNtCuGJSyu4lpfJNU9Xv-7r6RznuX1DO-ZyfHezzS18BAAA" target="_blank" rel="noopener">แบบประหยัด</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3 style="margin:18px 0 8px">🔷 Tablet & Waystone (ของที่ใช้ฟาร์ม)</h3>
+      <div style="overflow-x:auto">
+      <table class="trade">
+        <thead><tr><th>ของ</th><th>mod ที่ต้องหา</th><th class="num">ราคา</th><th>ลิงก์</th></tr></thead>
+        <tbody>
+          <tr><td><b>Irradiated Tablet</b> (ใช้วิ่ง)</td><td>30–40% increased Quantity of Waystones found in Map · Monsters have 10–15% increased Effectiveness</td><td class="num"><b>2–3c</b> (10,000 listing · ส่วนมาก 1–2 uses)</td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACm2OzQrCMBCEX0XmHCSNP9W8gXdvRWRtUgmkPyRbUUreXVI8VPS2w858MxMiE48RekI_sOs7aERbj4Fu3iIJNM6zDbOBX4O9LvTirIntvQ-vL05Lw5ozhzMop7_epxDIOGJrVuePK6Uk5kURupo-EVBnsBhSTXAGGvY5eFc7XufAVZVlqdT2oAoIPMiPc1nrOuiNTALGxVxioBvy0SbxnyL3u52Uqjj-UIp_lEu6pDfqQ0uoRAEAAA" target="_blank" rel="noopener">Irradiated ถูก</a></td></tr>
+          <tr><td><b>Irradiated Tablet</b> (มี +1 random Modifier)</td><td>waystone qty ≥25% + eff ≥10% + Map has 1 additional random Modifier</td><td class="num"><b>85c–2 div</b> (297 listing)</td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACo3OwQrCMAwG4FeR_1xkK6ubfQPv3kQkrlUKdRttJsrou0uHh4kevCUk_5dMiEw8RugJ_cCu76ARbTsGOnuLJHBxnm2YF_g52NOiX5Qtsb324fnh3GhYc3Y4Qzn9Md6FQMYRW7Pav7dSSmL-KEIfpncE1BksHjlMcAYa9jF41zpe58BJ1nUtZdXIEgJ38uN87OY6aKmSgHExHzHQF_LRJvFbKTZKFYUst19KWfytqKZRpaya-hv5YRzTMb0AkiSUOYgBAAA" target="_blank" rel="noopener">Irradiated +random</a></td></tr>
+          <tr><td><b>Waystone (Tier 15)</b></td><td>rare 6-mod + corrupt · Waystone Drop Chance 100%+ · Monster Effectiveness 29%+</td><td class="num"><b>1 alch–2 ex</b> (10,000 listing)</td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWPQQqDQAxFr1KyakGKFlzUcxS6lCipBHRGMpFWZO5eMkrRRbP6yf95JAsERZ0CVAv4Udk7qCBQOwk2PUHM4MW9kqSAziPVu34nW1TqvMwHzoDj9Y1zUO8SSlBYjxFBSZahD8Zz2zudH0xyKsoLxBgzY_45wRxlkqTZQVWUFv-Y2BYb79ZXVz_Pt_mAHbf14F34wSxwu0erL4sdGVUkAQAA" target="_blank" rel="noopener">Waystone T15</a></td></tr>
+          <tr><td><b>Ritual Tablet</b> (reroll +1)</td><td>Ritual Altars in Map allow rerolling Favours an additional time</td><td class="num"><b>3 div</b> (5,358 listing)</td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOwQqDMBBEf6XMOUi1BWk-o_QmIlsTSyBqMJtSCfn3EvGgtx125s1EeCYOHjJidmzmCRJe92Ght9VIAoOxrJfNwKvT3UEfzp5Yf-ZlPXFGcgVnDmdQTp_eT8OB7OW1O1JKYlvjIZu420GTwmFEE2EUJPTPWdMbLnKgK6trfasf9woCX7Jh6xnNBFkmAWV8rlCQA1mvU5va9AfEsRg1-AAAAA" target="_blank" rel="noopener">Ritual reroll +1</a></td></tr>
+          <tr><td><b>Ritual Tablet</b> (reroll + random)</td><td>reroll +1 + Map has 1 additional random Modifier (jackpot)</td><td class="num"><b>4–7 div</b> (29 listing)</td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACo2OQQqDMBREr1JmHaRaRZtjlO5EJNVYAqkG81MqIXcvERcKXXT3hz_zZjwsCXIW3GMypKYRHFZ2bhYPLREYBqVJzquBFiPbnd6dnSD5nOblwHkJk1DkUATF9OF9U-SEPt03RwiBrWsseO03O8TYYzei9lA9OOTHaNUpSmKgTbNzeSmveQaGt9Bu7XmpETwNDL2ysaIHH4S2MrCfjKKqijTLq_IvRhOa8AVDFHYXPAEAAA" target="_blank" rel="noopener">Ritual jackpot combo</a></td></tr>
+          <tr><td><b>Ritual Tablet</b> (omen farm)</td><td>Ritual Favours in Map have 30%+ increased chance to be Omens</td><td class="num"><b>3–5c</b> (10,000 listing)</td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWOzQqDMBCEX6XMOYjWFmweo_QmIlsTSyD-YDalEvLuJeJBbzvszDcT4JjYO8iAaWYzjZBwuvMLva1GFOiNZb1sBl5n3R704eyI9Wda1hNnoDnjxOEESunT-2nYk728dkeMUWxrHGQddjtoVDiMqAOMgoT-zdZ0hrMUaG_X4lHdy6LKIfAl67eiwYyQZR4FlHGpREH2ZJ2OTWziH8qdwJf6AAAA" target="_blank" rel="noopener">Ritual omen 30%+</a></td></tr>
+          <tr><td><b>Breach Tablet</b></td><td>Effectiveness of Rare Breach Monsters 20%+ · increased number of Rare Monsters 10%+</td><td class="num"><b>1–2c</b> (353 listing)</td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACm2OzQqDMBCEX6XMOYg_FTXHPkNvIpJqbAOpBrOWiuTdS8SDUm877Mw3s8CSoMmCLxgMqaEHh5XNNIqHlnAMndIkx9VAs5H1Tu_ORpB8DuN84LyFCchzyIN8-vC-jVI0r8t9czjn2LrGgpfLZofoW-xGlAtUCw75NVo1igIfqOO8SJMsv2YFGD5CT2vRW_XgcegYWmV9SQveCW2lY6eUJCuSKE3DPP6jRGeUylXuB5AE2zVAAQAA" target="_blank" rel="noopener">Breach rare effectiveness</a></td></tr>
+          <tr><td><b>Abyss Tablet</b></td><td>Abysses in Map have 20%+ increased chance to lead to an Abyssal Depths · increased number of Rare Monsters 10%+</td><td class="num"><b>25c–1 div</b> (418 listing)</td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACm2OzQqDMBCEX6XMOYhGRJtb36E3EYkaSyD-YNZSCXn3EvGgtLcdduabcbAkabUQDtNMehohYFW7LrIxCp6h14bUshtom1V90qezlaRe07JdOIOcIwocCqCQvrwfzWbt7XkYvPdsH2MhSne4IccOpw2lg-4goD6z0a2mKARqnnNepEkax2B4S7PuPYMeIXjsGTptQ0kH0UtjlWd_KWl-T5Msiwv-Q0n-USpf-S9f8ojJPwEAAA" target="_blank" rel="noopener">Abyss depths/rare</a></td></tr>
+          <tr><td><b>Unforeseen Consequences</b> (unique Abyss Tablet)</td><td>Map is overrun by the Abyssal · Map contains 15 additional Abysses</td><td class="num"><b>13–16c</b> (2,554 listing)</td><td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACgXBsQ2AMAwEwFXQ10zglhkYwESPhAQ2xHYVZXfuBiI1KyAD_ublBkGwVdfjJuYK04cQ7HZ6Z5C2bG7Br2iNgfkDPQG-80IAAAA" target="_blank" rel="noopener">Unforeseen Consequences</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small muted" style="margin:6px 0 0">⚠️ Tablet มี <b>uses remaining</b> — ราคาถูกมักเหลือ 1–2 ครั้ง · เลือกใบเหลือ ≥5–10 ครั้งจะคุ้มกว่า · ตรวจในหน้า trade ก่อนซื้อ · ราคาเปลี่ยนเร็ว</p>
+
+      <h3 style="margin:18px 0 8px">💰 Omen & ของดรอปที่มีราคา (จาก Ritual/Abyss)</h3>
+      <div style="overflow-x:auto">
+      <table class="trade">
+        <thead><tr><th>Omen</th><th class="num">ราคา trade2</th><th>หมายเหตุ</th></tr></thead>
+        <tbody>
+          <tr><td><b>Omen of Sinistral / Dextral Annulment</b></td><td class="num"><b>10c–1 div</b> (บาง 5 div)</td><td>105 / 104 listing</td></tr>
+          <tr><td><b>Omen of Sinistral / Dextral Erasure</b></td><td class="num"><b>10c–1 div</b> (บาง 5 div)</td><td>97 / 95 listing</td></tr>
+          <tr><td><b>Omen of Whittling</b></td><td class="num">5c–3 div</td><td>216 listing</td></tr>
+          <tr><td><b>Omen of Amelioration</b></td><td class="num">6–15 ex</td><td>646 listing</td></tr>
+          <tr><td><b>Omen of the Blessed</b></td><td class="num">1c–50 ex (ส่วนมาก 20–40 ex)</td><td>382 listing</td></tr>
+          <tr><td><b>Omen of Sanctification</b></td><td class="num">5–10c (บาง 50 ex)</td><td>124 listing</td></tr>
+          <tr><td><b>Omen of Light</b></td><td class="num">2c–2 div</td><td>Abyss</td></tr>
+          <tr><td><b>Omen of Abyssal Echoes</b></td><td class="num">2c–1 div</td><td>Abyss · 392 listing</td></tr>
+          <tr><td><b>Omen of Sinistral / Dextral Necromancy</b></td><td class="num">1–5 ex</td><td>Abyss · 816 / 930 listing</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small muted" style="margin:6px 0 0">Omen ส่วนใหญ่ราคาไม่แรง (หลัก c–ไม่กี่ div) — เงินก้อนจริงของ Ritual/Abyss มาจาก <b>raw currency (Divine/Chaos), unique, tablet ที่ขายได้, Rite of the Nameless</b> มากกว่า · ราคา 23 ธ.ค. 2026 ~12:00–12:30 น.</p>
+    </div>
+  </section>
+
+  <!-- ===================== RITUAL ===================== -->
+  <section id="ritual">
+    <h2><span class="bar"></span>🔮 Ritual — ~30 div/hr (เริ่มง่ายสุด · ไม่ต้องเปลี่ยนแหวน)</h2>
+    <div class="panel">
+      <div class="split">
+        <div>
+          <h3 style="margin-top:0">Atlas Ritual — ลำดับโหนดที่ควรเก็บ</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>Reborn in Shadow</b></td><td>monster rarity สูงขึ้น → reward ดีขึ้น</td></tr>
+              <tr><td><b>Bring Forth the Unseen</b></td><td>15% chance altar อยู่บน Summoning Circle → บอสเพิ่ม</td></tr>
+              <tr><td><b>Royal Tithe</b></td><td>tribute → Audience with the King เร็วขึ้น</td></tr>
+              <tr><td><b>Hour of the Nameless</b></td><td><b>Rite of the Nameless มี chance award rare Uniques (เช่น Mageblood!)</b></td></tr>
+              <tr><td><b>Ongoing Chants</b></td><td>Rite of the Nameless lasts +1 map</td></tr>
+              <tr><td><b>Umbral Gathering</b></td><td>Rite map options +20% chance have additional modifier</td></tr>
+              <tr><td><b>Tempting Offers</b></td><td><b>reroll Favours an additional time</b></td></tr>
+              <tr><td><b>Traveller's Woe</b></td><td>เลือก downside ของ Ritual เอง</td></tr>
+              <tr><td><b>Spreading Darkness</b></td><td>Unique items 50% chance เป็น type ตาม Ritual → <b>Tainted = Belts, Charms, Flasks</b> (ลุ้น HH/MB!)</td></tr>
+              <tr><td><b>Mysterious Rites</b></td><td>8% chance Queen's Ritual → Idol of the Sycophant / Martyr / Pharisee</td></tr>
+              <tr><td><b>From the Mists</b></td><td>Rituals มี Wildwood Monsters เพิ่ม</td></tr>
+              <tr><td><b>Invigorated Sacrifices</b></td><td>เลือก bonus: Ritual Altars offer 10% increased number of Favours / Tempting Offers reroll เพิ่ม</td></tr>
+            </tbody>
+          </table>
+          <p class="small muted" style="margin:6px 0 0">quest ปลดล็อก: ไป Caer Tarth → คุย Aoife → ทำ Legacy of the Maji → Audience with the King → Crux of Nothingness → kill King in the Mists → Effigy → Rite of the Nameless → The Bodach</p>
+        </div>
+        <div>
+          <h3 style="margin-top:0">วิธีรัน + จัด Tribute</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>Tablet</b></td><td>Ritual Tablet มี <b>reroll Favours +1</b> (3 div) หรือ cheap <b>omen chance 30%+</b> (3–5c) · combo reroll+random modifier 4–7 div (jackpot)</td></tr>
+              <tr><td><b>Waystone</b></td><td>T15 6-mod corrupt (waystone drop 100%+ / eff 29%+ = 1 alch–2 ex)</td></tr>
+              <tr><td><b>Tribute rule</b></td><td><b>วิธีใช้:</b> เลือกของถูก/ไม่ต้องใช้ก่อน · <b>defer</b> ของแพง (จ่ายน้อยลงแล้วไปโผล่ราคาถูกลง) · <b>reroll</b> ดูหน้าเพิ่ม · เก็บ tribute ≥1000–1500 ไว้ defer ของหายาก</td></tr>
+              <tr><td><b>ท้าย ritual</b></td><td>เหลือ tribute → offer ให้ King → Audience with the King → เปิด Rite of the Nameless (Hour of the Nameless → rare unique chance) · Tainted → ลุ้น belts</td></tr>
+              <tr><td><b>ของที่ขาย</b></td><td>Omens (Annulment/Erasure 10c–1 div, Whittling 5c–3 div), Ritual Tablet (reroll 3 div, combo 4–7 div), Rite unique/currency, raw Divines</td></tr>
+              <tr><td><b>ทำไมเหมาะกับบิลด์</b></td><td>139% ms + Eviscerate 1.36M เคลียร์ altar ไว · ไม่ต้องมี chaos cap · เปลี่ยนแหวน/ดาบทีหลังได้ ·  nakalista ~30 div/hr (FGKorbyn)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABYSS ===================== -->
+  <section id="abyss">
+    <h2><span class="bar"></span>🌀 Abyss Ulaman — 20–30+ div/hr (ตัวพิมพ์เงินจริงหลัง HH + chaos 75)</h2>
+    <div class="panel">
+      <div class="callout">
+        <b>ต้องมีก่อน:</b> <b>chaos res 75</b> (2× Amethyst Ring 4–20 div — Abyss monster มี chaos dmg) · แนะนำ <b>HH</b> (297–305 div) + item rarity ~100% · ถ้า chaos 0% ตอนนี้อย่าเพิ่งไป 200% Deli Abyss
+      </div>
+      <div class="split" style="margin-top:10px">
+        <div>
+          <h3 style="margin-top:0">Atlas / Master / Tree</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>Master</b></td><td><b>Hilda</b> — <b>Ancient Inscriptions</b> (+8% increased effect of Explicit Modifiers on Tablets ต่อ 1 ประเภท → 4 ประเภท = 32%) · <b>Breeding Season</b> (+15% Rare Monsters · rare 25% chance มี Monster Modifiers)</td></tr>
+              <tr><td><b>Atlas History</b></td><td><b>History of the Ezomytes</b> (Grass) · <b>History of the Vaal</b> (Forest) · <b>History of the Faridun</b> (Desert) — เพิ่ม bonus ตลอด · <b>History of the Precursors</b> (Cartography) → City Biome ใส่ tablet ได้ 4 ใบ (แต่ explicit effect −25%)</td></tr>
+              <tr><td><b>Abyss tree</b></td><td><b>Vile Treasures</b> ("Omens") + <b>Balance of Power</b> ("Ulaman") — สลับ faction เป็น Ulaman (rare ใน Abyssal Depths มีโอกาส drop omen หลายใบ)</td></tr>
+              <tr><td><b>Biome</b></td><td><b>City</b> (4 tablets) · อย่าใช้ tablet ชนิดซ้ำ (Hilda ลด effect 8% ต่อ duplicate)</td></tr>
+              <tr><td><b>Waystone</b></td><td>T15 6-mod corrupt · Monster Effectiveness 29%+ (regex <code>"r ef.*(2[9-9]|[3-9].|\d..)%"</code>) · 200% Deli ใช้ Monster Rarity สูง</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Tablet set + ของที่ต้องซื้อ</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>non-200% Deli</b><br><span class="small muted">เริ่มง่าย</span></td><td><b>1× Unforeseen Consequences</b> (13–16c · 15 additional Abysses) + <b>1× Abyss Tablet</b> (25c–1 div · Abyssal Depths chance 20%+ + rare monsters 10%+) + <b>2× tablet คนละชนิด</b> (ห้ามซ้ำ + ห้าม Abyss เพิ่ม) · ทุกใบต้องมี <b>"Map is inhabited by 1 additional Rogue Exile"</b> · ideal: Monsters Effectiveness · Monster Rarity · Rarity of Items · increased number of Rare Monsters · Map has 1 additional random Modifier</td></tr>
+              <tr><td><b>200% Deli</b><br><span class="small muted">แรงสุด</span></td><td><b>1× Unforeseen Consequences</b> + <b>3× tablet คนละชนิด</b> (ideal Breach/Expedition/Irradiated) · ทุกใบต้องมี <b>"Map has 1 additional random Modifier"</b> + ideal Effectiveness/Rarity/Rare Monsters · Waystone T15 Monster Rarity สูง · spread <b>Grand Mirror fog</b> ให้ Delirium ถึง 200% ก่อนวิ่ง</td></tr>
+              <tr><td><b>ต้นทุน/แมป</b></td><td>Unforeseen ~15c + Abyss ~25c–1 div + tablet อื่น 1–10c + waystone ถูก → ~0.3–1.5 div/แมป (200% Deli แพงขึ้นตาม tablet/waystone)</td></tr>
+              <tr><td><b>ของดรอป</b></td><td>raw currency: Divine · Chaos · Annulment · rare Perfect Chaos/Perfect Exalted/Greater Chaos · <b>Omens</b> (Light 1–2 div · Abyssal Echoes 2c–1 div · Necromancy 1–5 ex) · Abyss Tablet · rare Ulaman drops</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TABLET ===================== -->
+  <section id="tablet">
+    <h2><span class="bar"></span>🔷 Irradiated Tablet Farm — low budget · เก็บเงินจาก tablet + currency</h2>
+    <div class="panel">
+      <div class="split">
+        <div>
+          <h3 style="margin-top:0">Atlas / Master / Biomes</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>Master</b></td><td><b>Jado</b> — <b>Partial Translations</b> (random 0–40% increased effect of Explicit Modifiers on Tablets) · <b>Unexpected Missions</b> (Corrupted Waystones open Maps +1 additional random Modifier + random Map area)</td></tr>
+              <tr><td><b>Atlas multi-choice</b></td><td><b>Mountain Mastery</b> (+50% Quantity of Tablets found) · <b>Nemesis Rising</b> (+25% Effectiveness of Rare Monsters) · <b>The Journey Ahead</b> (+25% Effectiveness of Monsters)</td></tr>
+              <tr><td><b>League tree</b></td><td><b>Expedition → Cultivate the Sea</b> (Ocean/Island นับเป็น Mountain → +50% tablet ทุก Ocean map) · เปิด Breach/Ritual/Abyss/Delirium/Temple tree ตามที่เก็บ tablet</td></tr>
+              <tr><td><b>Biome</b></td><td><b>Ocean</b> (มุมขวาล่าง) หรือ Mountain · เลี่ยง Grand Expedition map ใน Ocean (ไม่มี mechanic)</td></tr>
+              <tr><td><b>Waystone</b></td><td>T15 rare 6-mod + Vaal corrupt · Waystone Drop Chance 100%+ · Monster Effectiveness 29%+ (ซื้อ 1 alch–2 ex)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Tablet 3 ใบ + Craft/Sell</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>Irradiated ×3</b></td><td>ทุกใบ: 30–40% increased Quantity of Waystones found in Map + Monsters have 10–15% increased Effectiveness · ideal: Map has +1–2 additional random Modifier · increased number of Rare Monsters · Monster Rarity 15%+ · Rarity of Items 8%+</td></tr>
+              <tr><td><b>ราคา</b></td><td>2–3c (10,000 listing · 1–2 uses) · +random modifier 85c–2 div (297 listing) · ต้นทุน/แมป ~5–9c</td></tr>
+              <tr><td><b>Craft</b></td><td>Transmute + Augment (magic 2 mod) → ตัวเสีย Alchemy (reroll + add 2) → เสีย 3 ใบ Reforging Bench = rare 4 mod · ตัวดี Regal/Exalt</td></tr>
+              <tr><td><b>ขายแพง</b></td><td>Ritual: reroll +1–3 / omen chance (3–7 div) · Breach: +2 rare when stabilised / hiveblood / wombgift · Abyss: depths / 4 abysses · Deli: splinter stack / mirrors · Expedition: Verisium remnants / boss · Temple: crystal / beacon unique</td></tr>
+              <tr><td><b>จุดดรอป</b></td><td>Ritual (monster บน altar) · Breach (Unstable Breach / Ailith's Hive) · Delirium (deli monster/fog) · Temple (Vaal Beacon) · Abyss (Abyss monster) · Expedition (unearthed)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BREACH ===================== -->
+  <section id="breach">
+    <h2><span class="bar"></span>⚡ Breach Rare / Gold Farming — 100–300 div/day claim</h2>
+    <div class="panel">
+      <div class="split">
+        <div>
+          <h3 style="margin-top:0">Breach Gold (gold 250–600k/map)</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>Atlas</b></td><td>Water Mastery (+60% Gold found) · Nemesis Rising + The Journey Ahead (+50% Effectiveness) · Matriarch's Power (+15% Effectiveness of Explicit Modifiers on Tablets) · Breach tree: <b>Shape the Chains</b> (+30% Effectiveness of Rare Breach Monsters)</td></tr>
+              <tr><td><b>Master</b></td><td>Jado — Unexpected Missions (เพิ่ม map modifier = gold) · Partial Translations (scale Explicit mods on tablets)</td></tr>
+              <tr><td><b>Tablet</b></td><td><b>Wraeclast Besieged</b> unique tablet (Unstable Breaches spawn 5 additional Rare Monsters when stabilised) + <b>2× Breach Tablet</b> ที่มี <b>25–35% increased Gold found in Map</b> (luxury: Effectiveness / Rare Breach effectiveness / Monster Rarity / Rare Monsters)</td></tr>
+              <tr><td><b>Biome</b></td><td>Ocean (Expedition: Cultivate the Sea → counted as Water) · Water Biome</td></tr>
+              <tr><td><b>ผล</b></td><td>gold 250–350k/map (gear ปกติ) · 400–600k (Atziri's Splendour + Soul Core of Azcapa ×6 / gloves +runes) · ดรอป Breach Splinter · Lavish/Ornate/Banded/Signet Wombgift · Breach Tablet · Exalted · Chaos · rare Divines</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Breach Rare Monster (raw div/currency)</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>Setup</b></td><td>Breach Tablet (Effectiveness of Rare Breach Monsters 20%+ · increased Rare Monsters 10%+ → 1–2c) + Atlas Effectiveness/Monster Rarity · Jado Ocean/Water · สาย AoE เร็ว</td></tr>
+              <tr><td><b>ของดรอป</b></td><td>Divine Orb · Chaos · Annulment · Breach Tablet · Wombgifts · Splinter · rare Perfect/Greater currency</td></tr>
+              <tr><td><b>ทำไมเหมาะ</b></td><td>บิลด์ 1.36M + 139% ms เคลียร์ไวมาก · ต้นทุน tablet ถูก (1–2c) · จุดอ่อน chaos 0% (Breach มี chaos-like hits) — ระวังก่อนใส่ 2× Amethyst</td></tr>
+              <tr><td><b>คำเตือน</b></td><td>gold ไม่ใช่ divine — gold ใช้กับ progression/respec; ถ้าเป้าหมายคือขายเป็น div ให้เน้น <b>Breach Rare</b> + raw drops ไม่ใช่ Gold version</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPEDITION ===================== -->
+  <section id="expedition">
+    <h2><span class="bar"></span>🧭 Grand Expedition — S-tier (ทำหลัง HH)</h2>
+    <div class="panel">
+      <div class="split">
+        <div>
+          <h3 style="margin-top:0">ทำอะไร</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>Grand Expeditions</b></td><td>แผนที่ขอบหยัก (Tier ≥6) · มี Mysterious Chests → drop currency ก้อนโต (randomized reward)</td></tr>
+              <tr><td><b>Logbooks</b></td><td>ดรอปจาก Remnants/Runic markers · เอาไปเปิด expedition เพิ่ม · มี Saga (ขอบแดง) เพิ่มรางวัล · turn-in currency (ได้ถึง 10 divines ต่อครั้ง)</td></tr>
+              <tr><td><b>Verisium</b></td><td>ใช้ Runeforging/Alloys/ reforging uniques/สร้าง Legacy runes (ขายได้)</td></tr>
+              <tr><td><b>Boss</b></td><td>Dangerous Boss ตาม Ocean · Pinnacle Expedition · ต้องมีบิลด์แรงพอ</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 style="margin-top:0">ข้อดี/ข้อเสีย</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>ข้อดี</b></td><td>เพดานรายได้สูงสุด (มี claim 1,000+ div · Mageblood in 24h) · ใช้ได้หลายงบ</td></tr>
+              <tr><td><b>ข้อเสีย</b></td><td>learning curve สูง · ต้องมี atlas/questline ผ่าน · ใช้เวลาต่อแมป · ต้องมี single target</td></tr>
+              <tr><td><b>เมื่อไหร่ทำ</b></td><td>หลัง HH + chaos 75 + เข้าใจ mechanic แล้ว</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BOSS / CITADEL / SEKHEMAS ===================== -->
+  <section id="boss">
+    <h2><span class="bar"></span>👑 Boss rush / Citadel / Trial of Sekhemas — สายบอส</h2>
+    <div class="panel">
+      <div class="split">
+        <div>
+          <h3 style="margin-top:0">Heart of the Well / Citadel</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>รายได้</b></td><td><b>40+ div/hr</b> (Heart of the Well boss rush) · <b>20+ div/hr</b> low-budget boss rush · Citadel Hunting S-tier</td></tr>
+              <tr><td><b>Citadel</b></td><td>หา Citadel ใน Atlas (Towers reveal) · ฆ่า boss Doryani/Count Geonor/Jamanra ตาม biome · fragments ใช้เพิ่ม Atlas points/ขาย · waystone T15 Drop Chance สูง + Tablet mod "Map has 1 additional random Modifier"</td></tr>
+              <tr><td><b>ต้องมี</b></td><td>single-target dps ดี · รู้ mechanic บอส · keys/atlas</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Trial of Sekhemas</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>กำไรหลัก</b></td><td>Jewels · Relics · currency จาก chest ท้าย floor</td></tr>
+              <tr><td><b>ต้องมี</b></td><td>Relic set · <b>Honour Resistance 75% รวม</b> · 4 floors & bosses</td></tr>
+              <tr><td><b>สาย farm</b></td><td>Relic ที่เพิ่ม quantity of Relics / bosses take inc damage · unique relic ทำ challenge reward</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLAN ===================== -->
+  <section id="plan">
+    <h2><span class="bar"></span>⏱️ แผน sprint ฉบับจ้วด + Checklist</h2>
+    <div class="panel">
+      <div class="split">
+        <div>
+          <h3 style="margin-top:0">Sprint (4–5 ชม.)</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>0</b></td><td>ขาย Legacy (~95–100 div) → เงินสด ~195–200 div · เป้า HH 297–305 → ขาด ~100–110</td></tr>
+              <tr><td><b>1</b></td><td>5 นาที: Greater Mind Rune (~1 ex) + Clarity I (~1 ex) · เก็บ 2 แต้ม Int node (+16) · ascendancy ฟรี: Set1 Conviction + Defensive Styles → Attack Speed (~+14% DPS)</td></tr>
+              <tr><td><b>2</b></td><td>เลือก Ritual (30/hr ≈ 3.5–4 ชม.) หรือ Abyss non-200% Deli (20–30+/hr ≈ 4–5 ชม. · ต้องซื้อ 2× Amethyst 4–20 div + Hilda/Abyss tree) · ถ้ามี key/บอสคลิลเลอร์ → boss rush 40+/hr ≈ 2.5–3 ชม.</td></tr>
+              <tr><td><b>3</b></td><td>ฟาร์มถึง ~105 div (หยุดที่ ~300+) → ซื้อ <b>HH 2+ charm · Str/Dex≥15 · Life≥55 (297–305)</b></td></tr>
+              <tr><td><b>4</b></td><td>หลัง HH: 200% Deli Abyss Ulaman / Breach Rare / Grand Expedition ต่อยอด</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Checklist &amp; ข้อห้าม</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><b>ห้ามซื้อตอนนี้</b></td><td>Kalandra 54–58 div · ดาบ 780+ 30–35 div · Atalui 40 div · Emergent 29–30 div · Kalandra · 2× Amethyst (ยกเว้นไป Abyss) · ของฟุ่มเฟือยทุกอย่าง</td></tr>
+              <tr><td><b>chaos 0%</b></td><td>ก่อน Abyss/200% Deli ต้องมี 2× Amethyst → chaos 75 (Ring1 chaos 28–29 fire 40+ cold 24+ · Ring2 chaos 28–29 light 32+ regen 60–70%) · ใส่ Amethyst ไว้ Ring1 (ซ้าย) ให้ +17% จาก Soul Twine</td></tr>
+              <tr><td><b>Str 175 vs req 171</b></td><td>ห้ามถอด Vaal Artefacts / Str node / Remorseless</td></tr>
+              <tr><td><b>มานา</b></td><td>Greater Mind Rune ใน Woe Barb (แทน Greater Iron 1 ตัว) + Clarity I</td></tr>
+              <tr><td><b>ของที่ขายคืน</b></td><td>Soul Twine หลัง HH · Soul Twine ยังให้ 17% left ring + 156 life + 35 fire + 14 Str/Int + 2 charms</td></tr>
+              <tr><td><b>ราคา</b></td><td>ทั้งหมด approx 23 ธ.ค. 2026 · ตรวจใน trade/หน้าเว็บก่อนซื้อ · Tablet check uses remaining</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SOURCES ===================== -->
+  <section id="sources">
+    <h2><span class="bar"></span>📚 ที่มา + ลิงก์ที่เกี่ยวข้อง</h2>
+    <div class="panel">
+      <div class="links">
+        <a href="index.html">← กลับหน้าสรุปบิลด์ (Lv91 · แผน HH · เครื่องคิดเลข)</a>
+        <a href="index.html#farm">ฟาร์มย่อ + ลิงก์ซื้อบนหน้าหลัก</a>
+        <a href="index.html#calc">🧮 เครื่องคิดเลข (preset HH / Legacy)</a>
+      </div>
+      <p class="small muted" style="margin:8px 0 0">Sources: Maxroll — Endgame Farming Tier List (17 ธ.ค. 2026) · Tablet Farming Strategy (22 ธ.ค.) · Abyss Omen/Currency Farming (19 ธ.ค.) · Breach Gold Farming (17 ธ.ค.) · Ritual Resources · Expedition Resources · Citadel Farming · Trial of Sekhemas Resources · poebuilds.cc Farming Guides tracker (23 ธ.ค. 2026: 85 guides) · ราคา trade2 (securable) 23 ธ.ค. 2026 ~10:45–12:30 น. · บิลด์/โปรไฟล์ poe.ninja snapshot 23 ธ.ค. 07:09 (model/40 Lv91) · ตัวเลข div/hr เป็น claim ของครีเอเตอร์ ไม่การันตี</p>
+      <p class="small muted" style="margin:6px 0 0">อัปเดต: 23 ธ.ค. 2026 · หน้าเว็บ static ไม่มี dependency ภายนอก · ไม่มี backend</p>
+    </div>
+  </section>
+</div>
+
+<script>/* static */</script>
+</div>
+</body>
+</html>
