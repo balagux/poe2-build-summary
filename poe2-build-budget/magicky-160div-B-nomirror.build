@@ -1,0 +1,706 @@
+{
+  "name": "MagickyDuelist 160div - Variant B (No-Mirror)",
+  "ascendancy": "Duelist2",
+  "author": "PoE2 Budget Lab (MagickyDuelist 160-div plan)",
+  "description": "[MagickyDuelist 160-div plan - Variant B: No-Mirror / two minion rings] Knight Lv.96 | Same as Variant A but uses Miracle Twirl + Morbid Gyre Gold Rings instead of Kalandra's Touch. Squire gear: Glyph Needle + Hexed Blade, Crown of Eyes, Irongrasp, Loath Caress, Eagle Spark. Snapshot 24 Dec 2026.",
+  "passives": [
+    {
+      "id": "attributes107"
+    },
+    {
+      "id": "companions66"
+    },
+    {
+      "id": "dexterity51"
+    },
+    {
+      "id": "strength81"
+    },
+    {
+      "id": "companions64"
+    },
+    {
+      "id": "AscendancyDuelist2Small6"
+    },
+    {
+      "id": "banners10"
+    },
+    {
+      "id": "attack_speed22"
+    },
+    {
+      "id": "companions54"
+    },
+    {
+      "id": "banners8"
+    },
+    {
+      "id": "armour47"
+    },
+    {
+      "id": "dexterity26"
+    },
+    {
+      "id": "QuestFlagRewardPassiveTattoo3"
+    },
+    {
+      "id": "attributes7"
+    },
+    {
+      "id": "duelist_minions11"
+    },
+    {
+      "id": "QuestFlagRewardPassiveNavaliCorpseActivated"
+    },
+    {
+      "id": "attack_speed24"
+    },
+    {
+      "id": "slowed_enemies1"
+    },
+    {
+      "id": "armour46"
+    },
+    {
+      "id": "dexterity12_"
+    },
+    {
+      "id": "azmerianimals58"
+    },
+    {
+      "id": "companions60"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSpiritDraught2Used"
+    },
+    {
+      "id": "AscendancyDuelist2Small3"
+    },
+    {
+      "id": "minion_offence30_"
+    },
+    {
+      "id": "strength87"
+    },
+    {
+      "id": "dexterity33"
+    },
+    {
+      "id": "QuestFlagRewardPassiveManorGargoyleUsed"
+    },
+    {
+      "id": "dexterity75"
+    },
+    {
+      "id": "armour49"
+    },
+    {
+      "id": "dexterity64"
+    },
+    {
+      "id": "AscendancyDuelist2Small2"
+    },
+    {
+      "id": "companions41"
+    },
+    {
+      "id": "jewel_slot1984"
+    },
+    {
+      "id": "banners16"
+    },
+    {
+      "id": "attributes37"
+    },
+    {
+      "id": "all_attributes3"
+    },
+    {
+      "id": "attributes85"
+    },
+    {
+      "id": "QuestFlagRewardPassiveMedallion"
+    },
+    {
+      "id": "jewel_slot1987"
+    },
+    {
+      "id": "armour_and_evasion21"
+    },
+    {
+      "id": "slowed_enemies9"
+    },
+    {
+      "id": "dexterity82_"
+    },
+    {
+      "id": "dexterity81"
+    },
+    {
+      "id": "attributes19"
+    },
+    {
+      "id": "dexterity85_"
+    },
+    {
+      "id": "dexterity66"
+    },
+    {
+      "id": "minion_offence31"
+    },
+    {
+      "id": "companions14"
+    },
+    {
+      "id": "attributes36"
+    },
+    {
+      "id": "attributes10"
+    },
+    {
+      "id": "companions58"
+    },
+    {
+      "id": "strength85"
+    },
+    {
+      "id": "companions62__"
+    },
+    {
+      "id": "jewel_slot1964"
+    },
+    {
+      "id": "passive_keystone_iron_reflexes_"
+    },
+    {
+      "id": "strength43"
+    },
+    {
+      "id": "armour_and_evasion22"
+    },
+    {
+      "id": "armour48"
+    },
+    {
+      "id": "AscendancyDuelist2Small1_"
+    },
+    {
+      "id": "attributes9"
+    },
+    {
+      "id": "QuestFlagRewardPassiveTattoo1_"
+    },
+    {
+      "id": "duelist_minions1"
+    },
+    {
+      "id": "companions7"
+    },
+    {
+      "id": "minion_offence33_"
+    },
+    {
+      "id": "companions65"
+    },
+    {
+      "id": "attributes100_"
+    },
+    {
+      "id": "passive_keystone_emergency_aid"
+    },
+    {
+      "id": "dexterity55"
+    },
+    {
+      "id": "attributes20-"
+    },
+    {
+      "id": "attributes101"
+    },
+    {
+      "id": "QuestFlagRewardPassiveCroneDropUsed"
+    },
+    {
+      "id": "azmerianimals57"
+    },
+    {
+      "id": "slowed_enemies7"
+    },
+    {
+      "id": "AscendancyDuelist2Notable6"
+    },
+    {
+      "id": "dexterity80"
+    },
+    {
+      "id": "slowed_enemies2"
+    },
+    {
+      "id": "AscendancyDuelist2Start"
+    },
+    {
+      "id": "companions10"
+    },
+    {
+      "id": "jewel_slot1959"
+    },
+    {
+      "id": "azmerianimals59"
+    },
+    {
+      "id": "dexterity65_"
+    },
+    {
+      "id": "all_attributes14"
+    },
+    {
+      "id": "dexterity27"
+    },
+    {
+      "id": "all_attributes1"
+    },
+    {
+      "id": "companions69"
+    },
+    {
+      "id": "all_attributes2"
+    },
+    {
+      "id": "all_attributes9"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSpiritDraught1Used"
+    },
+    {
+      "id": "companions16"
+    },
+    {
+      "id": "companions52"
+    },
+    {
+      "id": "banners3"
+    },
+    {
+      "id": "dexterity52"
+    },
+    {
+      "id": "QuestFlagRewardPassiveWaterWheelVial-TitansHeadUsed"
+    },
+    {
+      "id": "attributes67"
+    },
+    {
+      "id": "azmerianimals60_"
+    },
+    {
+      "id": "dexterity50"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSoulCoreConsumableUsed"
+    },
+    {
+      "id": "attack_speed9"
+    },
+    {
+      "id": "attributes103"
+    },
+    {
+      "id": "QuestFlagRewardPassiveKinarhaShrineActivated"
+    },
+    {
+      "id": "duelist597"
+    },
+    {
+      "id": "dexterity76"
+    },
+    {
+      "id": "evasion38_"
+    },
+    {
+      "id": "strength71"
+    },
+    {
+      "id": "AscendancyDuelist2Notable1"
+    },
+    {
+      "id": "AscendancyDuelist2Notable9"
+    },
+    {
+      "id": "dexterity79"
+    },
+    {
+      "id": "companions51"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSnakeLadyPotion_"
+    },
+    {
+      "id": "strength83"
+    },
+    {
+      "id": "strength82"
+    },
+    {
+      "id": "dexterity54"
+    },
+    {
+      "id": "QuestFlagRewardPassiveGemcrustSkullUsed"
+    },
+    {
+      "id": "dexterity77"
+    },
+    {
+      "id": "all_attributes6"
+    },
+    {
+      "id": "attributes8_"
+    },
+    {
+      "id": "duelist_minions8"
+    },
+    {
+      "id": "dexterity28"
+    },
+    {
+      "id": "projectiles18"
+    },
+    {
+      "id": "AscendancyDuelist2Notable10_"
+    },
+    {
+      "id": "QuestFlagRewardPassiveTattoo2"
+    },
+    {
+      "id": "QuestFlagRewardPassiveAct4Totem"
+    },
+    {
+      "id": "companions63"
+    },
+    {
+      "id": "attributes6"
+    },
+    {
+      "id": "jewel_slot1981"
+    },
+    {
+      "id": "companions67"
+    },
+    {
+      "id": "companions17"
+    },
+    {
+      "id": "strength84"
+    },
+    {
+      "id": "QuestFlagRewardPassiveJusticeScaleActive"
+    },
+    {
+      "id": "companions61"
+    },
+    {
+      "id": "banners2"
+    },
+    {
+      "id": "cooldowns20",
+      "weapon_set": 1
+    },
+    {
+      "id": "cooldowns2",
+      "weapon_set": 1
+    },
+    {
+      "id": "buckler12",
+      "weapon_set": 1
+    },
+    {
+      "id": "buckler11",
+      "weapon_set": 1
+    },
+    {
+      "id": "buckler9",
+      "weapon_set": 1
+    },
+    {
+      "id": "deflect20",
+      "weapon_set": 1
+    },
+    {
+      "id": "deflect22",
+      "weapon_set": 1
+    },
+    {
+      "id": "buckler7",
+      "weapon_set": 1
+    },
+    {
+      "id": "deflect17",
+      "weapon_set": 1
+    },
+    {
+      "id": "deflect21",
+      "weapon_set": 1
+    },
+    {
+      "id": "elemental34",
+      "weapon_set": 1
+    },
+    {
+      "id": "duelist_mercenary_notable2",
+      "weapon_set": 1
+    },
+    {
+      "id": "companions59",
+      "weapon_set": 1
+    },
+    {
+      "id": "cooldowns1",
+      "weapon_set": 1
+    },
+    {
+      "id": "cooldowns18",
+      "weapon_set": 2
+    },
+    {
+      "id": "block6",
+      "weapon_set": 2
+    },
+    {
+      "id": "block10",
+      "weapon_set": 2
+    },
+    {
+      "id": "cooldowns19",
+      "weapon_set": 2
+    },
+    {
+      "id": "block22",
+      "weapon_set": 2
+    },
+    {
+      "id": "companions5",
+      "weapon_set": 2
+    },
+    {
+      "id": "block21",
+      "weapon_set": 2
+    },
+    {
+      "id": "companions6",
+      "weapon_set": 2
+    },
+    {
+      "id": "companions27",
+      "weapon_set": 2
+    },
+    {
+      "id": "cooldowns13",
+      "weapon_set": 2
+    },
+    {
+      "id": "block11",
+      "weapon_set": 2
+    },
+    {
+      "id": "companions12",
+      "weapon_set": 2
+    },
+    {
+      "id": "block16",
+      "weapon_set": 2
+    },
+    {
+      "id": "companions25",
+      "weapon_set": 2
+    }
+  ],
+  "skills": [
+    {
+      "id": "Metadata/Items/Gems/SkillGemAscendancySquireCompanion",
+      "additional_text": "Level 20",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemCloseCombatTwo",
+        "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+        "Metadata/Items/Gem/SupportGemVoranasSiege"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemCulturalBannerKalguur",
+      "additional_text": "Level 20",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemInspirationTwo",
+        "Metadata/Items/Gems/SupportGemBrutalityTwo",
+        "Metadata/Items/Gems/SupportGemCloseCombat",
+        "Metadata/Items/Gem/SupportGemRearmTwo"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemEnduringLegacyReservation",
+      "additional_text": "Level 20",
+      "support_skills": [
+        "Metadata/Items/Gem/SupportGemExpanse",
+        "Metadata/Items/Gem/SupportGemUhtredsOmen"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemHolyflameLink",
+      "additional_text": "Level 18",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemArcaneTempoTwo",
+        "Metadata/Items/Gems/SupportGemInspirationTwo",
+        "Metadata/Items/Gems/SupportGemFireMastery",
+        "Metadata/Items/Gems/SupportGemPersistenceTwo"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+      "additional_text": "Level 17"
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemShieldBlock",
+      "additional_text": "Level 20"
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemFrostBomb",
+      "additional_text": "Level 19, 20% Quality",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemVitality",
+        "Metadata/Items/Gem/SupportGemStripAway",
+        "Metadata/Items/Gems/SupportGemIngenuityTwo"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemBlasphemy",
+      "additional_text": "Level 19, 20% Quality",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+        "Metadata/Items/Gems/SupportGemHeightenedCurse",
+        "Metadata/Items/Gem/SupportGemRitualisticCurse",
+        "Metadata/Items/Gems/SupportGemColdMastery"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemEngage",
+      "additional_text": "Level 18, 20% Quality",
+      "support_skills": [
+        "Metadata/Items/Gem/SupportGemStripAway",
+        "Metadata/Items/Gem/SupportGemPunchThrough",
+        "Metadata/Items/Gem/SupportGemAncestralCallTwo",
+        "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+        "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemTornado",
+      "additional_text": "Level 19, 20% Quality",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemEncumbrance",
+        "Metadata/Items/Gem/SupportGemSwiftAfflictionTwo",
+        "Metadata/Items/Gem/SupportGemDeliberation",
+        "Metadata/Items/Gems/SupportGemMobility",
+        "Metadata/Items/Gems/SupportGemInspirationTwo"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemOverwhelmingPresence",
+      "additional_text": "Level 20, 20% Quality",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemVitalityTwo"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword",
+      "additional_text": "Level 20"
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemParrySword",
+      "additional_text": "Level 20"
+    }
+  ],
+  "inventory_slots": [
+    {
+      "inventory_id": "Weapon1",
+      "slot_x": 0,
+      "additional_text": "<rgb(175,96,37)>{<b>{Greentusk}}\n<rgb(160,160,160)>{Sanctuary Sword}\n<rgb(160,160,160)>{Quality: 0}\n<rgb(136,136,255)>{<italic>{Rune: Soul Core of Azcapa}}\n<rgb(136,136,255)>{<italic>{Rune: Soul Core of Azcapa}}\n<rgb(136,136,255)>{<italic>{+30 to Spirit}}\n<rgb(136,136,255)>{<italic>{Parried lasts for an additional +2 seconds}}\nAdds 12 to 16 Physical Damage\n(10-15)% increased Attack Speed\n+(10-20) to Dexterity\nEngage applies Parried on Hit while in Off-hand\nHits do not remove the Parried Debuff while in your Main Hand\nAll Hits count as Consuming the Parried Debuff while in your Main Hand\nCorrupted"
+    },
+    {
+      "inventory_id": "Offhand1",
+      "slot_x": 0,
+      "additional_text": "<rgb(175,96,37)>{<b>{Greentusk}}\n<rgb(160,160,160)>{Sanctuary Sword}\n<rgb(160,160,160)>{Quality: 20}\n<rgb(136,136,255)>{<italic>{Rune: Soul Core of Azcapa}}\n<rgb(136,136,255)>{<italic>{Rune: Soul Core of Azcapa}}\n<rgb(136,136,255)>{<italic>{+30 to Spirit}}\n<rgb(136,136,255)>{<italic>{Parried lasts for an additional +2 seconds}}\nAdds 9 to 20 Physical Damage\n(10-15)% increased Attack Speed\n+(10-20) to Dexterity\nEngage applies Parried on Hit while in Off-hand\nHits do not remove the Parried Debuff while in your Main Hand\nAll Hits count as Consuming the Parried Debuff while in your Main Hand\nCorrupted"
+    },
+    {
+      "inventory_id": "Weapon2",
+      "slot_x": 0,
+      "additional_text": "<rgb(255,255,119)>{<b>{Rapture Ram}}\n<rgb(160,160,160)>{Rattling Sceptre}\n<rgb(160,160,160)>{Spirit: 169 · Quality: 0}\n<rgb(136,136,255)>{<italic>{Rune: Idol of the Martyr}}\n<rgb(136,136,255)>{<italic>{Bonded: Allies in your Presence Regenerate 3% of your Maximum Life per second}}\n<rgb(136,136,255)>{<italic>{Bonded: 25% reduced Life Regeneration rate}}\n<rgb(136,136,255)>{<italic>{40% reduced Presence Area of Effect}}\n<rgb(136,136,255)>{<italic>{Aura Skills have 25% increased Magnitudes}}\n<rgb(136,136,255)>{<italic>{Grants Skill: Level 17 Skeletal Warrior Minion}}\n69% increased Spirit\n+20 to maximum Mana\nAllies in your Presence deal 85% increased Damage\nAllies in your Presence have +16% to all Elemental Resistances\nAllies in your Presence Regenerate 28.5 Life per second\n58% increased Presence Area of Effect"
+    },
+    {
+      "inventory_id": "Offhand2",
+      "slot_x": 0,
+      "additional_text": "<rgb(175,96,37)>{<b>{Svalinn}}\n<rgb(160,160,160)>{Crucible Tower Shield}\n<rgb(160,160,160)>{Armour: 639 · Runic Ward: 118 · Quality: 20}\n<rgb(136,136,255)>{<italic>{Rune: Ox Idol}}\n<rgb(136,136,255)>{<italic>{Rune: Ox Idol}}\n<rgb(136,136,255)>{<italic>{30% increased Block chance}}\n<rgb(136,136,255)>{<italic>{Bonded: 30% chance for Damage of Enemies Hitting you to be Unlucky}}\n<rgb(136,136,255)>{<italic>{Grants Skill: Raise Shield}}\n<rgb(136,136,255)>{<italic>{Grants Skill: Level 19 Cast on Block}}\n+(50-100) to maximum Runic Ward\n(200-300)% increased Armour\nChance to Block Damage is Lucky\nCorrupted"
+    },
+    {
+      "inventory_id": "Helm1",
+      "slot_x": 0,
+      "additional_text": "<rgb(175,96,37)>{<b>{The Hallowed Monarch}}\n<rgb(160,160,160)>{Lavish Crown}\n<rgb(160,160,160)>{Armour: 533 · Energy Shield: 152 · Quality: 20}\n<rgb(136,136,255)>{<italic>{Rune: Legacy of Greymake}}\n<rgb(136,136,255)>{<italic>{Rune: Soul Core of Tacati}}\n<rgb(136,136,255)>{<italic>{+13% to Chaos Resistance}}\n<rgb(136,136,255)>{<italic>{+50 to all Attributes}}\n<rgb(136,136,255)>{<italic>{Bonded: +1 Maximum Life per Level}}\n<rgb(136,136,255)>{<italic>{Grants Skill: Level 18 Holyflame Link}}\n(150-200)% increased Armour and Energy Shield\n+(10-15) to all Attributes\n+(10-15)% to all Elemental Resistances\n50% increased Light Radius\nOn Killing a Rare monster, a random Linked Minion gains its Modifiers for 60 seconds\nCorrupted"
+    },
+    {
+      "inventory_id": "BodyArmour1",
+      "slot_x": 0,
+      "additional_text": "<rgb(175,96,37)>{<b>{The Fallen Formation}}\n<rgb(160,160,160)>{Lamellar Mail}\n<rgb(160,160,160)>{Armour: 580 · Evasion: 524 · Quality: 20}\n<rgb(136,136,255)>{<italic>{Rune: Soul Core of Tacati}}\n<rgb(136,136,255)>{<italic>{Rune: Soul Core of Jiquani}}\n<rgb(136,136,255)>{<italic>{Rune: The Greatwolf's Rune of Willpower}}\n<rgb(136,136,255)>{<italic>{5% increased maximum Life}}\n<rgb(136,136,255)>{<italic>{+13% to Chaos Resistance}}\n<rgb(136,136,255)>{<italic>{15% of Damage is taken from Mana before Life}}\n<rgb(136,136,255)>{<italic>{Bonded: 8% of Maximum Life Converted to Energy Shield}}\n<rgb(136,136,255)>{<italic>{(15-20)% increased Cooldown Recovery Rate}}\n<rgb(136,136,255)>{<italic>{Grants Skill: Level 20 Enduring Legacy}}\n(90-125)% increased Armour and Evasion\n+60 to Spirit\n+(10-20) to Strength and Dexterity\n(8-12) Life Regeneration per second\nAllies in your Presence gain 16% of the total Armour on your equipped Armour Items\nAllies in your Presence gain 16% of the total Evasion on your equipped Armour Items\nCorrupted"
+    },
+    {
+      "inventory_id": "Gloves1",
+      "slot_x": 0,
+      "additional_text": "<rgb(255,255,119)>{<b>{Bramble Vise}}\n<rgb(160,160,160)>{Vaal Mitts}\n<rgb(160,160,160)>{Armour: 351 · Quality: 20}\n<rgb(136,136,255)>{<italic>{Rune: Cadigan's Epiphany}}\n<rgb(136,136,255)>{<italic>{Destroys all Augment Sockets on the item to create a Jewel Socket}}\n96% increased Armour\n+172 to maximum Life\n34% of Armour also applies to Elemental Damage\nGain 65 Life per enemy killed"
+    },
+    {
+      "inventory_id": "Boots1",
+      "slot_x": 0,
+      "additional_text": "<rgb(255,255,119)>{<b>{Blight Spark}}\n<rgb(160,160,160)>{Vaal Greaves}\n<rgb(160,160,160)>{Armour: 268 · Quality: 20}\n<rgb(136,136,255)>{<italic>{Rune: Uhtred's Sidereus}}\n<rgb(136,136,255)>{<italic>{Rune: Soul Core of Tacati}}\n<rgb(136,136,255)>{<italic>{+13% to Chaos Resistance}}\n<rgb(136,136,255)>{<italic>{Bonded: 10% increased Cooldown Recovery Rate}}\n<rgb(136,136,255)>{<italic>{Can roll Chronomancy modifiers}}\n30% increased Movement Speed\n+147 to maximum Life\n+38% to Fire Resistance\n25% reduced Attribute Requirements\n53% reduced Chill Duration on you"
+    },
+    {
+      "inventory_id": "Amulet1",
+      "slot_x": 0,
+      "additional_text": "<rgb(255,255,119)>{<b>{Entropy Choker}}\n<rgb(160,160,160)>{Gold Amulet}\n<rgb(136,136,255)>{<italic>{14% increased Rarity of Items found}}\n40% increased Armour\n47% increased maximum Energy Shield\n+124 to maximum Life\n+17 to all Attributes\n+40% to Fire Resistance\n+31% to Lightning Resistance"
+    },
+    {
+      "inventory_id": "Ring1",
+      "slot_x": 0,
+      "additional_text": "<rgb(255,255,119)>{<b>{Miracle Twirl}}\n<rgb(160,160,160)>{Gold Ring}\n<rgb(136,136,255)>{<italic>{6% increased Rarity of Items found}}\nGain 12 Mana per enemy killed\nMinions deal 26% increased Damage\nMinions have +25% to all Elemental Resistances\nMinions have 10% increased Attack and Cast Speed"
+    },
+    {
+      "inventory_id": "Ring2",
+      "slot_x": 0,
+      "additional_text": "<rgb(255,255,119)>{<b>{Morbid Gyre}}\n<rgb(160,160,160)>{Gold Ring}\n<rgb(136,136,255)>{<italic>{7% increased Rarity of Items found}}\n+160 to maximum Mana\n61% increased Mana Regeneration Rate\nMinions deal 26% increased Damage\nMinions have +25% to all Elemental Resistances\nMinions have 44% increased Critical Hit Chance"
+    },
+    {
+      "inventory_id": "Belt1",
+      "slot_x": 0,
+      "additional_text": "<rgb(255,255,119)>{<b>{Rage Leash}}\n<rgb(160,160,160)>{Double Belt}\n<rgb(160,160,160)>{Charm Slots: 2}\n<rgb(136,136,255)>{<italic>{Has 2 Charm Slots}}\n<rgb(136,136,255)>{<italic>{23% increased Charm Charges gained}}\n+248 to Armour\n+158 to maximum Life\n+21 to Strength\n8.6 Life Regeneration per second\n18% reduced Charm Charges used\nFlasks gain 0.48 charges per Second"
+    },
+    {
+      "inventory_id": "Flask1",
+      "slot_x": 0,
+      "additional_text": "<rgb(136,136,255)>{<b>{Hearty Ultimate Life Flask of the Brewer}}\n<rgb(160,160,160)>{Unique ID: af4346313ab4d39d138ff6c5c75d45770c6a998174e2ad3c3e91b2a8099a3653}\n<rgb(160,160,160)>{Quality: 20}\n(51-55)% increased Recovery rate\n(27-29)% reduced Charges per use"
+    },
+    {
+      "inventory_id": "Flask1",
+      "slot_x": 1,
+      "additional_text": "<rgb(175,96,37)>{<b>{Lavianga's Spirits}}\n<rgb(160,160,160)>{Gargantuan Mana Flask}\n<rgb(160,160,160)>{Quality: 20}\nThis Flask cannot be Used but applies its Effect constantly\n(70-80)% reduced Amount Recovered"
+    },
+    {
+      "inventory_id": "Flask1",
+      "slot_x": 2,
+      "additional_text": "<rgb(175,96,37)>{<b>{For Utopia}}\n<rgb(160,160,160)>{Stone Charm}\n<rgb(160,160,160)>{Quality: 0}\n<rgb(136,136,255)>{<italic>{Used when you become Stunned}}\nDefend with 200% of Armour during effect"
+    },
+    {
+      "inventory_id": "Flask1",
+      "slot_x": 3,
+      "additional_text": "<rgb(175,96,37)>{<b>{Nascent Hope}}\n<rgb(160,160,160)>{Thawing Charm}\n<rgb(160,160,160)>{Quality: 0}\n<rgb(136,136,255)>{<italic>{Used when you become Frozen}}\n(20-25)% Chance to gain a charge when you kill an enemy\nEnergy Shield Recharge starts on use"
+    },
+    {
+      "inventory_id": "Flask1",
+      "slot_x": 4,
+      "additional_text": "<rgb(136,136,255)>{<b>{Natural Grounding Charm of the Copious}}\n<rgb(160,160,160)>{Grounding Charm}\n<rgb(160,160,160)>{Quality: 0}\n<rgb(136,136,255)>{<italic>{Used when you become Shocked}}\nRecover 271 Life when Used\n31% increased maximum Charges"
+    }
+  ]
+}
