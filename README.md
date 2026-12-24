@@ -56,3 +56,10 @@ data/trade-links-ib.json   ลิงก์ค้นหา Trade2 แบบ Insta
 - ราคาในหน้าเว็บเป็นตัวอย่าง ณ วันเช็ค ไม่ใช่ราคาการันตี และของอาจถูกกวาดไปแล้ว
 - ลิงก์ค้นหา trade เป็น **search state** ที่ฝังมา — ถ้าเปิดแล้วขึ้น `Failed to load search state` แปลว่า state หมดอายุ ต้องสร้างลิงก์ใหม่จากตัวกรองเดิม
 - โครงการนี้ไม่มีความเกี่ยวข้องกับ Grinding Gear Games; Path of Exile เป็นเครื่องหมายการค้าของ GGG
+
+## เพิ่มเติม (24 ธ.ค. 2026): งบ 160 div — MagickyDuelist Knight Lv.96
+
+- [Knight Lv.95 Presence / Squire — สรุปงบ & ตัวเลือกประหยัด](poe2-build-budget/index.html)
+- [MagickyDuelist — Full Max ในงบ 160 div + เทียบแหวน minion 2 วง (ไม่ใช้ Kalandra's Touch) + PoB 2 variants](poe2-build-budget/magicky.html)
+
+โฟลเดอร์ `poe2-build-budget/` เป็น static site แยกอิสระจากหน้าหลัก (ไม่กระทบ index.html เดิม) — ราคา snapshot 24 ธ.ค. 2026, 1 div = 24.09 chaos = 292 ex
