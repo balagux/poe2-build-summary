@@ -53,11 +53,13 @@
     const saved = EXACT_TOTAL - PLAN_TOTAL;
     const pct = EXACT_TOTAL > 0 ? (saved / EXACT_TOTAL) * 100 : 0;
     const nRows = planRows().length;
+    const top3 = ["Kalandra's Touch", "Rare Minion Sapphire Jewels ×5", "The Fallen Formation"]
+      .reduce((s, name) => { const r = planRows().find(x => x.name === name); return s + (r ? r.price : 0); }, 0);
     const tiles = [
-      { label: "งบที่ใช้ในแผน", value: fmt(PLAN_TOTAL), sub: "เหลือ " + fmt(left) + " จาก " + fmt(BUDGET), color: "#5fd38d" },
-      { label: "ของจริงตามต้นฉบับ", value: "≈ " + fmt(EXACT_TOTAL), sub: "ประเมินช่วง 850–1,100 div (ไม่รวม Legacy of Greymake)", color: "#ff6b6b" },
+      { label: "งบที่ใช้ในแผน", value: fmt(PLAN_TOTAL), sub: left >= 0 ? ("เหลือ " + fmt(left) + " จาก " + fmt(BUDGET)) : ("เกินงบ " + fmt(-left) + " จาก " + fmt(BUDGET)), color: left >= 0 ? "#5fd38d" : "#ff6b6b" },
+      { label: "ของจริงตามต้นฉบับ", value: "≈ " + fmt(EXACT_TOTAL), sub: "ประเมินช่วง 950–1,150 div (ไม่รวม Legacy of Greymake)", color: "#ff6b6b" },
       { label: "ประหยัดได้", value: "−" + fmt(saved), sub: "ประหยัด " + pct.toFixed(1) + "% จากของจริง", color: "#e7b85a" },
-      { label: "รายการในแผน", value: nRows + " รายการ", sub: "5 กลุ่ม · Kalandra + Jewels + Fallen = 61% ของงบ", color: "#6fa8ff" }
+      { label: "รายการในแผน", value: nRows + " รายการ", sub: "5 กลุ่ม · Kalandra + Jewels + Fallen = " + Math.round(top3 / PLAN_TOTAL * 100) + "% ของงบ", color: "#6fa8ff" }
     ];
     $("#statTiles").innerHTML = tiles.map(t => `<div class="stat-tile" style="--tile-color:${t.color}">
       <div class="st-label">${esc(t.label)}</div>
@@ -75,7 +77,9 @@
     $("#budgetMeterFill").style.width = pctFill.toFixed(1) + "%";
     $("#budgetCapLabel").textContent = fmt(BUDGET);
     $("#budgetCapValue").textContent = fmt(BUDGET);
-    $("#budgetLeft").textContent = fmt(left) + " (" + (left / BUDGET * 100).toFixed(1) + "%)";
+    const leftEl = $("#budgetLeft");
+    if (left >= 0) { leftEl.textContent = fmt(left) + " (" + (left / BUDGET * 100).toFixed(1) + "%)"; leftEl.style.color = ""; }
+    else { leftEl.textContent = "เกิน " + fmt(-left) + " (" + (-left / BUDGET * 100).toFixed(1) + "%)"; leftEl.style.color = "#ff9a9a"; }
     $("#exactCompare").textContent = "≈ " + fmt(EXACT_TOTAL);
     const badge = $("#planBadge");
     badge.textContent = PLAN_TOTAL <= BUDGET ? "อยู่ในงบ 160 div ✓" : "เกินงบ!";
@@ -155,12 +159,14 @@
         <td><span class="sw-why">${tag} ${esc(r.tradeWhy || r.why)}</span></td>
       </tr>`;
     }).join("");
+    const leftAfter = BUDGET - PLAN_TOTAL;
+    const leftNote = leftAfter >= 0 ? ("เหลือ " + fmt(leftAfter)) : ("เกินงบ " + fmt(-leftAfter));
     const totalRow = `<tr class="row-total">
-      <td colspan="2"><strong>รวมทั้งบิลด์</strong> <span class="mini-muted">(ของตามต้นฉบับ → แผน 160 div)</span></td>
+      <td colspan="2"><strong>รวมทั้งบิลด์</strong> <span class="mini-muted">(ของตามต้นฉบับ → แผน 160 div · ราคา ${esc(M.meta.snapshot)})</span></td>
       <td class="num"><span class="sw-price">${esc(fmt(EXACT_TOTAL))}<small>${esc(fmtAlt(EXACT_TOTAL))}</small></span></td>
       <td><strong>แผน 160 div</strong></td>
-      <td class="num"><span class="sw-price new">${esc(fmt(PLAN_TOTAL))}<small>−${Math.round((1 - PLAN_TOTAL / EXACT_TOTAL) * 100)}% · เหลือ ${esc(fmt(BUDGET - PLAN_TOTAL))}</small></span></td>
-      <td><span class="sw-why">อยู่ในงบ 160 div — ยังคงกลไกหลักของบิลด์ครบ (Squire +4 daggers, Svalinn block, Kalandra, Fallen Formation, Presence, MF rarity บางส่วน)</span></td>
+      <td class="num"><span class="sw-price new">${esc(fmt(PLAN_TOTAL))}<small>−${Math.round((1 - PLAN_TOTAL / EXACT_TOTAL) * 100)}% · ${esc(leftNote)}</small></span></td>
+      <td><span class="sw-why">ยังคงกลไกหลักของบิลด์ครบ (Squire +4 daggers, Svalinn block, Kalandra, Fallen Formation, Presence, MF rarity บางส่วน) — ราคา ${esc(M.meta.snapshot)} ขยับขึ้น ต้องตัด Jiquani's Soul Core of Severing 12.65 div หรือหารายการถูกกว่านี้ถ้าจะให้อยู่ใน 160 div</span></td>
     </tr>`;
     $("#swapBody").innerHTML = html + totalRow;
   }
@@ -228,8 +234,8 @@
     const ups = [
       { step: "1", title: "Squire Dagger เล่ม 1 → Woe Song", price: "+30–60 div", html: "ต้นฉบับ: <strong>+4 Melee Skills</strong> + fractured <strong>25% Attack Speed</strong> + Fire 84–118 / Cold 77–116 + desecrated Lightning 7–192 + crit 62% — เพิ่มดาเมจ Squire ประมาณ 20–30% จาก Glyph Needle" },
       { step: "2", title: "Rare Ring → Dire Band (GG) ×2 ผ่าน Kalandra", price: "+15–35 div", html: "เพิ่ม fractured <strong>20% to Maximum Quality</strong> + Catalyst 40% + desecrated <strong>Minions deal 15–25% increased Damage if you've Hit Recently</strong> — Kalandra's Touch ก๊อปทั้งวงทำให้ได้สองเท่า" },
-      { step: "3", title: "Sceptre → Doom Blow / Boots → Damnation Sole", price: "+15–30 div", html: "Doom Blow: <strong>176 Spirit</strong>, 73% Presence AoE, Allies 15% Attack Speed, Allies 34% Crit Chance — หรือเก็บ Rapture Ram ไว้แล้วอัปเกรด boots เพิ่ม Lightning Res 34% + immune to chill" },
-      { step: "4", title: "จบเกม 100%: Mageblood + Rite of Passage", price: "+563 div", html: "Mageblood <strong>394 div</strong> (Legacy of Basalt / Quicksilver / Gold ×2 — flask effect ทรงพลังมาก) + Rite of Passage <strong>169 div</strong> (Spirit of the Ox possession) = บิลด์ของ MagickyDuelist ครบ 100%", final: true }
+      { step: "3", title: "Sceptre → Doom Blow / Boots → Damnation Sole", price: "+15–30 div", html: "Doom Blow: <strong>176 Spirit</strong>, 73% Presence AoE, Allies 15% Attack Speed, Allies 34% Crit Chance — หรือเก็บ Mind Star ไว้แล้วอัปเกรด boots เพิ่ม Lightning Res 34% + immune to chill" },
+      { step: "4", title: "จบเกม 100%: Mageblood + Rite of Passage", price: "+599 div", html: "Mageblood <strong>439 div</strong> (Legacy of Basalt / Quicksilver / Gold ×2 — flask effect ทรงพลังมาก) + Rite of Passage <strong>160 div</strong> (Spirit of the Ox possession) = บิลด์ของ MagickyDuelist ครบ 100%", final: true }
     ];
     $("#upgradeGrid").innerHTML = ups.map(u => `<div class="upgrade-card ${u.final ? "final" : ""}">
       <span class="up-step">${u.step}</span>
@@ -243,13 +249,13 @@
   function renderNotes() {
     const notes = [
       { ico: "💱", title: "ราคาอ้างอิง & อัตราแลกเปลี่ยน", html: `snapshot <strong>${esc(M.meta.snapshot)}</strong> · ${esc(M.meta.ratesLabel)} — ราคา poe.ninja คือค่าเฉลี่ย/ต่ำสุดของ listing; ของ rare ที่ไม่มี listing ตรง ๆ ใช้ราคาของเทียบเคียงหรือวงเงินประเมิน (ระบุชัดในตาราง)` },
-      { ico: "🧾", title: "ตัวเลข “ประเมิน” คืออะไร", html: `รายการที่ติดป้าย <strong>วงเงินประเมิน</strong> ได้แก่ Rare Minion Gold Ring (วงเงิน 5 div — ของจริงเริ่ม 0.017 div), Rare Minion Sapphires ×5 (35 div = 7 div/ดวง) และ Hexed Blade เล่ม 2 (3 div) — เป็นวงเงินสำหรับซื้อของจริงใน trade; ถ้าซื้อได้ถูกกว่านี้ เงินเหลือเอาไปอัปเกรดต่อได้เลย (Ulaman's Gaze 45 div ถูกแทนด้วย Soul Core of Tacati 0.29 div และ Legacy of Greymake ใช้ Greater Robust Rune 0.021 div แทน)` },
-      { ico: "💎", title: "Kalandra's Touch 54 div — คุ้มไหม?", html: `คุ้มในฐานะตัวคูณ: มันก๊อปปี้ <strong>Dire Band ทั้งวง</strong> (minion damage, crit, attack speed, all res) กลายเป็นสองเท่า — แต่ถ้าต้องการเซฟงบจริง ๆ สามารถตัด Kalandra ออกแล้วใช้ rare ring สองวง (~1–5 div × 2) ประหยัด ~44–52 div แต่เสีย stat ซ้ำหนึ่งชุด` },
-      { ico: "🧪", title: "Spirit ในแผน ~329 (จาก 336)", html: `Rapture Ram ให้ <strong>169 Spirit</strong> (เทียบ Doom Blow 176) + Greentusk ×2 กับ Soul Core of Azcapa ×4 = +60 + Fallen Formation +60 → รวมลดลง 7 Spirit; ถ้า reserve skill ไม่พอ ให้ลองปิด/ลดสกิลที่ไม่ได้ใช้ก่อน อย่าเพิ่งเปลี่ยน sceptre เป็นตัว Spirit ต่ำ (Helmet ใช้ Greater Robust Rune แทน Legacy of Greymake — เสีย +50 all Attributes)` },
-      { ico: "🛡️", title: "Mageblood 394 div แทนด้วย Rage Leash 1 ex", html: `Mageblood ให้ Legacy ของ Basalt / Quicksilver / Gold ×2 + flask recovery instant — เป็น QoL/defense ระดับหรู; Rage Leash ให้ 2 charm slots, +248 Armour, +158 Life, +21 Str, 23% charm charges, 18% reduced charm charges — ของหลักครบในราคา 1 exalted` },
+      { ico: "🧾", title: "ตัวเลข “ประเมิน” คืออะไร", html: `รายการที่ติดป้าย <strong>วงเงินประเมิน</strong> ได้แก่ Rare Minion Gold Ring (วงเงิน 5 div — ของจริงเริ่ม 0.016 div), Rare Minion Sapphires ×5 (35 div = 7 div/ดวง) และ Hexed Blade เล่ม 2 (3 div) — เป็นวงเงินสำหรับซื้อของจริงใน trade; ถ้าซื้อได้ถูกกว่านี้ เงินเหลือเอาไปอัปเกรดต่อได้เลย (Ulaman's Gaze 18 div ถูกแทนด้วย Soul Core of Tacati 0.26 div และ Legacy of Greymake ใช้ Greater Robust Rune 0.018 div แทน)` },
+      { ico: "💎", title: "Kalandra's Touch 55 div — คุ้มไหม?", html: `คุ้มในฐานะตัวคูณ: มันก๊อปปี้ <strong>Dire Band ทั้งวง</strong> (minion damage, crit, attack speed, all res) กลายเป็นสองเท่า — แต่ถ้าต้องการเซฟงบจริง ๆ สามารถตัด Kalandra ออกแล้วใช้ rare ring สองวง (~1.2–5 div) ประหยัด ~50–54 div แต่เสีย stat ซ้ำหนึ่งชุด` },
+      { ico: "🧪", title: "Spirit ในแผน ~327 (จาก 336)", html: `Mind Star ให้ <strong>167 Spirit</strong> (เทียบ Doom Blow 176; Rapture Ram 169 เดิม listing หลุดตลาด) + Greentusk ×2 กับ Soul Core of Azcapa ×4 = +60 + Fallen Formation +60 → รวมลดลง ~9 Spirit; ถ้า reserve skill ไม่พอ ให้ลองปิด/ลดสกิลที่ไม่ได้ใช้ก่อน อย่าเพิ่งเปลี่ยน sceptre เป็นตัว Spirit ต่ำ (Helmet ใช้ Greater Robust Rune แทน Legacy of Greymake — เสีย +50 all Attributes)` },
+      { ico: "🛡️", title: "Mageblood 439 div แทนด้วย Soul Strap 3 ex", html: `Mageblood ให้ Legacy ของ Basalt / Quicksilver / Gold ×2 + flask recovery instant — เป็น QoL/defense ระดับหรู; Soul Strap (Double Belt rare) ให้ 2 charm slots, +246 Armour, +121 Life, 25% charm charges gained, 7% charm effect duration, +301 stun threshold — ของหลักครบในราคา 3 exalted (Rage Leash listing เดิมหลุดตลาด)` },
       { ico: "📜", title: "ไม่รวมค่า Gem / ค่าคราฟต์", html: `งบ 160 div เป็นค่าไอเทม + วัสดุฝังเป็นหลัก — <strong>ไม่รวม</strong> ค่าหินสกิล/ซัพพอร์ต (Uncut Skill Gem Lv20 ~3.5 div, Uncut Spirit Gem Lv20 ~3.3 div ตาม poe.ninja) และค่า craft fee ถ้าจ้างคราฟต์; gem ชุดเดิมของ Magicky อยู่ใน PoB แล้ว` },
       { ico: "⚔️", title: "ต้องเป็น Knight — ไม่ใช่ Master-at-Arms", html: `บิลด์นี้ใช้ <strong>Summon Squire</strong> (Esteemed Mentor), <strong>Bannerlord of the Kalguur</strong>, <strong>Crusade of Justice</strong> และ <strong>Righteous Bastion</strong> ของ Ascendancy <strong>Knight</strong> — ถ้าตัวละครของคุณเป็น Master-at-Arms Lv.92 จะใช้ในเกมไม่ได้ (PoB เปิดดูได้แต่เป็น Lv.96 Knight; ถ้าจะเล่นจริงต้องเป็น Knight และเวลถึง 96 หรือตัดพอยต์ส่วนเกิน)` },
-      { ico: "⚠️", title: "ถ้าของจริงราคาเกินวงเงิน", html: `ลำดับการตัดเมื่องบตึง: (1) ตัด <strong>Jiquani's Soul Core of Severing 9 div</strong> ออกก่อน → เหลือกันสำรอง ~10.1 div (2) ใช้ <strong>Woe Star Rattling Sceptre 0.62 div</strong> แทน Rapture Ram 5 div แต่ Spirit จะเหลือ ~155 (3) ลดงบ jewels จาก 7 → 3–5 div/ดวง หรือใช้ rare jewel ที่ไม่มี Suffix Effect` }
+      { ico: "⚠️", title: "ถ้าของจริงราคาเกินวงเงิน", html: `ราคา 25 ธ.ค. 2026 แผน ≈ 168.7 div เกินงบ ~8.7 div — ลำดับการตัด: (1) ตัด <strong>Jiquani's Soul Core of Severing 12.65 div</strong> ออกก่อน → เหลือ ~156.0 div (กันสำรอง ~4 div) (2) ใช้ rare ring ราคาถูก (Gale Knot 0.016 / Miracle Twirl 0.204 / Demon Loop 1 div) แทนวงเงิน 5 div (3) ลดงบ jewels จาก 7 → 3–5 div/ดวง หรือใช้ rare jewel ที่ไม่มี Suffix Effect` }
     ];
     $("#notesGrid").innerHTML = notes.map(n => `<div class="note-card"><h3><span class="n-ico">${n.ico}</span>${esc(n.title)}</h3><p>${n.html}</p></div>`).join("");
   }
@@ -266,8 +272,8 @@
     const savedB = ringPlanA - ringPlanB;
 
     const tiles = [
-      { label: "A · ใช้แหวนกระจก", value: fmt(ringPlanA), sub: "Kalandra's Touch 54 + Miracle Twirl 0.208", color: "#ff6b6b" },
-      { label: "B · แหวน minion 2 วง", value: fmt(ringPlanB), sub: "Miracle Twirl 0.208 + Morbid Gyre 0.042 (listing จริง)", color: "#5fd38d" },
+      { label: "A · ใช้แหวนกระจก", value: fmt(ringPlanA), sub: "Kalandra's Touch 55 + Miracle Twirl 0.204", color: "#ff6b6b" },
+      { label: "B · แหวน minion 2 วง", value: fmt(ringPlanB), sub: "Miracle Twirl 0.204 + Morbid Gyre 1.0 (listing จริง)", color: "#5fd38d" },
       { label: "ต่างกันที่ราคาแหวน", value: "−" + fmt(savedB), sub: "B ประหยัดกว่า " + (savedB / ringPlanA * 100).toFixed(1) + "%", color: "#e7b85a" },
       { label: "งบรวมแบบ B", value: fmt(planB), sub: "หรือ " + fmt(planBWoe) + " ถ้าอัปเกรด Woe Song", color: "#6fa8ff" }
     ];
@@ -289,12 +295,12 @@
             </div>
             <div class="nm-implicit">Implicit: ${esc(r.implicit.join(" · "))}</div>
             <ul class="nm-mods">${r.mods.map(m => `<li>${esc(m)}</li>`).join("")}</ul>
-            <div class="nm-ring-foot">${u ? `<a href="${u}" target="_blank" rel="noopener">ค้นหาแหวนแนวนี้ใน Trade ↗</a> · ` : ""}ราคา snapshot 24 ธ.ค. 2026</div>
+            <div class="nm-ring-foot">${u ? `<a href="${u}" target="_blank" rel="noopener">ค้นหาแหวนแนวนี้ใน Trade ↗</a> · ` : ""}ราคา snapshot ${esc(M.meta.snapshot)}</div>
           </div>
         </div>`;
       }).join("");
 
-    $("#nmVerdict").innerHTML = `<div class="card-top"><span>สรุป</span><span class="tag good">B ประหยัด ~54 div</span></div>
+    $("#nmVerdict").innerHTML = `<div class="card-top"><span>สรุป</span><span class="tag good">B ประหยัด ~${esc(fmt(savedB))}</span></div>
       <h3>ไม่ใช้แหวนกระจก คุ้มไหม?</h3>
       <div class="nm-big">${esc(fmt(savedB))} ที่ประหยัดได้</div>
       <p>ได้ <strong>Minion Damage +52%</strong> และ <strong>Minions +50% all Elemental Res</strong> เท่ากับ Kalandra + Miracle Twirl เป๊ะ ๆ · แถม <strong>Minion Crit Chance +44%</strong> · เสียแค่ <strong>Attack/Cast Speed 10%</strong> (จาก +20% เหลือ +10%) และ implicit rarity ต่างกันเล็กน้อย (B ได้ +13% รวม)</p>
@@ -319,7 +325,7 @@
     }).join("");
 
     const opts = [
-      { label: "B0 · ประหยัดสุด", price: "≈ " + fmt(planB), title: "ไม่ใช้ Kalandra · แหวน 2 วง 0.25 div", html: `คงทุกรายการอื่นตามแผน 160 เดิม → งบรวม <strong>${esc(fmt(planB))}</strong> เหลือเงิน <strong>${esc(fmt(BUDGET - planB))}</strong> (${((BUDGET - planB) / BUDGET * 100).toFixed(0)}% ของงบ) — PoB Variant B ด้านล่าง`, cls: "" },
+      { label: "B0 · ประหยัดสุด", price: "≈ " + fmt(planB), title: "ไม่ใช้ Kalandra · แหวน 2 วง " + fmt(ringPlanB), html: `คงทุกรายการอื่นตามแผน 160 เดิม → งบรวม <strong>${esc(fmt(planB))}</strong> เหลือเงิน <strong>${esc(fmt(BUDGET - planB))}</strong> (${((BUDGET - planB) / BUDGET * 100).toFixed(0)}% ของงบ) — PoB Variant B ด้านล่าง`, cls: "" },
       { label: "B1 · เต็มงบ แรงสุด (แนะนำ)", price: "≈ " + fmt(planBWoe), title: "B0 + อัปเกรด Woe Song (~60 div)", html: `เอา Squire Dagger เล่ม 1 เป็น <strong>Woe Song</strong> (ประเมิน ~${NM.woeSongEstimate} div) แทน Glyph Needle ${NM.glyphNeedlePrice} div → ได้ +25% Attack Speed, Fire 84–118, Cold 77–116, crit 62%, desecrated Lightning 7–192 · งบรวม <strong>${esc(fmt(planBWoe))}</strong> ยังอยู่ใน 160 div`, cls: "highlight" },
       { label: "B2 · ทางกลาง", price: "≈ " + fmt(planBUp), title: "B0 + อัปเกรด jewels +15 div", html: `เพิ่มงบ jewels อีก ~15 div (จาก 7 div/ดวง → ~10 div/ดวง) หรือเก็บไว้ซื้อ <strong>Doom Blow</strong> (sceptre 176 Spirit) — งบรวม <strong>${esc(fmt(planBUp))}</strong> เหลือสำรองอีก ~${esc(fmt(BUDGET - planBUp))}`, cls: "" }
     ];
